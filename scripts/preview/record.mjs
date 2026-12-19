@@ -5,10 +5,10 @@
 //
 // It downloads VS Code stable, installs Microsoft's C# extension (for Roslyn's semantic tokens, the full C# depth the themes are
 // built for) and the packaged theme VSIX into a throwaway profile, opens scripts/preview/workspace (Demo.cs and its project),
-// waits until Roslyn has loaded the project, opens the Color Theme picker filtered to "Gasrulle" and moves to each theme in
-// ORDER with the arrow keys: the picker previews the focused theme, and each is captured as a PNG with a sidecar JSON. It
-// fails unless ORDER holds every theme registered in package.json exactly once, and when the focused picker row reads below
-// 4.5:1 (its matched word below 3:1) in any theme.
+// waits until Roslyn has loaded the project, opens the Color Theme picker unfiltered and walks down it with the arrow keys:
+// the picker previews the focused theme, and each of the pack's themes is captured, in the order the list shows them, as a
+// PNG with a sidecar JSON. It fails when the list does not hold the pack's themes in ORDER, and when the focused picker row
+// reads below 4.5:1 in any theme.
 // render-gif.mjs then composes the frames.
 //
 // .github/workflows/preview.yml runs it and commits the GIF to the branch it ran on.
@@ -29,15 +29,15 @@ const WINDOW = { width: 1100, height: 940 };
 const SCALE = 2;
 /** How long each theme is held in the GIF. */
 const DELAY_MS = 1500;
-/** The order of the walk: the README's, flagship first. Every theme in package.json must be in it exactly once. */
-const ORDER = [
-    'Apex Prime Dark', 'Apex Prime Light', 'Apex Ember', 'Apex Frost', 'Apex Steel', 'Apex Neon', 'Apex Carbon', 'Apex Pastel',
-    'Rider Dark', 'Rider Light', 'Rider Islands Dark',
-    'IntelliJ Dark (New UI)', 'IntelliJ Darcula', 'IntelliJ Light (New UI)', 'IntelliJ Light (Classic)',
-    'Visual Studio Dark 2019', 'Visual Studio Dark 2022', 'Visual Studio Dark 2026',
-].map(name => `Gasrulle - ${name}`);
-/** What is typed into the picker: the pack's prefix, so the list holds only its themes. */
-const FILTER = 'Gasrulle';
+const registered = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).contributes.themes;
+/**
+ * The order of the walk: the picker's own. VS Code lists dark themes, then light ones, then high contrast, each group sorted
+ * by label (`toEntries` in src/vs/workbench/contrib/themes/browser/themes.contribution.ts) when the system prefers dark,
+ * which the launch below sets. Typing a search would instead rank the matches by score, shortest label first, so the
+ * walk would jump up and down the list.
+ */
+const GROUPS = ['vs-dark', 'vs', 'hc-black', 'hc-light'];
+const ORDER = GROUPS.flatMap(group => registered.filter(theme => theme.uiTheme === group).map(theme => theme.label).sort((a, b) => a.localeCompare(b)));
 /** Roslyn needs to start, load the project and send semantic tokens and CodeLens; the first start also fetches the .NET runtime. */
 const READY_TIMEOUT_MS = 6 * 60_000;
 
@@ -51,11 +51,9 @@ for (const name of ['vsix', 'out', 'frames']) {
     }
 }
 
-const themes = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).contributes.themes.map(theme => theme.label);
-const unordered = themes.filter(theme => !ORDER.includes(theme));
-const unregistered = ORDER.filter(theme => !themes.includes(theme));
-if (unordered.length > 0 || unregistered.length > 0 || new Set(ORDER).size !== ORDER.length) {
-    console.error(`ORDER in record.mjs must list every theme of package.json once; missing: ${unordered.join(', ') || 'none'}; not registered: ${unregistered.join(', ') || 'none'}`);
+const ungrouped = registered.filter(theme => !GROUPS.includes(theme.uiTheme)).map(theme => theme.label);
+if (ungrouped.length > 0) {
+    console.error(`record.mjs does not know where the picker lists ${ungrouped.join(', ')}; their uiTheme is not one of ${GROUPS.join(', ')}`);
     process.exit(1);
 }
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -69,7 +67,7 @@ const workspace = path.join(scratch, 'gasrulle-theme');
 mkdirSync(path.join(userData, 'User'), { recursive: true });
 cpSync(path.join(HERE, 'workspace'), workspace, { recursive: true });
 const settings = JSON.parse(readFileSync(path.join(HERE, 'settings.json'), 'utf8'));
-writeFileSync(path.join(userData, 'User', 'settings.json'), JSON.stringify({ ...settings, 'workbench.colorTheme': ORDER[0] }, null, 4));
+writeFileSync(path.join(userData, 'User', 'settings.json'), JSON.stringify({ ...settings, 'workbench.colorTheme': ORDER[0], 'workbench.preferredDarkColorTheme': ORDER[0] }, null, 4));
 
 const run = (command, commandArgs, options = {}) => {
     const result = spawnSync(command, commandArgs, { stdio: 'inherit', ...options });
@@ -110,6 +108,9 @@ const app = await electron.launch({
         '--disable-workspace-trust',
         '--no-cached-data',
         `--force-device-scale-factor=${SCALE}`,
+        // A system that prefers dark (with window.autoDetectColorScheme in settings.json) makes the picker list dark themes
+        // first, so the walk starts on the pack's dark themes, 14 of its 18.
+        '--force-dark-mode',
     ],
     env,
 });
@@ -164,36 +165,33 @@ try {
     await page.keyboard.press('Control+K');
     await page.keyboard.press('Control+T');
     await page.waitForSelector('.quick-input-widget input', { state: 'visible' });
-    // Filtered to the pack, so the list shows only its themes. The picker draws the matched word in the theme's
-    // match-highlight color, as it does whenever anyone searches it; the readability check below covers that color too.
-    await page.keyboard.type(FILTER);
+    // Unfiltered, so the list keeps its grouped, alphabetical order. It opens on the current theme, the first of ORDER.
     await sleep(1_000);
+    const placeholder = await page.getAttribute('.quick-input-widget input', 'placeholder');
+    log(`picker: ${placeholder}`);
+    if (!/dark mode/i.test(placeholder ?? '')) {
+        throw new Error(`the picker does not list dark themes first (it says "${placeholder}"), so the walk would not match ORDER`);
+    }
     const focused = () => page.evaluate(() => {
         const row = document.querySelector('.quick-input-list .monaco-list-row.focused');
         return row?.querySelector('.label-name')?.textContent?.trim() ?? row?.getAttribute('aria-label')?.split(',')[0].trim();
     });
 
-    // The arrow keys move the focus, and the picker previews each theme it passes. Typing a theme's full name instead would
-    // draw the whole label in the match-highlight color.
+    // Only ever down: the arrow key moves the focus, and the picker previews each theme it passes (built-in themes between the
+    // pack's are passed, not captured). Reaching a theme of the pack out of ORDER, or the end of the list, fails the run.
     const moveTo = async label => {
-        let previous;
-        for (let step = 0; step < 400; step++) {
+        for (let step = 0; step < 60; step++) {
             const current = await focused();
             if (current === label) {
                 return;
             }
-            if (current === previous) {
-                // The end of the list: back to the top, then down again.
-                for (let up = 0; up < 20; up++) {
-                    await page.keyboard.press('PageUp');
-                }
-                await sleep(200);
+            if (step > 0 && ORDER.includes(current)) {
+                throw new Error(`the picker lists ${current} before ${label}, not in ORDER`);
             }
-            previous = current;
             await page.keyboard.press('ArrowDown');
             await sleep(120);
         }
-        throw new Error(`the picker never focused ${label}`);
+        throw new Error(`the picker never focused ${label} going down`);
     };
 
     // The focused picker row is the most visible text in every frame: its label must read clearly on its background.
@@ -243,7 +241,7 @@ try {
         const highlights = [...label.querySelectorAll('.highlight')].filter(node => node.textContent.trim() !== '');
         return { text: contrast(label), match: highlights.length > 0 ? Math.min(...highlights.map(contrast)) : undefined };
     });
-    /** WCAG 2's minimums: normal text for the label, and 3:1 for the matched word, which the picker draws bold. */
+    /** WCAG 2's minimums: normal text for the label, and 3:1 for a matched word (none while the picker is unfiltered). */
     const MIN_ROW_CONTRAST = { text: 4.5, match: 3 };
 
     rmSync(args.frames, { recursive: true, force: true });

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.3] - 2026-12-19
+
+### Changed
+- The store page preview now moves through the themes in the order VS Code's theme picker lists them: dark themes, then light ones, each group alphabetical, so the Apex, IntelliJ, Rider and Visual Studio themes stay together. No color changes.
+
 ## [1.0.2] - 2026-12-19
 
 ### Fixed
