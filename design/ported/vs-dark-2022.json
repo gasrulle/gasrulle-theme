@@ -146,7 +146,6 @@
     },
     "deviations": {},
     "unsourced": {
-        "#0097FB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#0C7D9D": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#1177BB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#1F1F1E": "Visual Studio 2022 Dark shell color, from Microsoft's color value reference and community references. Microsoft publishes no machine-readable file for VS 2022 shell colors.",

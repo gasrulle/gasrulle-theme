@@ -56,8 +56,9 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `apex-prime-light-color-theme.json` — Original Apex Prime Light (flagship light sibling)
 - `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`, `prime-dark.json`, `prime-light.json`)
 - `design/ported/` — Ported theme fidelity configs: `sources.json` (official source repositories pinned to a commit) and one config per ported theme mapping its colors to source keys
-- `scripts/` — Development tooling, not shipped in the VSIX: `validate-themes.mjs` and `registry-status.mjs` (see below), `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
-- `.github/workflows/apex-design.yml` — CI: runs `npm test` (the Apex and ported-theme audits) on pull requests
+- `design/ui-readability.json` — the UI text pairs every theme must keep readable (see **UI Readability**)
+- `scripts/` — Development tooling, not shipped in the VSIX: `validate-themes.mjs` and `registry-status.mjs` (see below), `apex-audit.js`, `ported-audit.js` and `ui-audit.js` (all run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
+- `.github/workflows/apex-design.yml` — CI: runs `npm test` (the Apex, ported-theme and UI readability audits) on pull requests
 - `scripts/validate-themes.mjs` — `npm run validate`: every registered theme parses as JSONC, its `type` matches `uiTheme`, every color is valid hex, labels start with `Gasrulle - `
 - `scripts/registry-status.mjs` — reports whether `package.json`'s version is already on the Marketplace and on Open VSX
 - `.github/workflows/ci.yml` — PR check: validate, package the VSIX, and report what merging will publish
@@ -152,6 +153,26 @@ Each ported theme has a config `design/ported/{theme}.json` with:
 - **`deviations`**: mapped locations that knowingly differ from their source, with the reason. Currently none.
 
 The audit fails when a mapped color differs, when a color is in no source and not listed, and when an `unsourced` or `deviations` entry no longer applies, so the lists stay true. To move a port to a newer upstream version, change the commit in `sources.json`, run `npm test`, and review every reported difference against the new source.
+
+## UI Readability
+
+> *Applies to **every theme**, ported and Apex.*
+
+`npm test` runs `scripts/ui-audit.js`, which checks that the text of the window stays readable on the surface it is drawn on: the side bar and lists, the quick pick (Quick Open, the command palette, the theme picker), the suggest widget, menus, hover widgets, notifications, inputs, dropdowns, buttons, badges, tabs, the panel, the terminal, the status bar and the title bar, in their plain, hovered, selected and focused states, and the match highlight drawn on the letters you typed in a list, on plain, hovered and selected rows. The pairs and levels are in `design/ui-readability.json`.
+
+A key a theme does not set is resolved the way VS Code resolves it: VS Code's registered default (copied into the script from the color registry at the commit pinned in `design/ported/sources.json`), which often points at another key, and sometimes depends on whether a third key is set. Translucent surfaces are composited onto what is beneath them.
+
+| Level | APCA Lc | For |
+|-------|---------|-----|
+| `text` | ≥ 60 | Labels, list rows, widget text |
+| `match` | ≥ 45 | Match highlights (VS Code draws them bold, so APCA's bold level applies) |
+| `secondary` | ≥ 30 | Descriptions, inactive tabs, status bar, title bar |
+
+**Ported themes**: a pair whose text and surface both come from the theme, and so from the official source, is the original IDE's design and only has to clear Lc 30 (`portFloor`), APCA's minimum for any text (Darcula's `#BBBBBB` on `#3C3F41` is Lc 56, below the `text` level, and stays as JetBrains made it). VS Code reusing one of those pairs for another element counts as the theme's own (menus take the dropdown colors). A pair that VS Code puts together from its own defaults, because the theme leaves a key out, or that uses a color no source defines (`unsourced` in the port config), was designed by nobody and must meet the full level. The failure message names the keys that fell through to VS Code.
+
+That is how the unreadable theme picker in IntelliJ Light (Classic) was caught: the theme set no `list.focusHighlightForeground`, and VS Code's light default for it is `list.highlightForeground`, which drew the matched letters `#2470B3` on the selected row's `#2675BF` (Lc 0). JetBrains IDEs never recolor matched text on a selected row (they keep the row's foreground and mark the match with a `SearchMatch` background, which VS Code cannot draw), so every JetBrains port sets `list.focusHighlightForeground`, `quickInputList.focusHighlightForeground` and `editorSuggestWidget.focusHighlightForeground` to its selected-row foreground. The Visual Studio ports use VS Code's own registry default for match highlights (`#2AAAFF`), since Visual Studio has no counterpart.
+
+When a new theme or a new UI element is added, add any key the pairs need to the defaults table in `scripts/ui-audit.js` (the script stops with an error naming a key it has no default for).
 
 ## Key Color Palettes
 
@@ -1456,5 +1477,5 @@ Releases go out through CI only — nobody publishes from a local machine and no
 The themes are plain `contributes.themes` JSON and work in every VS Code-based editor that installs from Open VSX (VSCodium, Cursor, Windsurf, Eclipse Theia, code-server, Gitpod). Verified 2026-12-19 in code-server 4.151.0 (Code 1.151.0): all 13 themes of that day (the Rider and Apex Prime themes came later) load with the expected editor background and keyword colors and no theme errors. The full C# semantic depth relies on Roslyn semantic tokens from Microsoft's C# extension, which is licensed for Microsoft's VS Code only; elsewhere C# is colored by the TextMate `tokenColors` rules (or by whatever semantic tokens the editor's C# extension emits), so type categories show fewer distinctions.
 
 ### Testing
-- `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule including overlays stacked on the selection, font styles and the light profile, generated docs up to date) and ported theme fidelity audit (every ported theme matches its pinned official sources). Needs only Node.js and network access on the first run; no `npm install`.
+- `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule including overlays stacked on the selection, font styles and the light profile, generated docs up to date), ported theme fidelity audit (every ported theme matches its pinned official sources) and UI readability audit (every theme's window text, see **UI Readability**). Needs only Node.js and network access on the first run; no `npm install`.
 - Press `F5` in VS Code to launch the Extension Development Host, then select the theme under **File > Preferences > Color Theme**.

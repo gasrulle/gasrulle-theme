@@ -177,7 +177,6 @@
     },
     "deviations": {},
     "unsourced": {
-        "#0097FB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#0C7D9D": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#1177BB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#264158": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",

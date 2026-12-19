@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Readable search matches on the selected row.** In the theme picker, the command palette, Quick Open and the suggest list, the letters you typed are highlighted. On the selected row they were drawn in a blue that nearly vanished on the blue selection, worst in IntelliJ Light (Classic) and IntelliJ Darcula. The JetBrains themes now keep the row's own text color for those letters, as the JetBrains IDEs do (the match stays bold), and the Visual Studio themes use VS Code's own brighter match blue.
+- Every theme is now tested for readable text in lists, the quick pick, the suggest widget, menus, hovers, notifications, inputs, buttons, badges, tabs, the status bar and the terminal, in plain, hovered, selected and focused states.
+
 ## [1.0.1] - 2026-12-19
 
 ### Changed

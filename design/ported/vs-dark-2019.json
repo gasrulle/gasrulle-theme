@@ -147,7 +147,6 @@
     "deviations": {},
     "unsourced": {
         "#0078D4": "Visual Studio 2019 Dark shell color (title bar, tabs, tool window chrome, current line, accent), recorded by hand from the IDE. Microsoft publishes no machine-readable file for VS 2019 shell colors.",
-        "#0097FB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#0C7D9D": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#1177BB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
         "#264158": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",

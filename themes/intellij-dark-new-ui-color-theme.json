@@ -101,6 +101,7 @@
         "list.activeSelectionForeground": "#DFE1E5",
         "list.focusBackground": "#2E436E",
         "list.focusForeground": "#DFE1E5",
+        "list.focusHighlightForeground": "#DFE1E5",
         "list.highlightForeground": "#548AF7",
         "list.hoverBackground": "#2B2D3080",
         "list.hoverForeground": "#DFE1E5",
@@ -201,6 +202,7 @@
         "quickInput.foreground": "#DFE1E5",
         "quickInputList.focusBackground": "#2E436E",
         "quickInputList.focusForeground": "#DFE1E5",
+        "quickInputList.focusHighlightForeground": "#DFE1E5",
         "quickInputTitle.background": "#2B2D30",
         // ── Widgets (Find, Suggestions, Hover) ──────────────────
         "editorWidget.background": "#2B2D30",
@@ -212,6 +214,7 @@
         "editorSuggestWidget.highlightForeground": "#548AF7",
         "editorSuggestWidget.selectedBackground": "#2E436E",
         "editorSuggestWidget.selectedForeground": "#DFE1E5",
+        "editorSuggestWidget.focusHighlightForeground": "#DFE1E5",
         "editorHoverWidget.background": "#2B2D30",
         "editorHoverWidget.border": "#393B40",
         "editorHoverWidget.foreground": "#DFE1E5",

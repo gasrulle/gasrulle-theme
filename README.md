@@ -10,7 +10,7 @@
 
 ## Why Gasrulle Theme
 
-- **Ports that actually match.** Coming from Rider, IntelliJ IDEA or Visual Studio? These themes use the colors from the IDEs' own official color files, not someone's eyeballed screenshot. An automated test checks every port against those files on every change.
+- **Ports that actually match.** Coming from Rider, IntelliJ IDEA or Visual Studio? These themes use the colors from the IDEs' own official color files, not someone's eyeballed screenshot. An automated test checks every port against those files on every change. Every theme, port or original, is also tested for readable text in lists, menus, pickers and popups, selected rows included.
 - **C# the way your IDE shows it.** Classes, structs, interfaces, enums, records, delegates, type parameters, extension methods, properties, fields, parameters and locals can each get their own color, and XML doc comments are styled. The ports follow the original IDE. The Apex themes give every one of these its own color.
 - **Originals designed to be easy on the eyes.** Every Apex theme is tested before release: contrast of every code color (APCA, the method planned for WCAG 3), a brightness ceiling against glare, colors that stay apart for red-green color-blind readers, and code and comments that stay readable inside selections, search results and git diffs.
 - **More than C#.** The Apex themes also have dedicated colors for TypeScript and JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less, Python, Rust, Go and Java.

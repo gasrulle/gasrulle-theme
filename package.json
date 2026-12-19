@@ -6,7 +6,7 @@
     "publisher": "Gasrulle",
     "license": "Apache-2.0",
     "scripts": {
-        "test": "node scripts/apex-audit.js && node scripts/ported-audit.js && node scripts/apex-docs.js --check",
+        "test": "node scripts/apex-audit.js && node scripts/ported-audit.js && node scripts/ui-audit.js && node scripts/apex-docs.js --check",
         "sync": "node scripts/apex-sync.js",
         "docs": "node scripts/apex-docs.js",
         "validate": "node scripts/validate-themes.mjs",
