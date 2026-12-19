@@ -14,7 +14,7 @@
         "editor.wordHighlightBackground": "#E4E4FF",
         "editor.wordHighlightStrongBackground": "#FFE4FF",
         "editor.findMatchBackground": "#FFFF00",
-        "editor.findMatchBorder": "#C0A000",
+        "editor.findMatchBorder": "#FFFF00",
         "editor.findMatchHighlightBackground": "#FFFF0066",
         "editor.findRangeHighlightBackground": "#FFFAE366",
         "editor.hoverHighlightBackground": "#4083C920",
@@ -24,10 +24,10 @@
         "editorIndentGuide.background1": "#E6E6E6",
         "editorIndentGuide.activeBackground1": "#C8C8C8",
         "editorLineNumber.foreground": "#999999",
-        "editorLineNumber.activeForeground": "#787878",
+        "editorLineNumber.activeForeground": "#999999",
         "editorRuler.foreground": "#E0E0E0",
         "editorBracketMatch.background": "#99CCFF",
-        "editorBracketMatch.border": "#6699CC",
+        "editorBracketMatch.border": "#99CCFF",
         "editorOverviewRuler.border": "#FFFFFF",
         "editorOverviewRuler.errorForeground": "#C7222D",
         "editorOverviewRuler.warningForeground": "#E2A53A",
@@ -129,7 +129,7 @@
         "dropdown.border": "#C4C4C4",
         "dropdown.listBackground": "#FFFFFF",
         // ── Buttons ─────────────────────────────────────────────
-        "button.background": "#4083C9",
+        "button.background": "#528CC7",
         "button.foreground": "#FFFFFF",
         "button.hoverBackground": "#4989CC",
         "button.secondaryBackground": "#DFDFDF",
@@ -244,7 +244,7 @@
         "terminal.ansiBlue": "#063FDB",
         "terminal.ansiMagenta": "#B309B3",
         "terminal.ansiCyan": "#028E8E",
-        "terminal.ansiWhite": "#C9C9C9",
+        "terminal.ansiWhite": "#929292",
         "terminal.ansiBrightBlack": "#656565",
         "terminal.ansiBrightRed": "#FF1616",
         "terminal.ansiBrightGreen": "#16B42C",
@@ -252,7 +252,7 @@
         "terminal.ansiBrightBlue": "#2D61F0",
         "terminal.ansiBrightMagenta": "#E617E6",
         "terminal.ansiBrightCyan": "#15C1C1",
-        "terminal.ansiBrightWhite": "#000000",
+        "terminal.ansiBrightWhite": "#C9C9C9",
         "terminal.selectionBackground": "#5974AB66",
         "terminalCursor.foreground": "#000000",
         // ── Settings ────────────────────────────────────────────
@@ -268,7 +268,7 @@
         "selection.background": "#5974AB66",
         "icon.foreground": "#808080",
         "textLink.foreground": "#2470B3",
-        "textLink.activeForeground": "#1E5A8F",
+        "textLink.activeForeground": "#2470B3",
         "textBlockQuote.background": "#F7F7F7",
         "textBlockQuote.border": "#4083C9",
         "textCodeBlock.background": "#F7F7F7",
@@ -559,7 +559,14 @@
         // ── HTML / XML Tags ─────────────────────────────────────
         {
             "scope": [
-                "entity.name.tag",
+                "entity.name.tag"
+            ],
+            "settings": {
+                "foreground": "#000080"
+            }
+        },
+        {
+            "scope": [
                 "punctuation.definition.tag"
             ],
             "settings": {

@@ -10,7 +10,7 @@ A curated **theme pack** for Visual Studio Code — featuring faithfully ported 
 The modern JetBrains New UI dark theme (2023+), featuring the refined gray palette, blue accents, and updated syntax highlighting with distinct colors for functions (`#56A8F5`), keywords (`#CF8E6D`), strings (`#6AAB73`), and more.
 
 ### Rider Dark (Darcula)
-The classic JetBrains Darcula theme, featuring the iconic warm color palette with golden functions (`#FFC66D`), orange keywords (`#CC7832`), green strings (`#7EA86D`), and purple properties (`#A885B8`).
+The classic JetBrains Darcula theme, featuring the iconic warm color palette with golden functions (`#FFC66D`), orange keywords (`#CC7832`), green strings (`#6A8759`), and purple properties (`#9876AA`).
 
 ### Rider Light (New UI)
 The modern JetBrains New UI light theme, featuring a white editor canvas, cool gray sidebar (`#F7F8FA`), dark title bar (`#27282E`), and refined syntax highlighting with teal functions (`#00627A`), blue keywords (`#0033B3`), green strings (`#067D17`), and purple fields (`#871094`).
@@ -29,7 +29,7 @@ A faithful port of the Visual Studio IDE Dark theme, with key differences from V
 - **Namespaces as white**: `using System.Text` shows namespaces in white, not teal
 - **`using` keyword in blue**: Treated as a regular keyword (`#569CD6`), not purple
 - **VS IDE string color**: Pinkish `#D69D85` instead of orange `#CE9178`
-- **Comment color**: Muted gray `#7A7E85` instead of olive `#6A9955`
+- **Comment color**: VS IDE green `#57A64A` instead of VS Code's `#6A9955`
 - **Control flow keywords**: Lavender `#D8A0DF` instead of purple `#C586C0`
 
 Colors sourced from [Roslyn VisualStudio2019.xml](https://github.com/dotnet/roslyn/blob/main/src/VisualStudio/Core/Def/ColorSchemes/VisualStudio2019.xml) (MIT License).
@@ -65,56 +65,58 @@ An original "golden standard" dark theme synthesized from the best elements of t
 - **Dracula** — Vivid accent distinctiveness: every syntax role clearly separated
 
 **C# Semantic Depth (++ = Maximum)**:
-- Every type category has a unique color: classes (`#81C8BE` teal), structs (`#A6D9A6` sage), interfaces (`#B4BEFE` lavender), enums (`#EEBEBE` flamingo)
-- Properties (`#F4B8E4` pink) are distinct from variables (`#B6BCCE` foreground)
-- Parameters (`#E5C890` amber) are distinct from local variables
-- Control flow keywords (`#D8B0F8` italic) stand out from regular keywords (`#C9A0F5`)
+- Every type category has a unique color: classes (teal), structs (sage), interfaces (lavender), enums (flamingo)
+- Properties (pink) are distinct from variables (foreground)
+- Parameters (amber) are distinct from local variables
+- Control flow keywords (italic) stand out from regular keywords
 - Static members get italic styling across all categories
 - Enum members use italic to distinguish from the enum type
 
 **Apex Theme Family** — six variants, each with maximum C# semantic depth:
 | Variant | Color Temperature | Inspiration | Key Accent |
 |---------|------------------|-------------|------------|
-| **Ember++** | Warm pastels | Catppuccin + Night Owl warmth | `#8CAAEE` warm blue |
-| **Frost++** | Cool & modern | Tokyo Night blue-tinted | `#7AA2F7` azure |
-| **Steel++** | Balanced neutral | One Dark Pro balance | `#61AFEF` clear blue |
-| **Neon++** | Vibrant & bold | Dracula high energy | `#BD93F9` vivid purple |
-| **Carbon++** | Achromatic dark | Pure gray, measured saturation | `#78C8F0` steel blue |
-| **Pastel++** | Soft pastel | Achromatic BG, chalky pastels | `#8CBDC6` teal |
+| **Ember++** | Warm pastels | Catppuccin + Night Owl warmth | warm blue |
+| **Frost++** | Cool & modern | Tokyo Night blue-tinted | azure |
+| **Steel++** | Balanced neutral | One Dark Pro balance | clear blue |
+| **Neon++** | Vibrant & bold | Dracula high energy | vivid purple |
+| **Carbon++** | Achromatic dark | Pure gray, measured saturation | steel blue |
+| **Pastel++** | Soft pastel | Achromatic BG, chalky pastels | teal |
 
 All six use **maximum C# semantic depth (++)** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
 Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#.
 
+Every Apex palette is checked automatically against the **Apex Design Standard**: perceptual (APCA) text contrast with a ceiling against glare, a saturation ceiling for dark backgrounds, minimum perceptual color distance between token types, separation from plain text under red-green color-blindness simulation, and readable text on selections. Details are in [CLAUDE.md](CLAUDE.md#apex-design-system).
+
 ### Apex Pastel++ *(Soft & Chalky)*
-An achromatic dark theme with soft, chalky pastel syntax. Pure gray backgrounds (R=G=B) paired with teal keywords, lilac functions, and amber classes — entirely different hue families from Ember. Uses a 3-band WCAG luminance strategy to maintain readability across all pastels (S≤36%).
-- Keywords in pastel teal (`#8CBDC6`), functions in lilac (`#AA8BC1`)
-- Properties in pastel rose (`#E2C8CF`), parameters in chartreuse (`#C7D3B3`)
-- Five distinct type colors: classes in amber (`#D5CFB5`), structs in jade (`#8EBFAB`), interfaces in orchid (`#BB87B2`), enums in periwinkle (`#9393C5`)
+An achromatic dark theme with soft, chalky pastel syntax. Pure gray backgrounds (R=G=B) paired with teal keywords, lilac functions, and amber classes — entirely different hue families from Ember. Low chroma throughout (OKLCH C ≤ 0.09), with lightness spread and bold function declarations doing the work hue cannot.
+- Keywords in pastel teal, functions in lilac
+- Properties in pastel rose, parameters in chartreuse
+- Five distinct type colors: classes in amber, structs in jade, interfaces in orchid, enums in periwinkle
 
 ### Apex Frost++ *(Cool & Modern temperature)*
 A cool blue-tinted dark theme inspired by Tokyo Night Storm. Sleek and professional with sharp syntax against quiet chrome.
-- Keywords in azure blue (`#7AA2F7`), functions in cyan (`#7DCFFF`)
-- Properties in teal-green (`#73DACA`) for a cool, functional feel
-- Blue-gray comments (`#535D87`) blend into the cool background
+- Keywords in azure blue, functions in cyan
+- Properties in teal-green for a cool, functional feel
+- Blue-gray comments blend into the cool background
 
 ### Apex Steel++ *(Balanced Neutral)*
 A neutral, balanced dark theme inspired by One Dark Pro. Professional clarity without color temperature bias.
-- Keywords in purple (`#C678DD`), functions in blue (`#61AFEF`)
-- Properties in red-rose (`#E06C75`), the One Dark signature
-- Neutral gray comments (`#5B6270`) for clean readability
+- Keywords in purple, functions in blue
+- Properties in salmon-rose, the One Dark red lifted for readability
+- Neutral gray comments for clean readability
 
 ### Apex Neon++ *(Vibrant & Bold)*
 A high-energy dark theme inspired by Dracula. Maximum visual intensity with vivid, saturated colors.
-- Keywords in hot pink (`#FF79C6`), functions in neon green (`#50FA7B`)
-- Properties in bright orange (`#FFB86C`), electric and warm
-- Dracula blue-gray comments (`#566698`) stay quiet while neon blazes
+- Keywords in hot pink, functions in neon green
+- Properties in warm gold, apart from the golden parameters
+- Dracula blue-gray comments stay quiet while neon blazes
 
 ### Apex Carbon++ *(Achromatic Dark)*
-The only theme in the family with truly achromatic backgrounds (R=G=B). Pure graphite editor surface with zero color cast — every other Apex theme has blue or purple undertones. Syntax colors use measured saturation (25–54%) with hues evenly distributed across the color wheel for perfect temperature neutrality.
-- Keywords in dusty rose (`#E68CA5`), functions in steel blue (`#78C8F0`)
-- Properties in bright salmon (`#E8A898`), warm and clearly visible
-- Pure gray comments (`#6E6E6E`) — achromatic scaffolding for measured syntax
+The only theme in the family with truly achromatic backgrounds (R=G=B). Pure graphite editor surface with zero color cast — every other Apex theme has blue or purple undertones. Syntax hues are spread evenly across the color wheel for temperature neutrality.
+- Keywords in rose pink, functions in steel blue
+- Properties in bright salmon, warm and clearly visible
+- Pure gray comments — achromatic scaffolding for measured syntax
 
 ## Color Palette Comparison
 
@@ -122,161 +124,193 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 
 | Element        | New UI Dark   | Darcula       |
 |----------------|---------------|---------------|
-| Editor BG      | `#1E1F22`     | `#242424`     |
-| Sidebar BG     | `#2B2D30`     | `#2D2F31`     |
+| Editor BG      | `#1E1F22`     | `#2B2B2B`     |
+| Sidebar BG     | `#2B2D30`     | `#3C3F41`     |
 | Foreground     | `#BCBEC4`     | `#A9B7C6`     |
 | Keywords       | `#CF8E6D`     | `#CC7832`     |
-| Strings        | `#6AAB73`     | `#7EA86D`     |
+| Strings        | `#6AAB73`     | `#6A8759`     |
 | Functions      | `#56A8F5`     | `#FFC66D`     |
 | Numbers        | `#2AACB8`     | `#6897BB`     |
-| Properties     | `#C77DBB`     | `#A885B8`     |
-| Comments       | `#7A7E85`     | `#727272`     |
+| Properties     | `#C77DBB`     | `#9876AA`     |
+| Comments       | `#7A7E85`     | `#808080`     |
 | Annotations    | `#B3AE60`     | `#BBB529`     |
 | Accent         | `#3574F0`     | `#4A88C7`     |
 
+Apex palette tables are generated from the design tokens in [`design/apex/`](design/apex/). APCA Lc is the measured text contrast on the editor background.
+
 ### Apex Ember++ (Warm Pastels)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#141522` | Warm purple-tinted dark |
-| Sidebar BG      | `#1B1B2C` | Lower contrast than editor |
-| Foreground      | `#B6BCCE` | Warm off-white (softened) |
-| Keywords        | `#C9A0F5` | Catppuccin mauve + One Dark purple |
-| Control Flow    | `#D8B0F8` | Brighter purple, italic |
-| Strings         | `#A6D189` | Catppuccin green warmth |
-| Functions       | `#8CAAEE` | Night Owl blue (readability) |
-| Numbers         | `#F2B07A` | Peach/amber, warm |
-| Properties      | `#F4B8E4` | Catppuccin pink family |
-| Variables       | `#B6BCCE` | Foreground (Night Owl: data = white) |
-| Parameters      | `#E5C890` | Warm amber, Tokyo Night style |
-| Classes         | `#81C8BE` | Warm teal |
-| Structs         | `#A6D9A6` | Muted sage |
-| Interfaces      | `#B4BEFE` | Catppuccin lavender |
-| Enums           | `#EEBEBE` | Flamingo/coral |
-| Tags            | `#F38BA8` | Catppuccin red (shared with regexp) |
-| Attributes      | `#E5C890` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#60647A` | Warm muted gray |
-| Accent          | `#8CAAEE` | Warm blue |
+<!-- apex-palette:ember -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1C2E` | — | Warm purple-tinted dark |
+| Sidebar BG | `#222238` | — | Raised warm surface |
+| Selection | `#524892` | — | Muted violet, hue-matched to the background |
+| Foreground | `#D6DDEF` | 84 | Cool off-white, the brightest text so plain identifiers stand apart from tokens |
+| Variables | `#D6DDEF` | 84 | Same as foreground (Night Owl: data = white) |
+| Keywords | `#D69EFF` | 60 | Catppuccin mauve (signature) |
+| Control Flow | `#D7AEF7` | 66 | Lighter mauve, italic |
+| Strings | `#9BCA7E` | 65 | Catppuccin green |
+| Functions | `#77BAFF` | 61 | Night Owl blue (readability) |
+| Numbers | `#F3A666` | 62 | Peach / amber; also enum members, italic |
+| Properties | `#FFADD8` | 70 | Catppuccin pink |
+| Parameters | `#E8CA84` | 75 | Warm amber, Tokyo Night style |
+| Classes | `#81C6BC` | 63 | Warm teal |
+| Structs | `#B1E1B2` | 79 | Light sage |
+| Interfaces | `#B7C6FF` | 71 | Catppuccin lavender |
+| Enums | `#D8C0BB` | 70 | Dusty flamingo |
+| Type Parameters | `#6BE9F8` | 81 | Sky cyan |
+| Tags | `#FE989B` | 61 | Catppuccin red (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#E8CA84` | 75 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#80859C` | 36 | Warm muted gray-violet |
+| Doc Comments | `#767B89` | 31 | Dimmer gray-violet, italic |
+| Doc Keywords | `#998979` | 39 | Warm amber-sand |
+<!-- /apex-palette:ember -->
 
 ### Apex Frost++ (Cool & Modern)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#121326` | Cool blue-tinted dark |
-| Sidebar BG      | `#191A2E` | Cool, lower contrast |
-| Foreground      | `#A9B1D6` | Cool blue-white |
-| Keywords        | `#7AA2F7` | Azure blue |
-| Control Flow    | `#89B4FA` | Brighter blue, italic |
-| Strings         | `#9ECE6A` | Cool green |
-| Functions       | `#7DCFFF` | Tokyo Night cyan |
-| Numbers         | `#FF9E64` | Warm orange contrast pop |
-| Properties      | `#73DACA` | Teal-green |
-| Variables       | `#C0CAF5` | Cool near-white |
-| Parameters      | `#E0AF68` | Warm amber |
-| Classes         | `#2AC3DE` | Aqua |
-| Structs         | `#89DDFF` | Sky blue |
-| Interfaces      | `#BB9AF7` | Lavender-purple |
-| Enums           | `#F7768E` | Rose-pink |
-| Tags            | `#DE6A6A` | Coral red, kept apart from rose enums |
-| Attributes      | `#BAA478` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#535D87` | Cool blue-gray |
-| Accent          | `#7AA2F7` | Azure blue |
+<!-- apex-palette:frost -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1A1D30` | — | Cool blue-tinted dark |
+| Sidebar BG | `#22243A` | — | Raised frost surface |
+| Selection | `#334E9E` | — | Deep azure, hue-matched to the background |
+| Foreground | `#BABECE` | 66 | Cool silver (UI and plain text) |
+| Variables | `#DADEEC` | 85 | Frosted near-white, brighter than foreground |
+| Keywords | `#A1B5E5` | 61 | Frosted azure (signature) |
+| Control Flow | `#AAB9FF` | 65 | Brighter periwinkle-azure, italic |
+| Strings | `#B4DB78` | 75 | Cool lime green |
+| Functions | `#6CDAFF` | 74 | Tokyo Night cyan |
+| Numbers | `#F3A951` | 62 | Amber (warm contrast pop); also enum members, italic |
+| Properties | `#61E9C3` | 78 | Teal-green |
+| Parameters | `#C0B683` | 61 | Frosted sand (distant candlelight) |
+| Classes | `#00C7CC` | 60 | Aqua |
+| Structs | `#80CB93` | 64 | Frosted mint |
+| Interfaces | `#DB9EF8` | 61 | Lavender-orchid |
+| Enums | `#FF95B3` | 61 | Rose-pink (shared with regexp) |
+| Type Parameters | `#9AF4F3` | 89 | Ice cyan |
+| Tags | `#FEB29D` | 69 | Soft coral, apart from rose enums; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#C0B683` | 61 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7784B3` | 36 | Cool blue-gray |
+| Doc Comments | `#6F7AA0` | 31 | Dimmer blue-gray, italic |
+| Doc Keywords | `#788EA7` | 39 | Cool steel-blue |
+<!-- /apex-palette:frost -->
 
 ### Apex Steel++ (Balanced Neutral)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#16191F` | Neutral dark gray |
-| Sidebar BG      | `#1D2028` | Neutral lighter |
-| Foreground      | `#ABB2BF` | One Dark neutral |
-| Keywords        | `#C678DD` | One Dark purple |
-| Control Flow    | `#D183E8` | Brighter purple, italic |
-| Strings         | `#98C379` | One Dark green |
-| Functions       | `#61AFEF` | One Dark blue |
-| Numbers         | `#D19A66` | One Dark orange |
-| Properties      | `#E06C75` | One Dark red-rose |
-| Variables       | `#ABB2BF` | Foreground |
-| Parameters      | `#E5C07B` | Golden yellow |
-| Classes         | `#56B6C2` | Cyan-teal |
-| Structs         | `#73C990` | Balanced green |
-| Interfaces      | `#C8A2D6` | Soft lavender |
-| Enums           | `#E5A6A6` | Soft coral |
-| Tags            | `#8579D8` | Periwinkle, kept apart from red-rose properties |
-| Attributes      | `#E5C07B` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#5B6270` | Neutral gray |
-| Accent          | `#61AFEF` | Clear blue |
+<!-- apex-palette:steel -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1E25` | — | Neutral dark gray |
+| Sidebar BG | `#22252E` | — | Raised neutral surface |
+| Selection | `#445277` | — | Slate blue |
+| Foreground | `#D1D8E5` | 81 | Neutral near-white |
+| Variables | `#D1D8E5` | 81 | Same as foreground |
+| Keywords | `#E598FA` | 61 | One Dark purple, lifted for contrast (signature) |
+| Control Flow | `#E3A9F7` | 66 | Lighter purple, italic |
+| Strings | `#A3C480` | 63 | One Dark green |
+| Functions | `#4FBFFF` | 61 | One Dark blue |
+| Numbers | `#DCAD6D` | 61 | One Dark orange; also enum members, italic |
+| Properties | `#FF9A87` | 61 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
+| Parameters | `#F5CA80` | 76 | Golden yellow |
+| Classes | `#8ABFBB` | 61 | Muted cyan-teal |
+| Structs | `#43CC88` | 61 | Jade green |
+| Interfaces | `#CDABC7` | 61 | Soft mauve |
+| Enums | `#F6BCB9` | 73 | Soft coral |
+| Type Parameters | `#83E7D5` | 80 | Mint |
+| Tags | `#A4B1FA` | 61 | Periwinkle, apart from salmon properties; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#F5CA80` | 76 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7E8695` | 36 | Neutral gray |
+| Doc Comments | `#767B88` | 31 | Dimmer neutral gray, italic |
+| Doc Keywords | `#928B80` | 39 | Warm sand |
+<!-- /apex-palette:steel -->
 
 ### Apex Neon++ (Vibrant & Bold)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#16162A` | Deep neon-dark |
-| Sidebar BG      | `#1E1E40` | Dark purple |
-| Foreground      | `#C2C2CA` | Softened near-white |
-| Keywords        | `#FF79C6` | Hot pink |
-| Control Flow    | `#FF92D0` | Brighter pink, italic |
-| Strings         | `#F1FA8C` | Electric yellow-green |
-| Functions       | `#50FA7B` | Neon green |
-| Numbers         | `#BD93F9` | Vivid purple |
-| Properties      | `#FFB86C` | Bright orange |
-| Variables       | `#C2C2CA` | Softened near-white |
-| Parameters      | `#FFD580` | Warm golden |
-| Classes         | `#8BE9FD` | Electric cyan |
-| Structs         | `#69FF94` | Bright green |
-| Interfaces      | `#CAA0F5` | Vivid lavender |
-| Enums           | `#FF6E6E` | Neon coral |
-| Tags            | `#FF6E6E` | Neon red |
-| Attributes      | `#EFD090` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#566698` | Dracula blue-gray |
-| Accent          | `#BD93F9` | Vivid purple |
+<!-- apex-palette:neon -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1B34` | — | Deep neon-dark |
+| Sidebar BG | `#23234B` | — | Raised dark purple |
+| Selection | `#4C4E7F` | — | Indigo |
+| Foreground | `#D5D6DE` | 80 | Near-white |
+| Variables | `#D5D6DE` | 80 | Same as foreground |
+| Keywords | `#FF93C6` | 61 | Hot pink (signature) |
+| Control Flow | `#F8A5D4` | 66 | Lighter pink, italic |
+| Strings | `#CEF09F` | 89 | Pale yellow-green |
+| Functions | `#59DE7A` | 70 | Neon green |
+| Numbers | `#D3A0FF` | 61 | Vivid purple; also enum members, italic |
+| Properties | `#D1B580` | 62 | Warm gold-sand |
+| Parameters | `#FCC978` | 77 | Warm golden |
+| Classes | `#69CDE1` | 66 | Electric cyan |
+| Structs | `#77F8A6` | 86 | Bright mint |
+| Interfaces | `#C2AED4` | 61 | Soft lilac |
+| Enums | `#8CB6FF` | 61 | Electric blue |
+| Type Parameters | `#9DF4F4` | 89 | Ice cyan |
+| Tags | `#FA9D81` | 61 | Neon coral; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#FCC978` | 77 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7384B8` | 36 | Dracula blue-gray |
+| Doc Comments | `#6F78AD` | 31 | Dimmer blue-purple, italic |
+| Doc Keywords | `#97869E` | 39 | Muted lilac |
+<!-- /apex-palette:neon -->
 
 ### Apex Carbon++ (Achromatic Dark)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#181818` | Pure gray (R=G=B=24) |
-| Sidebar BG      | `#202020` | Pure gray, raised surface |
-| Foreground      | `#C2C2C2` | Softened silver |
-| Keywords        | `#E68CA5` | Dusty rose, brighter |
-| Control Flow    | `#F09CB5` | Brighter rose, italic |
-| Strings         | `#9AD68A` | Sage green, brighter |
-| Functions       | `#78C8F0` | Steel blue, brighter |
-| Numbers         | `#D9B086` | Warm sand |
-| Properties      | `#E8A898` | Bright salmon (hue ~9°, brighter for visibility) |
-| Variables       | `#C2C2C2` | Softened silver (achromatic) |
-| Parameters      | `#A8C98E` | Eucalyptus sage (hue ~100°, cooled) |
-| Classes         | `#66CACA` | Bright turquoise, brighter |
-| Structs         | `#7AD6A2` | Malachite green, brighter |
-| Interfaces      | `#B896D8` | Bright amethyst, brighter |
-| Enums           | `#D48C94` | Bright garnet, brighter |
-| Tags            | `#C07070` | Muted brick (shared with regexp) |
-| Attributes      | `#A8C98E` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#6E6E6E` | Pure gray (achromatic) |
-| Accent          | `#78C8F0` | Steel blue |
+<!-- apex-palette:carbon -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1F1F1F` | — | Pure gray (R=G=B=31) |
+| Sidebar BG | `#272727` | — | Pure gray, raised surface |
+| Selection | `#444444` | — | Pure gray (R=G=B) |
+| Foreground | `#DBDBDB` | 83 | Light silver (achromatic) |
+| Variables | `#DBDBDB` | 83 | Same as foreground |
+| Keywords | `#FF94BF` | 61 | Rose pink (signature) |
+| Control Flow | `#FAA7BF` | 66 | Lighter rose, italic |
+| Strings | `#B1EB88` | 83 | Spring green |
+| Functions | `#67CDFB` | 68 | Steel blue |
+| Numbers | `#E4BD73` | 68 | Warm sand-gold; also enum members, italic |
+| Properties | `#FF9C6A` | 61 | Salmon-coral |
+| Parameters | `#A6C68C` | 64 | Eucalyptus sage (shared with decorators) |
+| Classes | `#5EF4FE` | 86 | Bright turquoise |
+| Structs | `#64E1A5` | 73 | Malachite green |
+| Interfaces | `#CDA5F4` | 61 | Amethyst |
+| Enums | `#A7B6D8` | 61 | Slate periwinkle |
+| Type Parameters | `#5BC7B5` | 61 | Sea green |
+| Tags | `#D6ACA0` | 61 | Dusty clay (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#A6C68C` | 64 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#868686` | 36 | Pure gray |
+| Doc Comments | `#7C7C7C` | 31 | Dimmer pure gray, italic |
+| Doc Keywords | `#958A83` | 39 | Near-achromatic sand |
+<!-- /apex-palette:carbon -->
 
 ### Apex Pastel++ (Soft & Chalky)
 
-| Role            | Hex       | Design Source |
-|-----------------|-----------|---------------|
-| Editor BG       | `#1F1F1F` | Pure gray (R=G=B=31) |
-| Sidebar BG      | `#272727` | Pure gray, raised surface |
-| Foreground      | `#BEBBBD` | Near-achromatic warm gray |
-| Keywords        | `#8CBDC6` | Pastel teal (signature) |
-| Control Flow    | `#ABCBD2` | Brighter teal, italic |
-| Strings         | `#97BF93` | Pastel sage |
-| Functions       | `#AA8BC1` | Pastel lilac (LOW band) |
-| Numbers         | `#DECBC4` | Pastel salmon |
-| Properties      | `#E2C8CF` | Pastel rose (HIGH band) |
-| Variables       | `#BEBBBD` | Foreground |
-| Parameters      | `#C7D3B3` | Pastel chartreuse |
-| Classes         | `#D5CFB5` | Pastel amber (HIGH band) |
-| Structs         | `#8EBFAB` | Pastel jade (MID band) |
-| Interfaces      | `#BB87B2` | Pastel orchid (LOW band) |
-| Enums           | `#9393C5` | Pastel periwinkle (LOW band) |
-| Tags            | `#E098A8` | Pastel rose (shared with regexp) |
-| Attributes      | `#C7D3B3` | Parameter color (attributes, JSX props, CSS selectors) |
-| Comments        | `#6E6A6C` | Near-achromatic warm gray |
-| Accent          | `#8CBDC6` | Teal |
+<!-- apex-palette:pastel -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1F1F1F` | — | Pure gray (R=G=B=31) |
+| Sidebar BG | `#272727` | — | Pure gray, raised surface |
+| Selection | `#424242` | — | Pure gray (R=G=B) |
+| Foreground | `#CBC8CA` | 72 | Near-achromatic warm gray |
+| Variables | `#CBC8CA` | 72 | Same as foreground |
+| Keywords | `#6FC2D2` | 61 | Pastel teal (signature) |
+| Control Flow | `#8DE4F2` | 80 | Lighter teal, italic |
+| Strings | `#97C094` | 61 | Pastel sage |
+| Functions | `#BCADE9` | 61 | Pastel lilac |
+| Numbers | `#FFDBC2` | 87 | Pastel peach; also enum members, italic |
+| Properties | `#FFD5EC` | 86 | Pastel rose |
+| Parameters | `#CCE2A9` | 82 | Pastel chartreuse |
+| Classes | `#D7B77D` | 64 | Pastel amber |
+| Structs | `#A1D3BB` | 71 | Pastel jade |
+| Interfaces | `#E4ABD4` | 65 | Pastel orchid |
+| Enums | `#CCC4F5` | 72 | Pastel periwinkle |
+| Type Parameters | `#B1B5C4` | 61 | Pastel slate |
+| Tags | `#EAA3A3` | 61 | Pastel coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#CCE2A9` | 82 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#898587` | 36 | Near-achromatic warm gray |
+| Doc Comments | `#7D7B7C` | 31 | Dimmer gray, italic |
+| Doc Keywords | `#8C8C8C` | 39 | Neutral gray |
+<!-- /apex-palette:pastel -->
 
 ## Credits
 

@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.11.0] - 2026-12-19
+
+### Added
+- **Apex design system**: one token file per Apex theme (`design/apex/{variant}.json`) holds every palette role with a design note, and `design/apex/rules.json` holds every threshold. Three dev scripts (not shipped in the VSIX): `npm test` audits the themes against their tokens and the rules, `npm run sync` pushes token changes into the theme files (including derived overlays), `npm run docs` regenerates the Apex palette tables in README.md, CLAUDE.md and copilot-instructions.md.
+- **Ported theme fidelity audit** (`scripts/ported-audit.js`, part of `npm test`): every ported theme is checked against the official files of the IDE it ports, pinned to a commit in `design/ported/sources.json` (intellij-community, Roslyn, VS Code). Mapped roles must match their source key exactly (JetBrains schemes resolved through `parent_scheme`, `baseAttributes` and the Java fallback keys), and every other color must appear in the sources or be listed under `unsourced` with the reason.
+- **CI**: `.github/workflows/apex-design.yml` runs `npm test` on pull requests that touch themes, tokens, scripts or docs.
+- **Apex Design Standard** (CLAUDE.md / copilot-instructions.md), replacing the WCAG minimums, HSL hue-gap and luminance-ratio rules with research-backed checks: APCA text contrast with a dark-mode halation ceiling, OKLCH chroma ceilings, OKLab color distance between token types (scaled for small text), separation from plain text under deuteranopia/protanopia simulation, selection visibility and readability, bracket distance, line-number and workbench text contrast. Sources and calibration against Dark+, One Dark Pro, Tokyo Night, Catppuccin, Dracula and GitHub Dark are documented.
+
+### Changed
+- **Apex themes (all 6)**: palettes re-tuned with the smallest changes that meet the new standard (lightness first, chroma second, hue by at most 15°). Notable effects:
+  - **Selections** in Ember, Frost, Steel and Neon are darker (3.0–3.2:1 → 2.16:1 vs editor). The old selections hid comments completely when selected (APCA Lc 0); comments now stay readable (Lc 21). Carbon and Pastel keep their selections.
+  - **Comments** are brighter in every theme (APCA Lc 19–25 → 36; the old values sat below APCA's Lc 30 minimum for any text), with doc comments one step dimmer (Lc 31) and doc keywords above both (Lc 39).
+  - **Foreground / variables** are lighter (Lc 59–72 → 72–85) so plain identifiers read differently from highlighted tokens, also with red-green color blindness.
+  - **Syntax colors** below APCA Lc 60 were lifted (lowest was Lc 41 in Steel). Steel's keywords and properties change most (One Dark purple and red lifted to `#E598FA` and `#FF9A87`).
+  - Near-duplicate roles separated: Carbon class vs type parameter (were 0.5 ΔE apart), string vs struct in several themes, Pastel number vs property and parameter vs class.
+  - **Line numbers** brighter (Lc 10–13 → 28; below Lc 15 counts as invisible).
+  - Pastel drops its "3-band" luminance scheme: its low band (functions, interfaces, enums at Lc 44) was below the content-text floor.
+- **Theme Auditor agent**: runs `npm test` for all metrics and only checks the remaining structural rules by hand.
+- Apex README prose no longer repeats hex values; the generated tables are the reference.
+
+### Fixed
+- **Ported themes now match their sources** (found by the new fidelity audit):
+  - **Rider Dark (New UI)**: editor selection `#2E436E` → `#214283` (the scheme's `SELECTION_BACKGROUND`, inherited from Darcula; list selections keep the UI's `#2E436E`), HTML attribute names `#BCBEC4` → `#BABABA`, input validation borders, find range highlight, terminal ANSI colors from the scheme's console colors.
+  - **Rider Dark (Darcula)**: panels, sidebar, tab strip and widgets `#2D2F31` → `#3C3F41` and UI text `#D0D0D0` → `#BBBBBB` (Darcula's `*.background` / `*.foreground`), default button `#4A88C7` → `#365880`, word highlights and find match use the scheme's own colors instead of accent overlays, deleted-line gutter `#BC3F3C` → `#656E76`, seven invented grays and blues replaced by Darcula UI keys, terminal ANSI colors.
+  - **Rider Light (New UI)**: HTML tag names `#080808` → `#0033B3` (angle brackets stay text color), inactive title bar text, terminal ANSI colors.
+  - **Rider Light (Classic)**: HTML tag names `#000000` → `#000080`, active line number `#787878` → `#999999`, default button `#4083C9` → `#528CC7`, bracket match and find match borders, active link color, terminal ANSI colors.
+  - **Visual Studio Dark 2019 / 2022**: TextMate comments `#7A7E85` → `#57A64A`, doc comments `#656A6E` → `#608B4E` and doc tags `#A89888` → `#608B4E` (Rider colors had leaked in). **2026**: TextMate doc tags `#C8C8C8` → `#608B4E`. **All three**: `descriptionForeground` `#9DA0A8` (a Rider gray) → VS Code's default `#CCCCCCB3`.
+  - README's Darcula descriptions and comparison column listed colors the theme never used; corrected.
+- **Apex Frost++, Steel++**: secondary buttons kept readable after the line-number change (`button.secondaryBackground` stays dark; Frost's secondary button text now uses the variable color, Lc 48 → 73).
+- README palette tables had drifted from the theme files (for example Neon and Ember's editor background); they are now generated.
+
 ## [0.10.0] - 2026-12-19
 
 ### Added

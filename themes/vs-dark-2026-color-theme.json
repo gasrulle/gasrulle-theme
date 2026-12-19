@@ -276,7 +276,7 @@
         // ── Focus Border ────────────────────────────────────────
         "focusBorder": "#007FD4",
         "foreground": "#CCCCCC",
-        "descriptionForeground": "#9DA0A8",
+        "descriptionForeground": "#CCCCCCB3",
         "errorForeground": "#F14C4C",
         "widget.shadow": "#000000",
         "widget.border": "#2C2C2C",
@@ -364,7 +364,7 @@
                 "entity.name.type.instance.jsdoc"
             ],
             "settings": {
-                "foreground": "#C8C8C8"
+                "foreground": "#608B4E"
             }
         },
         // ── Keywords / Control ──────────────────────────────────

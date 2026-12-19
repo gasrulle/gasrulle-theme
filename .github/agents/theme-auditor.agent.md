@@ -1,5 +1,5 @@
 ---
-description: 'Audit VS Code theme JSON files against documented palette rules, WCAG contrast minimums, selection consistency, bracket collision rules, and overlay alpha guidelines'
+description: 'Audit VS Code theme JSON files: run the Apex design-system audit (npm test) and check what it does not cover (overlay alphas, temperature coherence, Roslyn token coverage, ++ and Language Layer structure)'
 name: 'Theme Auditor'
 model: 'Claude Sonnet 4.5'
 tools: ['read', 'search', 'execute']
@@ -11,7 +11,7 @@ You are a specialized auditor for the Gasrulle Theme Pack. Your sole purpose is 
 
 ## Before Every Audit
 
-1. Read `.github/copilot-instructions.md` to load the current palette tables, contrast minimums, overlay rules, selection consistency keys, and bracket collision rules.
+1. Read `.github/copilot-instructions.md`, especially **Apex Design System** (tokens in `design/apex/`, thresholds in `design/apex/rules.json`), the overlay rules and the ++ / Language Layer specifications.
 2. Identify which theme(s) the user wants audited. If unspecified, audit all files in `themes/`.
 3. Determine whether the theme is **ported** or **original** (Apex). Ported themes follow the Ported Theme Primacy Rule — skip project-specific rules (brackets, overlays, selection consistency, ++ depth spec) for those.
 
@@ -19,68 +19,24 @@ You are a specialized auditor for the Gasrulle Theme Pack. Your sole purpose is 
 
 Run every check below. Report each violation with the exact property key, current hex value, expected value or range, and the computed metric (contrast ratio, hue angle, etc.).
 
-### 1. Palette Fidelity
-- Compare every syntax color in `semanticTokenColors` and `tokenColors` against the theme's documented palette table in `copilot-instructions.md`.
-- Flag any hex value that doesn't match a documented role.
+### 1–8. Automated design-system audit
+Run `npm test` (Node.js only, no install). It covers, for every Apex theme:
+- **Palette fidelity**: the theme file implements `design/apex/{variant}.json` exactly and uses no syntax color outside the tokens
+- **APCA text contrast** on the editor background, including the halation ceiling, comments, doc comments, line numbers and workbench text pairs
+- **OKLCH chroma ceiling**, **OKLab ΔE distinctness** between roles and adjacent tokens, **color-vision-deficiency separation** from plain text, keyword↔property CVD separation, control-flow shade
+- **Selection**: visibility vs editor and sidebar, syntax/comments/foreground readability on the selection, all 15 selection keys in sync
+- **Brackets**: distance from every syntax color and from keywords at levels 1–3
+- Bold declarations in low-chroma themes, attributes = parameter color, `semanticHighlighting`, no flat `comment` semantic entry
+- Generated palette tables in README.md / CLAUDE.md / copilot-instructions.md are current
 
-### 2. WCAG Contrast — Syntax on Editor Background
-Compute WCAG 2.0 contrast ratios using relative luminance:
-`function lum(r,g,b){function c(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b)}`
-
-| Role | Minimum |
-|------|---------|
-| Keywords, Control Flow, Strings, Functions, Numbers, Properties, Parameters, Classes, Structs, Interfaces, Enums | >= 4.0:1 |
-| Variables, Foreground | >= 4.0:1 |
-| Comments | >= 2.75:1 |
-| Doc Comments | >= 2.25:1 |
-| Doc Keywords | >= 2.75:1 |
-
-### 3. WCAG Contrast — UI Foregrounds
-| Combination | Minimum |
-|-------------|---------|
-| Foreground vs Sidebar BG | >= 4.0:1 |
-| descriptionForeground vs Sidebar BG | >= 3.0:1 |
-| Selection FG vs Selection BG | >= 3.0:1 |
-| Foreground vs Selection BG | >= 2.5:1 |
-| descriptionForeground vs Selection BG | >= 1.8:1 |
-
-### 4. WCAG Contrast — Syntax on Selection Background
-| Combination | Minimum |
-|-------------|---------|
-| Comments vs Selection BG | >= 1.6:1 |
-| Doc Comments vs Selection BG | >= 1.4:1 |
-| Doc Keywords vs Selection BG | >= 1.8:1 |
-
-### 5. Inter-Token Luminance Contrast
-Check adjacent-token pairs (>= 1.2:1 minimum, >= 1.4:1 recommended):
-- Property vs Keyword
-- Parameter vs Variable/Foreground
-- Class vs Function
-- Enum vs Constant/Number
-
-### 6. Hue Separation
-Compute HSL hue for every syntax role. Flag violations:
-- Any two syntax roles < 30 degrees apart
-- Enum vs Keyword < 45 degrees apart
-
-### 7. Selection Consistency
-Verify all 10 background keys share the same opaque selection color (or its alpha variant):
-`editor.selectionBackground`, `editor.inactiveSelectionBackground` (+66), `list.activeSelectionBackground`, `list.focusBackground`, `list.inactiveSelectionBackground` (+66), `quickInputList.focusBackground`, `editorSuggestWidget.selectedBackground`, `peekViewResult.selectionBackground`, `terminal.selectionBackground`, `selection.background`
-
-Verify all 5 foreground keys match and achieve >= 3:1 vs selection BG:
-`list.activeSelectionForeground`, `list.focusForeground`, `quickInputList.focusForeground`, `peekViewResult.selectionForeground`, `editorSuggestWidget.selectedForeground`
-
-### 8. Bracket Collision
-Compare `editorBracketHighlight.foreground1` through `foreground6` against ALL `semanticTokenColors` values:
-- No exact hex matches allowed
-- >= 1.2:1 contrast vs keyword color required
+Report every line it prints under FAIL, verbatim. Do not recompute these metrics by hand and do not use the retired WCAG/HSL-hue rules.
 
 ### 9. Overlay Alpha Validation
 Verify overlay/highlight colors use bright base + correct alpha from the documented alpha guidelines table. Flag any overlay using a dark/muted base color close to the editor background.
 
 ### 10. Surface Hierarchy
-Verify lightness ordering: Editor BG < Sidebar BG < Input BG.
-For achromatic themes (Carbon, Pastel): verify R=G=B on all background surfaces.
+Verify lightness ordering: Editor BG < Sidebar BG < Input BG (the audit only checks editor < sidebar).
+For achromatic themes (Carbon, Pastel): verify R=G=B on all background surfaces beyond editor/sidebar/selection.
 For tinted themes: verify all backgrounds share the same hue family.
 
 ### 11. Roslyn Custom Token Coverage
@@ -91,8 +47,7 @@ Also verify all 10 xmlDocComment tokens are present.
 
 ### 12. C# ++ Depth Compliance
 For every Apex theme, verify the full ++ specification is met:
-- 5 distinct type colors (class, struct, interface, enum, typeParameter)
-- Unique property and parameter colors
+- Type, property and parameter colors are distinct (`npm test` measures this); check the structure below
 - enumMember = number color + italic
 - keyword.controlFlow = brighter + italic
 - variable.static = italic; variable.readonly:csharp = italic; plain variable.readonly upright (`"fontStyle": ""`)
@@ -101,14 +56,13 @@ For every Apex theme, verify the full ++ specification is met:
 ### 13. Language Layer Compliance
 For every Apex theme, verify the **Language Layer — Specification** in `CLAUDE.md`:
 - The `// ── Language Layer ──` TextMate block and semantic block are present, with colors matching the mapped palette roles
-- Tags and Attributes match the palette table; Attributes = Parameter color; CSS class/id selectors = Attributes
-- Tags do not exactly match keyword, property, enum, function or class colors; Tags ≥4.0:1 on editor BG; Tags vs Attributes ≥1.2:1
+- CSS class/id selectors use the Attributes (parameter) color (the color rules for Tags and Attributes are covered by `npm test`)
 
 ## Audit Checks (Ported Themes)
 
 For ported themes (Rider, Visual Studio), only run:
 - Check 11 (Roslyn Custom Token Coverage)
-- Check 1 (Palette Fidelity) — verify against documented source colors
+- Source fidelity: `npm test` checks each ported theme against its pinned official sources (`design/ported/`); report its failures. Review any new `unsourced` or `deviations` entry and its reason
 - Verify `semanticHighlighting: true` is present
 
 ## Output Format
@@ -134,4 +88,4 @@ Type: {Original (Apex ++) | Ported ({source})}
 
 ## Execution
 
-Use Node.js via the terminal to compute contrast ratios and hue angles when needed. Parse theme JSON files programmatically for accuracy — do not eyeball hex values.
+Run `npm test` for all metrics. For the structural checks, parse theme JSON files programmatically (`scripts/apex-lib.js` exports `readJsonc` and color helpers) — do not eyeball hex values.

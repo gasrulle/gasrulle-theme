@@ -1,0 +1,76 @@
+{
+    "name": "Apex Steel++",
+    "description": "Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature bias.",
+    "theme": "themes/apex-steel-pp-color-theme.json",
+    "temperature": "neutral",
+    "achromaticSurfaces": false,
+    "chromaMax": 0.16,
+    "surfaces": {
+        "editor": "#1B1E25",
+        "sidebar": "#22252E",
+        "selection": "#445277",
+        "selectionForeground": "#D1D8E5"
+    },
+    "ui": {
+        "lineNumber": "#6F7583",
+        "activeLineNumber": "#939AA7"
+    },
+    "syntax": {
+        "foreground": "#D1D8E5",
+        "variable": "#D1D8E5",
+        "keyword": "#E598FA",
+        "controlFlow": "#E3A9F7",
+        "string": "#A3C480",
+        "function": "#4FBFFF",
+        "number": "#DCAD6D",
+        "property": "#FF9A87",
+        "parameter": "#F5CA80",
+        "class": "#8ABFBB",
+        "struct": "#43CC88",
+        "interface": "#CDABC7",
+        "enum": "#F6BCB9",
+        "typeParameter": "#83E7D5",
+        "tag": "#A4B1FA",
+        "namespace": "#939AA7",
+        "operator": "#939AA8",
+        "punctuation": "#939AA8",
+        "decorator": "#F5CA80",
+        "regexp": "#FF9A87"
+    },
+    "comments": {
+        "comment": "#7E8695",
+        "docBody": "#767B88",
+        "docKeyword": "#928B80"
+    },
+    "brackets": [
+        "#DDC04E",
+        "#67D3B2",
+        "#C98B6B",
+        "#A4E068",
+        "#FFD6D4",
+        "#ACC9E3"
+    ],
+    "notes": {
+        "editor": "Neutral dark gray",
+        "sidebar": "Raised neutral surface",
+        "selection": "Slate blue",
+        "foreground": "Neutral near-white",
+        "variable": "Same as foreground",
+        "keyword": "One Dark purple, lifted for contrast (signature)",
+        "controlFlow": "Lighter purple, italic",
+        "string": "One Dark green",
+        "function": "One Dark blue",
+        "number": "One Dark orange",
+        "property": "Salmon-rose (One Dark red, lifted for contrast; shared with regexp)",
+        "parameter": "Golden yellow",
+        "class": "Muted cyan-teal",
+        "struct": "Jade green",
+        "interface": "Soft mauve",
+        "enum": "Soft coral",
+        "typeParameter": "Mint",
+        "tag": "Periwinkle, apart from salmon properties",
+        "comment": "Neutral gray",
+        "docBody": "Dimmer neutral gray, italic",
+        "docKeyword": "Warm sand"
+    }
+}

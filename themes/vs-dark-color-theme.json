@@ -269,7 +269,7 @@
         // ── Focus Border ────────────────────────────────────────
         "focusBorder": "#007FD4",
         "foreground": "#CCCCCC",
-        "descriptionForeground": "#9DA0A8",
+        "descriptionForeground": "#CCCCCCB3",
         "errorForeground": "#F14C4C",
         "widget.shadow": "#000000",
         "widget.border": "#2D2D2E",
@@ -332,7 +332,7 @@
                 "punctuation.definition.comment"
             ],
             "settings": {
-                "foreground": "#7A7E85"
+                "foreground": "#57A64A"
             }
         },
         // ── XML Doc Comments ────────────────────────────────────
@@ -343,7 +343,7 @@
                 "comment.block.javadoc"
             ],
             "settings": {
-                "foreground": "#656A6E",
+                "foreground": "#608B4E",
                 "fontStyle": "italic"
             }
         },
@@ -356,7 +356,7 @@
                 "entity.name.type.instance.jsdoc"
             ],
             "settings": {
-                "foreground": "#A89888"
+                "foreground": "#608B4E"
             }
         },
         // ── Keywords / Control ──────────────────────────────────

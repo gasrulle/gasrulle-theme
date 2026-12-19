@@ -1,0 +1,76 @@
+{
+    "name": "Apex Ember++",
+    "description": "Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (semantics), One Dark Pro (C# scoping) and Dracula (distinctiveness).",
+    "theme": "themes/apex-ember-pp-color-theme.json",
+    "temperature": "warm",
+    "achromaticSurfaces": false,
+    "chromaMax": 0.16,
+    "surfaces": {
+        "editor": "#1B1C2E",
+        "sidebar": "#222238",
+        "selection": "#524892",
+        "selectionForeground": "#D7DEF0"
+    },
+    "ui": {
+        "lineNumber": "#71738B",
+        "activeLineNumber": "#9599B1"
+    },
+    "syntax": {
+        "foreground": "#D6DDEF",
+        "variable": "#D6DDEF",
+        "keyword": "#D69EFF",
+        "controlFlow": "#D7AEF7",
+        "string": "#9BCA7E",
+        "function": "#77BAFF",
+        "number": "#F3A666",
+        "property": "#FFADD8",
+        "parameter": "#E8CA84",
+        "class": "#81C6BC",
+        "struct": "#B1E1B2",
+        "interface": "#B7C6FF",
+        "enum": "#D8C0BB",
+        "typeParameter": "#6BE9F8",
+        "tag": "#FE989B",
+        "namespace": "#9399B2",
+        "operator": "#9AA2C0",
+        "punctuation": "#9AA2C0",
+        "decorator": "#E8CA84",
+        "regexp": "#FE989B"
+    },
+    "comments": {
+        "comment": "#80859C",
+        "docBody": "#767B89",
+        "docKeyword": "#998979"
+    },
+    "brackets": [
+        "#FEDD77",
+        "#58DEB8",
+        "#B39380",
+        "#B4E870",
+        "#FFCDDA",
+        "#A6D6E8"
+    ],
+    "notes": {
+        "editor": "Warm purple-tinted dark",
+        "sidebar": "Raised warm surface",
+        "selection": "Muted violet, hue-matched to the background",
+        "foreground": "Cool off-white, the brightest text so plain identifiers stand apart from tokens",
+        "variable": "Same as foreground (Night Owl: data = white)",
+        "keyword": "Catppuccin mauve (signature)",
+        "controlFlow": "Lighter mauve, italic",
+        "string": "Catppuccin green",
+        "function": "Night Owl blue (readability)",
+        "number": "Peach / amber",
+        "property": "Catppuccin pink",
+        "parameter": "Warm amber, Tokyo Night style",
+        "class": "Warm teal",
+        "struct": "Light sage",
+        "interface": "Catppuccin lavender",
+        "enum": "Dusty flamingo",
+        "typeParameter": "Sky cyan",
+        "tag": "Catppuccin red (shared with regexp)",
+        "comment": "Warm muted gray-violet",
+        "docBody": "Dimmer gray-violet, italic",
+        "docKeyword": "Warm amber-sand"
+    }
+}

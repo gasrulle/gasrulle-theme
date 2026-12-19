@@ -1,0 +1,57 @@
+{
+    "$comment": "Official sources of the ported themes, pinned to a commit so the fidelity audit (npm test) is reproducible. Port configs in this folder name a repository by its key. To move a port to a newer upstream version, change the commit here, run npm test and review every reported difference.",
+    "repos": {
+        "intellij": {
+            "repo": "JetBrains/intellij-community",
+            "commit": "d9fa1ea3ddc8a7aee55f65a7f1c88b0d2525c642",
+            "license": "Apache-2.0",
+            "note": "JetBrains editor color schemes and UI themes (master, 2026-12-19)"
+        },
+        "roslyn": {
+            "repo": "dotnet/roslyn",
+            "commit": "73470d978c7389401c92365a7161ebe6efef58ba",
+            "license": "MIT",
+            "note": "Visual Studio C# classification colors (main, 2026-12-19)"
+        },
+        "vscode": {
+            "repo": "microsoft/vscode",
+            "commit": "efda38e70c05a91a89e6d8261990aa2463b935bd",
+            "license": "MIT",
+            "note": "VS Code built-in themes and workbench color defaults (main, 2026-12-19)"
+        }
+    },
+    "shared": {
+        "intellijFallbacks": [
+            "platform/core-api/src/com/intellij/openapi/editor/HighlighterColors.java",
+            "platform/core-api/src/com/intellij/openapi/editor/DefaultLanguageHighlighterColors.java",
+            "xml/xml-psi-impl/src/com/intellij/openapi/editor/XmlHighlighterColors.java",
+            "platform/platform-api/src/com/intellij/execution/process/ConsoleHighlighter.java"
+        ],
+        "vscodeRegistryFiles": [
+            "src/vs/editor/browser/widget/multiDiffEditor/colors.ts",
+            "src/vs/editor/common/core/editorColorRegistry.ts",
+            "src/vs/editor/contrib/folding/browser/foldingDecorations.ts",
+            "src/vs/editor/contrib/peekView/browser/peekView.ts",
+            "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+            "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+            "src/vs/platform/actionWidget/browser/actionWidget.ts",
+            "src/vs/platform/theme/common/colors/baseColors.ts",
+            "src/vs/platform/theme/common/colors/editorColors.ts",
+            "src/vs/platform/theme/common/colors/inputColors.ts",
+            "src/vs/platform/theme/common/colors/listColors.ts",
+            "src/vs/platform/theme/common/colors/menuColors.ts",
+            "src/vs/platform/theme/common/colors/minimapColors.ts",
+            "src/vs/platform/theme/common/colors/miscColors.ts",
+            "src/vs/platform/theme/common/colors/quickpickColors.ts",
+            "src/vs/workbench/common/theme.ts",
+            "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+            "src/vs/workbench/contrib/debug/browser/exceptionWidget.ts",
+            "src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts",
+            "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+            "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+            "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+            "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+            "extensions/git/package.json"
+        ]
+    }
+}

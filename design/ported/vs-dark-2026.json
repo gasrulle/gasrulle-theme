@@ -1,0 +1,200 @@
+{
+    "name": "Visual Studio Dark 2026",
+    "theme": "themes/vs-dark-2026-color-theme.json",
+    "sources": {
+        "roslyn": {
+            "type": "roslyn-xml",
+            "repo": "roslyn",
+            "theme": "Dark",
+            "files": [
+                "src/VisualStudio/Core/Def/ColorSchemes/VisualStudio2019.xml"
+            ]
+        },
+        "vs": {
+            "type": "vscode-theme",
+            "repo": "vscode",
+            "files": [
+                "extensions/theme-defaults/themes/dark_vs.json"
+            ]
+        },
+        "defaults": {
+            "type": "vscode-registry",
+            "repo": "vscode",
+            "files": "vscodeRegistryFiles"
+        },
+        "vside": {
+            "type": "documented",
+            "values": {
+                "Plain Text": {
+                    "value": "#DCDCDC",
+                    "source": "Visual Studio Dark theme default (Tools > Options > Environment > Fonts and Colors), recorded by hand: Microsoft publishes no machine-readable file for these platform classifications; Roslyn's VisualStudio2019.xml lists only the C#-specific ones."
+                },
+                "Comment": {
+                    "value": "#57A64A",
+                    "source": "Visual Studio Dark theme default (Tools > Options > Environment > Fonts and Colors), recorded by hand: Microsoft publishes no machine-readable file for these platform classifications; Roslyn's VisualStudio2019.xml lists only the C#-specific ones."
+                },
+                "String": {
+                    "value": "#D69D85",
+                    "source": "Visual Studio Dark theme default (Tools > Options > Environment > Fonts and Colors), recorded by hand: Microsoft publishes no machine-readable file for these platform classifications; Roslyn's VisualStudio2019.xml lists only the C#-specific ones."
+                },
+                "Operator": {
+                    "value": "#B4B4B4",
+                    "source": "Visual Studio Dark theme default (Tools > Options > Environment > Fonts and Colors), recorded by hand: Microsoft publishes no machine-readable file for these platform classifications; Roslyn's VisualStudio2019.xml lists only the C#-specific ones."
+                },
+                "String Escape Character": {
+                    "value": "#FFD700",
+                    "source": "Visual Studio Dark theme default (Tools > Options > Environment > Fonts and Colors), recorded by hand: Microsoft publishes no machine-readable file for these platform classifications; Roslyn's VisualStudio2019.xml lists only the C#-specific ones."
+                }
+            }
+        },
+        "fluent": {
+            "type": "documented",
+            "values": {
+                "EnvironmentBackground": {
+                    "value": "#1C1C1C",
+                    "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/migration/modernize-theme-colors?view=visualstudio (dark-based starter token set)"
+                },
+                "AccentFillDefault": {
+                    "value": "#9184EE",
+                    "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/migration/modernize-theme-colors?view=visualstudio (dark-based starter token set)"
+                },
+                "SolidBackgroundFillTertiary": {
+                    "value": "#282828",
+                    "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/migration/modernize-theme-colors?view=visualstudio (dark-based starter token set)"
+                },
+                "SurfaceBackgroundFillDefault": {
+                    "value": "#2C2C2C",
+                    "source": "https://learn.microsoft.com/en-us/visualstudio/extensibility/migration/modernize-theme-colors?view=visualstudio (dark-based starter token set)"
+                }
+            }
+        }
+    },
+    "map": {
+        "roslyn:keyword - control": [
+            "semantic:controlKeyword",
+            "textmate:keyword.control"
+        ],
+        "roslyn:operator - overloaded": [
+            "semantic:operatorOverloaded"
+        ],
+        "roslyn:class name": [
+            "semantic:class",
+            "semantic:recordClass",
+            "textmate:entity.name.type.class"
+        ],
+        "roslyn:delegate name": [
+            "semantic:delegate"
+        ],
+        "roslyn:struct name": [
+            "semantic:struct",
+            "semantic:recordStruct"
+        ],
+        "roslyn:interface name": [
+            "semantic:interface"
+        ],
+        "roslyn:enum name": [
+            "semantic:enum"
+        ],
+        "roslyn:type parameter name": [
+            "semantic:typeParameter"
+        ],
+        "roslyn:method name": [
+            "semantic:method"
+        ],
+        "roslyn:extension method name": [
+            "semantic:extensionMethod"
+        ],
+        "roslyn:parameter name": [
+            "semantic:parameter"
+        ],
+        "roslyn:local name": [
+            "semantic:local"
+        ],
+        "roslyn:string - verbatim": [
+            "semantic:stringVerbatim"
+        ],
+        "roslyn:punctuation": [
+            "semantic:punctuation"
+        ],
+        "roslyn:preprocessor text": [
+            "semantic:preprocessorText"
+        ],
+        "roslyn:xml doc comment - text": [
+            "semantic:xmlDocCommentText",
+            "textmate:comment.block.documentation"
+        ],
+        "roslyn:xml doc comment - name": [
+            "semantic:xmlDocCommentName",
+            "textmate:comment.block.documentation keyword"
+        ],
+        "roslyn:xml doc comment - attribute name": [
+            "semantic:xmlDocCommentAttributeName"
+        ],
+        "roslyn:xml doc comment - cdata section": [
+            "semantic:xmlDocCommentCDataSection"
+        ],
+        "vs:scope/keyword": [
+            "semantic:keyword",
+            "textmate:keyword"
+        ],
+        "vs:scope/constant.numeric": [
+            "semantic:number",
+            "textmate:constant.numeric"
+        ],
+        "vside:Plain Text": [
+            "colors:editor.foreground"
+        ],
+        "vside:Comment": [
+            "textmate:comment"
+        ],
+        "vside:String": [
+            "semantic:string",
+            "textmate:string"
+        ],
+        "vside:Operator": [
+            "semantic:operator"
+        ],
+        "vside:String Escape Character": [
+            "semantic:stringEscapeCharacter"
+        ],
+        "fluent:EnvironmentBackground": [
+            "colors:editor.background",
+            "colors:activityBar.background",
+            "colors:titleBar.activeBackground"
+        ],
+        "fluent:AccentFillDefault": [
+            "colors:tab.activeBorderTop",
+            "colors:activityBar.activeBorder"
+        ],
+        "fluent:SolidBackgroundFillTertiary": [
+            "colors:editorGroupHeader.tabsBackground",
+            "colors:input.background"
+        ],
+        "fluent:SurfaceBackgroundFillDefault": [
+            "colors:sideBar.background",
+            "colors:editorWidget.background"
+        ]
+    },
+    "deviations": {},
+    "unsourced": {
+        "#0097FB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#0C7D9D": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#1177BB": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#264158": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#27403B": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#28384B": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#303030": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#367366": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#395F8F": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#3B3A32": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#414141": "Visual Studio 2022 Dark shell color kept where the VS 2026 Fluent tokens define no replacement, from Microsoft's color value reference and community references. Microsoft publishes no machine-readable file for VS 2022 shell colors.",
+        "#434346": "Visual Studio 2022 Dark shell color kept where the VS 2026 Fluent tokens define no replacement, from Microsoft's color value reference and community references. Microsoft publishes no machine-readable file for VS 2022 shell colors.",
+        "#45494E": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#4FC1FF": "TextMate-only constant color (variable.other.constant) from VS Code's Dark+ theme. Visual Studio has no matching classification for languages without semantic tokens.",
+        "#535353": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#94151B": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#9BB955": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#9E6A03": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source.",
+        "#E0E0E0": "VS Code-only UI element with no Visual Studio counterpart. The value is the port's choice, close to VS Code's dark defaults, and is not in any pinned source."
+    }
+}

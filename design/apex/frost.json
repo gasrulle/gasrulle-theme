@@ -1,0 +1,76 @@
+{
+    "name": "Apex Frost++",
+    "description": "Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted backgrounds, muted warmth on accents like candlelight through frosted glass.",
+    "theme": "themes/apex-frost-pp-color-theme.json",
+    "temperature": "cool",
+    "achromaticSurfaces": false,
+    "chromaMax": 0.16,
+    "surfaces": {
+        "editor": "#1A1D30",
+        "sidebar": "#22243A",
+        "selection": "#334E9E",
+        "selectionForeground": "#DADEEC"
+    },
+    "ui": {
+        "lineNumber": "#6E729C",
+        "activeLineNumber": "#9097C6"
+    },
+    "syntax": {
+        "foreground": "#BABECE",
+        "variable": "#DADEEC",
+        "keyword": "#A1B5E5",
+        "controlFlow": "#AAB9FF",
+        "string": "#B4DB78",
+        "function": "#6CDAFF",
+        "number": "#F3A951",
+        "property": "#61E9C3",
+        "parameter": "#C0B683",
+        "class": "#00C7CC",
+        "struct": "#80CB93",
+        "interface": "#DB9EF8",
+        "enum": "#FF95B3",
+        "typeParameter": "#9AF4F3",
+        "tag": "#FEB29D",
+        "namespace": "#9097C6",
+        "operator": "#9599AD",
+        "punctuation": "#9599AD",
+        "decorator": "#C0B683",
+        "regexp": "#FF95B3"
+    },
+    "comments": {
+        "comment": "#7784B3",
+        "docBody": "#6F7AA0",
+        "docKeyword": "#788EA7"
+    },
+    "brackets": [
+        "#BAD7C1",
+        "#13C8A0",
+        "#B884E0",
+        "#99E54D",
+        "#F5C7CF",
+        "#B3D6DB"
+    ],
+    "notes": {
+        "editor": "Cool blue-tinted dark",
+        "sidebar": "Raised frost surface",
+        "selection": "Deep azure, hue-matched to the background",
+        "foreground": "Cool silver (UI and plain text)",
+        "variable": "Frosted near-white, brighter than foreground",
+        "keyword": "Frosted azure (signature)",
+        "controlFlow": "Brighter periwinkle-azure, italic",
+        "string": "Cool lime green",
+        "function": "Tokyo Night cyan",
+        "number": "Amber (warm contrast pop)",
+        "property": "Teal-green",
+        "parameter": "Frosted sand (distant candlelight)",
+        "class": "Aqua",
+        "struct": "Frosted mint",
+        "interface": "Lavender-orchid",
+        "enum": "Rose-pink (shared with regexp)",
+        "typeParameter": "Ice cyan",
+        "tag": "Soft coral, apart from rose enums",
+        "comment": "Cool blue-gray",
+        "docBody": "Dimmer blue-gray, italic",
+        "docKeyword": "Cool steel-blue"
+    }
+}

@@ -75,7 +75,7 @@
         "titleBar.activeBackground": "#27282E",
         "titleBar.activeForeground": "#EBECF0",
         "titleBar.inactiveBackground": "#383A42",
-        "titleBar.inactiveForeground": "#6F737A",
+        "titleBar.inactiveForeground": "#A8ADBD",
         "titleBar.border": "#27282E",
         // ── Status Bar ──────────────────────────────────────────
         "statusBar.background": "#F7F8FA",
@@ -238,21 +238,21 @@
         "terminal.background": "#FFFFFF",
         "terminal.foreground": "#080808",
         "terminal.ansiBlack": "#000000",
-        "terminal.ansiRed": "#CC3645",
-        "terminal.ansiGreen": "#1F8039",
-        "terminal.ansiYellow": "#A46704",
-        "terminal.ansiBlue": "#2E55A3",
-        "terminal.ansiMagenta": "#55339C",
-        "terminal.ansiCyan": "#096A6E",
-        "terminal.ansiWhite": "#818594",
-        "terminal.ansiBrightBlack": "#5A5D6B",
-        "terminal.ansiBrightRed": "#DB3B4B",
-        "terminal.ansiBrightGreen": "#208A3C",
-        "terminal.ansiBrightYellow": "#C27D04",
-        "terminal.ansiBrightBlue": "#3574F0",
-        "terminal.ansiBrightMagenta": "#7444D4",
-        "terminal.ansiBrightCyan": "#058B90",
-        "terminal.ansiBrightWhite": "#000000",
+        "terminal.ansiRed": "#CE0505",
+        "terminal.ansiGreen": "#067D17",
+        "terminal.ansiYellow": "#B28C00",
+        "terminal.ansiBlue": "#063FDB",
+        "terminal.ansiMagenta": "#B309B3",
+        "terminal.ansiCyan": "#028E8E",
+        "terminal.ansiWhite": "#929292",
+        "terminal.ansiBrightBlack": "#656565",
+        "terminal.ansiBrightRed": "#FF1616",
+        "terminal.ansiBrightGreen": "#16B42C",
+        "terminal.ansiBrightYellow": "#ECC32C",
+        "terminal.ansiBrightBlue": "#2D61F0",
+        "terminal.ansiBrightMagenta": "#E617E6",
+        "terminal.ansiBrightCyan": "#15C1C1",
+        "terminal.ansiBrightWhite": "#C9C9C9",
         "terminal.selectionBackground": "#A6D2FF",
         "terminalCursor.foreground": "#000000",
         // ── Settings ────────────────────────────────────────────
@@ -554,7 +554,14 @@
         // ── HTML / XML Tags ─────────────────────────────────────
         {
             "scope": [
-                "entity.name.tag",
+                "entity.name.tag"
+            ],
+            "settings": {
+                "foreground": "#0033B3"
+            }
+        },
+        {
+            "scope": [
                 "punctuation.definition.tag"
             ],
             "settings": {

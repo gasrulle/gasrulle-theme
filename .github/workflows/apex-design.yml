@@ -1,0 +1,36 @@
+name: Theme audit
+
+on:
+  pull_request:
+    paths:
+      - "themes/**"
+      - "design/**"
+      - "scripts/**"
+      - "README.md"
+      - "CLAUDE.md"
+      - ".github/copilot-instructions.md"
+      - "package.json"
+      - ".github/workflows/apex-design.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: npm test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Official source files for the ported-theme audit, pinned by commit in sources.json.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/ported-sources
+          key: ported-sources-${{ hashFiles('design/ported/sources.json') }}
+      # No dependencies to install: the audits use only Node.js built-ins.
+      - run: npm test

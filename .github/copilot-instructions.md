@@ -44,6 +44,10 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `apex-neon-pp-color-theme.json` — Original Apex Neon++ (vibrant high-energy, Dracula inspired)
   - `apex-carbon-pp-color-theme.json` — Original Apex Carbon++ (achromatic dark, measured syntax)
   - `apex-pastel-pp-color-theme.json` — Original Apex Pastel++ (soft pastel, achromatic background)
+- `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`)
+- `design/ported/` — Ported theme fidelity configs: `sources.json` (official source repositories pinned to a commit) and one config per ported theme mapping its colors to source keys
+- `scripts/` — Development tooling, not shipped in the VSIX: `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
+- `.github/workflows/apex-design.yml` — CI: runs `npm test` on pull requests
 - `README.md` — User-facing documentation
 - `CHANGELOG.md` — Version history
 - `LICENSE` — Apache 2.0
@@ -56,19 +60,19 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 
 ## Adding a New Theme
 1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex ++ file; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
-2. **Design the palette**: For new Apex variants, follow the **Creating a New Apex Palette** methodology section. For ported themes, extract colors from official sources.
-3. **Apply colors**: Replace all hex values in the cloned file with your new palette. Do not remove or reorder existing scopes — only change color values.
+2. **Design the palette**: For new Apex variants, copy the closest token file in `design/apex/` to `design/apex/{variant}.json`, point its `theme` at the new theme file, and design the palette there following **Creating a New Apex Palette**. For ported themes, extract colors from official sources and add a fidelity config in `design/ported/` (see **Ported Theme Fidelity**).
+3. **Apply colors**: For Apex themes run `npm run sync`, which replaces the cloned theme's colors with the new tokens everywhere in the file. For ported themes replace the hex values by hand. Do not remove or reorder existing scopes — only change color values.
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
 5. **Apply the ++ specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — ++ Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**).
-6. **Validate**: Run `get_errors` on the new theme file to catch invalid/deprecated properties and transparency issues.
-7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`.github/copilot-instructions.md`), and `CLAUDE.md` with the new theme's palette table and file listing.
+6. **Validate**: Run `npm test` (Apex themes must pass every rule, ported themes must match their sources) and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
+7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`.github/copilot-instructions.md`), and `CLAUDE.md` with the new theme's file listing. For Apex themes add an `<!-- apex-palette:{variant} -->` / `<!-- /apex-palette:{variant} -->` marker pair where the palette table goes and run `npm run docs`.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
 9. **Bump version** in `package.json`.
 
 ## Color Sources & Accuracy
 For ported themes, colors must be sourced from official repositories to maintain fidelity.
 
-> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# ++ depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, ++ depth spec, holistic change protocol, etc.) apply **only to original themes**.
+> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# ++ depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, ++ depth spec, holistic change protocol, etc.) apply **only to original themes**. `npm test` checks every ported theme against its pinned official sources — see **Ported Theme Fidelity**.
 
 ### JetBrains Rider Themes
 Sourced from the official [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0):
@@ -98,6 +102,30 @@ When modifying or adding colors, always cross-reference the official JetBrains s
   - **Brighter lavender accent**: `#9184EE` (vs `#715FE7`)
   - **Fluent surface hierarchy**: Sidebar/widgets `#2C2C2C`, tab strip/inputs `#282828`
 
+
+## Ported Theme Fidelity
+
+> *Applies to **ported themes only**. Apex themes are checked against the Apex Design Standard instead.*
+
+Ported themes do not follow the Apex rules; they follow the IDE they port. `npm test` checks that too (`scripts/ported-audit.js`), against the official source files pinned in `design/ported/sources.json`:
+
+| Repository | Pinned files |
+|------------|--------------|
+| `JetBrains/intellij-community` (Apache 2.0) | Editor schemes (`expUI_darkScheme.xml`, `expUI_lightScheme.xml`, `DefaultColorSchemesManager.xml`), UI themes (`expUI_dark/light.theme.json`, `darcula.theme.json`, `intellijlaf.theme.json`) and the Java declarations of attribute-key fallbacks |
+| `dotnet/roslyn` (MIT) | `VisualStudio2019.xml`, the C# classification colors |
+| `microsoft/vscode` (MIT) | `dark_vs.json` and the workbench color registry (VS Code defaults for UI elements Visual Studio has no counterpart for) |
+
+The files are downloaded once into `.cache/ported-sources/` (gitignored), so the first run needs network access.
+
+Each ported theme has a config `design/ported/{theme}.json` with:
+
+- **`sources`**: which files make up the original. JetBrains schemes are resolved the way the IDE does it: `parent_scheme` (Dark → Darcula → Default), `baseAttributes`, and for keys no scheme sets, the fallback key from the key's Java declaration. UI themes follow `parentTheme` and named palette colors. A `documented` source records values that only exist in documentation (Visual Studio 2026 Fluent tokens from Microsoft Learn, VS IDE Fonts and Colors defaults), each with its citation.
+- **`map`**: source key → theme locations that must have exactly that color, e.g. `"scheme:DEFAULT_KEYWORD": ["semantic:keyword", "textmate:keyword"]`. Locations are `colors:{key}`, `semantic:{token}` or `textmate:{scope}` (the last rule naming that scope); `|rgb` compares only the RGB part, for selections that need an alpha in VS Code.
+- **`unsourced`**: colors no official file defines, each with the reason (for example Rider's closed-source C# type color, or VS Code-only UI elements). Every other color in the theme, syntax and workbench, must appear in the sources, so a color cannot be invented silently.
+- **`deviations`**: mapped locations that knowingly differ from their source, with the reason. Currently none.
+
+The audit fails when a mapped color differs, when a color is in no source and not listed, and when an `unsourced` or `deviations` entry no longer applies, so the lists stay true. To move a port to a newer upstream version, change the commit in `sources.json`, run `npm test`, and review every reported difference against the new source.
+
 ## Key Color Palettes
 
 ### New UI Dark
@@ -121,7 +149,7 @@ When modifying or adding colors, always cross-reference the official JetBrains s
 | Role        | Hex       |
 |-------------|-----------|
 | Editor BG   | `#2B2B2B` |
-| Sidebar BG  | `#2D2F31` |
+| Sidebar BG  | `#3C3F41` |
 | Foreground  | `#A9B7C6` |
 | Keywords    | `#CC7832` |
 | Strings     | `#6A8759` |
@@ -168,167 +196,188 @@ When modifying or adding colors, always cross-reference the official JetBrains s
 | Doc Comments| `#808080` | DEFAULT_DOC_COMMENT (italic) |
 | Doc Keywords| `#808080` | DEFAULT_DOC_COMMENT_TAG (bold) |
 
-### Apex Ember++ (Original)
-Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (semantics), One Dark Pro (C# scoping), Dracula (distinctiveness).
+### Apex palettes
+The Apex tables below are generated from `design/apex/*.json` by `npm run docs` — edit the token files, never the tables. APCA Lc is the measured contrast on the editor background (see **Apex Design Standard**).
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1B1C2E` | Warm purple-tinted dark              |
-| Sidebar BG      | `#222238` | Lower contrast than editor           |
-| Foreground      | `#B6BCCE` | Warm off-white (softened)            |
-| Keywords        | `#C9A0F5` | Catppuccin mauve + One Dark purple   |
-| Control Flow    | `#D8B0F8` | Brighter purple, italic              |
-| Strings         | `#A6D189` | Catppuccin green warmth              |
-| Functions       | `#8CAAEE` | Night Owl blue (readability)         |
-| Numbers         | `#F2B07A` | Peach/amber                          |
-| Properties      | `#F4B8E4` | Catppuccin pink family               |
-| Variables       | `#B6BCCE` | Foreground (Night Owl: data = white) |
-| Parameters      | `#E5C890` | Warm amber, Tokyo Night style        |
-| Classes         | `#81C8BE` | Warm teal                            |
-| Structs         | `#A6D9A6` | Muted sage (++ only)                 |
-| Interfaces      | `#B4BEFE` | Catppuccin lavender (++ only)        |
-| Enums           | `#EEBEBE` | Flamingo/coral (++ only)             |
-| Tags            | `#F38BA8` | Catppuccin red (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#E5C890` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#60647A` | Warm muted gray                      |
-| Accent          | `#8CAAEE` | Warm blue                            |
-| Doc Comments    | `#545866` | Dimmed purple-gray, italic             |
-| Doc Keywords    | `#927A68` | Warm amber-sand                        |
+#### Apex Ember++ (Original — Warm Pastels)
+Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (semantics), One Dark Pro (C# scoping) and Dracula (distinctiveness). Tokens: `design/apex/ember.json`.
 
-### Apex Frost++ (Original — Midnight Frost)
-Inspired by Tokyo Night Storm. Cool blue tones throughout, pronounced frost tint on backgrounds, muted warmth on accents — like candlelight through frosted glass.
+<!-- apex-palette:ember -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1C2E` | — | Warm purple-tinted dark |
+| Sidebar BG | `#222238` | — | Raised warm surface |
+| Selection | `#524892` | — | Muted violet, hue-matched to the background |
+| Foreground | `#D6DDEF` | 84 | Cool off-white, the brightest text so plain identifiers stand apart from tokens |
+| Variables | `#D6DDEF` | 84 | Same as foreground (Night Owl: data = white) |
+| Keywords | `#D69EFF` | 60 | Catppuccin mauve (signature) |
+| Control Flow | `#D7AEF7` | 66 | Lighter mauve, italic |
+| Strings | `#9BCA7E` | 65 | Catppuccin green |
+| Functions | `#77BAFF` | 61 | Night Owl blue (readability) |
+| Numbers | `#F3A666` | 62 | Peach / amber; also enum members, italic |
+| Properties | `#FFADD8` | 70 | Catppuccin pink |
+| Parameters | `#E8CA84` | 75 | Warm amber, Tokyo Night style |
+| Classes | `#81C6BC` | 63 | Warm teal |
+| Structs | `#B1E1B2` | 79 | Light sage |
+| Interfaces | `#B7C6FF` | 71 | Catppuccin lavender |
+| Enums | `#D8C0BB` | 70 | Dusty flamingo |
+| Type Parameters | `#6BE9F8` | 81 | Sky cyan |
+| Tags | `#FE989B` | 61 | Catppuccin red (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#E8CA84` | 75 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#80859C` | 36 | Warm muted gray-violet |
+| Doc Comments | `#767B89` | 31 | Dimmer gray-violet, italic |
+| Doc Keywords | `#998979` | 39 | Warm amber-sand |
+<!-- /apex-palette:ember -->
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1A1D30` | Cool blue-tinted dark (pronounced frost) |
-| Sidebar BG      | `#22243A` | Cool, lower contrast (frost-tinted)  |
-| Foreground      | `#B0B4C4` | Neutral silver (desaturated cool)    |
-| Keywords        | `#7AA2F7` | Azure blue                           |
-| Control Flow    | `#89B4FA` | Brighter blue, italic                |
-| Strings         | `#9ECE6A` | Cool green                           |
-| Functions       | `#7DCFFF` | Tokyo Night cyan                     |
-| Numbers         | `#E8B48A` | Muted peach-sand (frosted warmth)    |
-| Properties      | `#73DACA` | Teal-green                           |
-| Variables       | `#C4C8D6` | Neutral near-white (desaturated)     |
-| Parameters      | `#BAA478` | Dim frosted sand (distant candlelight) |
-| Classes         | `#2AC3DE` | Aqua                                 |
-| Structs         | `#8BD4A0` | Frosted mint (++ only)               |
-| Interfaces      | `#BB9AF7` | Lavender-purple (++ only)            |
-| Enums           | `#F7768E` | Rose-pink (++ only)                  |
-| Tags            | `#DE6A6A` | Coral red, kept apart from rose enums (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#BAA478` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#586390` | Cool blue-gray                       |
-| Accent          | `#7AA2F7` | Azure blue                           |
-| Doc Comments    | `#4D577A` | Dimmed blue-gray, italic               |
-| Doc Keywords    | `#6E8098` | Cool steel-blue                        |
+#### Apex Frost++ (Original — Midnight Frost)
+Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted backgrounds, muted warmth on accents like candlelight through frosted glass. Tokens: `design/apex/frost.json`.
 
-### Apex Steel++ (Original — Balanced Neutral)
-Inspired by One Dark Pro. Clean, balanced, no strong color temperature bias.
+<!-- apex-palette:frost -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1A1D30` | — | Cool blue-tinted dark |
+| Sidebar BG | `#22243A` | — | Raised frost surface |
+| Selection | `#334E9E` | — | Deep azure, hue-matched to the background |
+| Foreground | `#BABECE` | 66 | Cool silver (UI and plain text) |
+| Variables | `#DADEEC` | 85 | Frosted near-white, brighter than foreground |
+| Keywords | `#A1B5E5` | 61 | Frosted azure (signature) |
+| Control Flow | `#AAB9FF` | 65 | Brighter periwinkle-azure, italic |
+| Strings | `#B4DB78` | 75 | Cool lime green |
+| Functions | `#6CDAFF` | 74 | Tokyo Night cyan |
+| Numbers | `#F3A951` | 62 | Amber (warm contrast pop); also enum members, italic |
+| Properties | `#61E9C3` | 78 | Teal-green |
+| Parameters | `#C0B683` | 61 | Frosted sand (distant candlelight) |
+| Classes | `#00C7CC` | 60 | Aqua |
+| Structs | `#80CB93` | 64 | Frosted mint |
+| Interfaces | `#DB9EF8` | 61 | Lavender-orchid |
+| Enums | `#FF95B3` | 61 | Rose-pink (shared with regexp) |
+| Type Parameters | `#9AF4F3` | 89 | Ice cyan |
+| Tags | `#FEB29D` | 69 | Soft coral, apart from rose enums; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#C0B683` | 61 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7784B3` | 36 | Cool blue-gray |
+| Doc Comments | `#6F7AA0` | 31 | Dimmer blue-gray, italic |
+| Doc Keywords | `#788EA7` | 39 | Cool steel-blue |
+<!-- /apex-palette:frost -->
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1B1E25` | Neutral dark gray                    |
-| Sidebar BG      | `#22252E` | Neutral lighter                      |
-| Foreground      | `#ABB2BF` | One Dark neutral                     |
-| Keywords        | `#C678DD` | One Dark purple                      |
-| Control Flow    | `#D183E8` | Brighter purple, italic              |
-| Strings         | `#98C379` | One Dark green                       |
-| Functions       | `#61AFEF` | One Dark blue                        |
-| Numbers         | `#D19A66` | One Dark orange                      |
-| Properties      | `#E06C75` | One Dark red-rose                    |
-| Variables       | `#ABB2BF` | Foreground                           |
-| Parameters      | `#E5C07B` | Golden yellow                        |
-| Classes         | `#56B6C2` | Cyan-teal                            |
-| Structs         | `#73C990` | Balanced green (++ only)             |
-| Interfaces      | `#C8A2D6` | Soft lavender (++ only)              |
-| Enums           | `#E5A6A6` | Soft coral (++ only)                 |
-| Tags            | `#8579D8` | Periwinkle, kept apart from red-rose properties (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#E5C07B` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#5B6270` | Neutral gray                         |
-| Accent          | `#61AFEF` | Clear blue                           |
-| Doc Comments    | `#515662` | Dimmed neutral gray, italic            |
-| Doc Keywords    | `#8E7E6E` | Warm sand                              |
+#### Apex Steel++ (Original — Balanced Neutral)
+Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature bias. Tokens: `design/apex/steel.json`.
 
-### Apex Neon++ (Original — Vibrant & Bold)
-Inspired by Dracula. Maximum visual energy, vivid saturated colors.
+<!-- apex-palette:steel -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1E25` | — | Neutral dark gray |
+| Sidebar BG | `#22252E` | — | Raised neutral surface |
+| Selection | `#445277` | — | Slate blue |
+| Foreground | `#D1D8E5` | 81 | Neutral near-white |
+| Variables | `#D1D8E5` | 81 | Same as foreground |
+| Keywords | `#E598FA` | 61 | One Dark purple, lifted for contrast (signature) |
+| Control Flow | `#E3A9F7` | 66 | Lighter purple, italic |
+| Strings | `#A3C480` | 63 | One Dark green |
+| Functions | `#4FBFFF` | 61 | One Dark blue |
+| Numbers | `#DCAD6D` | 61 | One Dark orange; also enum members, italic |
+| Properties | `#FF9A87` | 61 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
+| Parameters | `#F5CA80` | 76 | Golden yellow |
+| Classes | `#8ABFBB` | 61 | Muted cyan-teal |
+| Structs | `#43CC88` | 61 | Jade green |
+| Interfaces | `#CDABC7` | 61 | Soft mauve |
+| Enums | `#F6BCB9` | 73 | Soft coral |
+| Type Parameters | `#83E7D5` | 80 | Mint |
+| Tags | `#A4B1FA` | 61 | Periwinkle, apart from salmon properties; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#F5CA80` | 76 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7E8695` | 36 | Neutral gray |
+| Doc Comments | `#767B88` | 31 | Dimmer neutral gray, italic |
+| Doc Keywords | `#928B80` | 39 | Warm sand |
+<!-- /apex-palette:steel -->
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1B1B34` | Deep neon-dark                       |
-| Sidebar BG      | `#23234B` | Dark purple                          |
-| Foreground      | `#C2C2CA` | Softened near-white                  |
-| Keywords        | `#EE8AC3` | Softened hot pink                             |
-| Control Flow    | `#F1A0CE` | Softened brighter pink, italic                |
-| Strings         | `#E9F096` | Softened yellow-green                |
-| Functions       | `#61E984` | Softened neon green                           |
-| Numbers         | `#BE9BF1` | Softened vivid purple                         |
-| Properties      | `#EDB77E` | Softened bright orange                        |
-| Variables       | `#C2C2CA` | Softened near-white                  |
-| Parameters      | `#EFD090` | Softened warm golden                          |
-| Classes         | `#98E1F0` | Softened electric cyan                        |
-| Structs         | `#7CEC9C` | Softened bright green (++ only)               |
-| Interfaces      | `#CAA3F2` | Softened vivid lavender (++ only)             |
-| Enums           | `#7990EC` | Softened electric blue (++ only)              |
-| Tags            | `#FF6E6E` | Neon red (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#EFD090` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#566698` | Dracula blue-gray                    |
-| Accent          | `#BE9BF1` | Softened vivid purple                         |
-| Doc Comments    | `#4E5688` | Dimmed blue-purple, italic             |
-| Doc Keywords    | `#8C7C94` | Muted lilac                            |
+#### Apex Neon++ (Original — Vibrant & Bold)
+Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chroma ceiling 0.19 instead of 0.16). Tokens: `design/apex/neon.json`.
 
-### Apex Carbon++ (Original — Achromatic Dark)
-Pure graphite. Zero color cast in backgrounds (R=G=B). Measured saturation syntax with evenly distributed hues. De-yellowed: warm tokens redistributed across hue wheel to eliminate amber cast.
+<!-- apex-palette:neon -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1B1B34` | — | Deep neon-dark |
+| Sidebar BG | `#23234B` | — | Raised dark purple |
+| Selection | `#4C4E7F` | — | Indigo |
+| Foreground | `#D5D6DE` | 80 | Near-white |
+| Variables | `#D5D6DE` | 80 | Same as foreground |
+| Keywords | `#FF93C6` | 61 | Hot pink (signature) |
+| Control Flow | `#F8A5D4` | 66 | Lighter pink, italic |
+| Strings | `#CEF09F` | 89 | Pale yellow-green |
+| Functions | `#59DE7A` | 70 | Neon green |
+| Numbers | `#D3A0FF` | 61 | Vivid purple; also enum members, italic |
+| Properties | `#D1B580` | 62 | Warm gold-sand |
+| Parameters | `#FCC978` | 77 | Warm golden |
+| Classes | `#69CDE1` | 66 | Electric cyan |
+| Structs | `#77F8A6` | 86 | Bright mint |
+| Interfaces | `#C2AED4` | 61 | Soft lilac |
+| Enums | `#8CB6FF` | 61 | Electric blue |
+| Type Parameters | `#9DF4F4` | 89 | Ice cyan |
+| Tags | `#FA9D81` | 61 | Neon coral; HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#FCC978` | 77 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#7384B8` | 36 | Dracula blue-gray |
+| Doc Comments | `#6F78AD` | 31 | Dimmer blue-purple, italic |
+| Doc Keywords | `#97869E` | 39 | Muted lilac |
+<!-- /apex-palette:neon -->
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1F1F1F` | Pure gray (R=G=B=31)                 |
-| Sidebar BG      | `#272727` | Pure gray, raised surface            |
-| Foreground      | `#C2C2C2` | Softened silver                        |
-| Keywords        | `#E68CA5` | Dusty rose, brighter                 |
-| Control Flow    | `#F09CB5` | Brighter rose, italic                |
-| Strings         | `#9AD68A` | Sage green, brighter                 |
-| Functions       | `#78C8F0` | Steel blue, brighter                 |
-| Numbers         | `#D9B086` | Warm sand     |
-| Properties      | `#E8A898` | Bright salmon (hue ~9°, brighter than keywords for visibility) |
-| Variables       | `#C2C2C2` | Softened silver (achromatic)           |
-| Parameters      | `#A8C98E` | Eucalyptus sage (hue ~100°, cooled)  |
-| Classes         | `#66CACA` | Bright turquoise, brighter            |
-| Structs         | `#7AD6A2` | Malachite green, brighter            |
-| Interfaces      | `#B896D8` | Bright amethyst, brighter              |
-| Enums           | `#8A8EC8` | Slate indigo (hue 236°, S≈36%)             |
-| Tags            | `#C07070` | Muted brick (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#A8C98E` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#6E6E6E` | Pure gray (achromatic)               |
-| Accent          | `#78C8F0` | Steel blue                           |
-| Doc Comments    | `#5A5A5A` | Pure gray (R=G=B), italic              |
-| Doc Keywords    | `#888078` | Near-achromatic sand (S≈5%)            |
+#### Apex Carbon++ (Original — Achromatic Dark)
+Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the wheel so no temperature dominates. Tokens: `design/apex/carbon.json`.
 
-### Apex Pastel++ (Original — Achromatic Pastels)
-Achromatic dark background (pure gray, R=G=B) with soft pastel syntax colors. 3-band WCAG luminance strategy exploiting green-channel weighting to create natural luminance diversity among pastels. All syntax colors strictly pastel (S≤36%, L 60–85%).
+<!-- apex-palette:carbon -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1F1F1F` | — | Pure gray (R=G=B=31) |
+| Sidebar BG | `#272727` | — | Pure gray, raised surface |
+| Selection | `#444444` | — | Pure gray (R=G=B) |
+| Foreground | `#DBDBDB` | 83 | Light silver (achromatic) |
+| Variables | `#DBDBDB` | 83 | Same as foreground |
+| Keywords | `#FF94BF` | 61 | Rose pink (signature) |
+| Control Flow | `#FAA7BF` | 66 | Lighter rose, italic |
+| Strings | `#B1EB88` | 83 | Spring green |
+| Functions | `#67CDFB` | 68 | Steel blue |
+| Numbers | `#E4BD73` | 68 | Warm sand-gold; also enum members, italic |
+| Properties | `#FF9C6A` | 61 | Salmon-coral |
+| Parameters | `#A6C68C` | 64 | Eucalyptus sage (shared with decorators) |
+| Classes | `#5EF4FE` | 86 | Bright turquoise |
+| Structs | `#64E1A5` | 73 | Malachite green |
+| Interfaces | `#CDA5F4` | 61 | Amethyst |
+| Enums | `#A7B6D8` | 61 | Slate periwinkle |
+| Type Parameters | `#5BC7B5` | 61 | Sea green |
+| Tags | `#D6ACA0` | 61 | Dusty clay (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#A6C68C` | 64 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#868686` | 36 | Pure gray |
+| Doc Comments | `#7C7C7C` | 31 | Dimmer pure gray, italic |
+| Doc Keywords | `#958A83` | 39 | Near-achromatic sand |
+<!-- /apex-palette:carbon -->
 
-| Role            | Hex       | Design Source                        |
-|-----------------|-----------|--------------------------------------|
-| Editor BG       | `#1F1F1F` | Pure gray (R=G=B=31)                 |
-| Sidebar BG      | `#272727` | Pure gray, raised surface            |
-| Foreground      | `#BEBBBD` | Near-achromatic warm gray              |
-| Keywords        | `#8CBDC6` | Pastel teal (signature)              |
-| Control Flow    | `#ABCBD2` | Brighter teal, italic                |
-| Strings         | `#97BF93` | Pastel sage                          |
-| Functions       | `#AA8BC1` | Pastel lilac (LOW band)              |
-| Numbers         | `#DECBC4` | Pastel salmon                        |
-| Properties      | `#E2C8CF` | Pastel rose (HIGH band)              |
-| Variables       | `#BEBBBD` | Foreground (near-achromatic)         |
-| Parameters      | `#C7D3B3` | Pastel chartreuse                    |
-| Classes         | `#D5CFB5` | Pastel amber (HIGH band)             |
-| Structs         | `#8EBFAB` | Pastel jade (MID band)               |
-| Interfaces      | `#BB87B2` | Pastel orchid (LOW band)             |
-| Enums           | `#9393C5` | Pastel periwinkle (LOW band)         |
-| Tags            | `#E098A8` | Pastel rose (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
-| Attributes      | `#C7D3B3` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
-| Comments        | `#6E6A6C` | Near-achromatic warm gray              |
-| Accent          | `#8CBDC6` | Teal                                 |
-| Doc Comments    | `#5D5B5C` | Dimmed near-achromatic gray, italic  |
-| Doc Keywords    | `#6E6862` | Near-achromatic warm sand              |
+#### Apex Pastel++ (Original — Achromatic Pastels)
+Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma ceiling 0.09). Low chroma leaves less room between hues, so luminance spread does more of the work and function/method declarations are bold. Tokens: `design/apex/pastel.json`.
+
+<!-- apex-palette:pastel -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#1F1F1F` | — | Pure gray (R=G=B=31) |
+| Sidebar BG | `#272727` | — | Pure gray, raised surface |
+| Selection | `#424242` | — | Pure gray (R=G=B) |
+| Foreground | `#CBC8CA` | 72 | Near-achromatic warm gray |
+| Variables | `#CBC8CA` | 72 | Same as foreground |
+| Keywords | `#6FC2D2` | 61 | Pastel teal (signature) |
+| Control Flow | `#8DE4F2` | 80 | Lighter teal, italic |
+| Strings | `#97C094` | 61 | Pastel sage |
+| Functions | `#BCADE9` | 61 | Pastel lilac |
+| Numbers | `#FFDBC2` | 87 | Pastel peach; also enum members, italic |
+| Properties | `#FFD5EC` | 86 | Pastel rose |
+| Parameters | `#CCE2A9` | 82 | Pastel chartreuse |
+| Classes | `#D7B77D` | 64 | Pastel amber |
+| Structs | `#A1D3BB` | 71 | Pastel jade |
+| Interfaces | `#E4ABD4` | 65 | Pastel orchid |
+| Enums | `#CCC4F5` | 72 | Pastel periwinkle |
+| Type Parameters | `#B1B5C4` | 61 | Pastel slate |
+| Tags | `#EAA3A3` | 61 | Pastel coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#CCE2A9` | 82 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#898587` | 36 | Near-achromatic warm gray |
+| Doc Comments | `#7D7B7C` | 31 | Dimmer gray, italic |
+| Doc Keywords | `#8C8C8C` | 39 | Neutral gray |
+<!-- /apex-palette:pastel -->
 
 ### Apex Theme Family Naming
 - **Variants**: Ember (warm), Frost (cool), Steel (neutral), Neon (vibrant), Carbon (achromatic), Pastel (soft, achromatic background)
@@ -354,7 +403,8 @@ All backgrounds should share the same color temperature. Build from darkest to l
 | Sidebar / Activity Bar | +2–4 lightness steps | Subtle distinction |
 | Panel / Terminal BG | Same as sidebar or editor | Depends on preference |
 | Input / Dropdown BG | +1–3 above sidebar | Interactive surfaces |
-| Hover / Selection | Bright accent/keyword color + alpha overlay | Use `#RRGGBBAA` — see **Overlay & Highlight Color Rules** below |
+| Selection | Opaque, hue-matched to the background | 1.6–2.2:1 vs editor BG — see **Apex Design Standard** |
+| Hover / highlights | Bright accent/keyword color + alpha overlay | Use `#RRGGBBAA` — see **Overlay & Highlight Color Rules** below |
 
 **Achromatic rule**: If the variant has no color cast, all background channels must satisfy R=G=B (pure gray).
 
@@ -365,7 +415,7 @@ Assign colors to these roles, ensuring they are visually distinct from each othe
 
 | Role | Design guidance |
 |------|-----------------|
-| **Foreground** | Match temperature. Warm → off-white with warm tint. Cool → blue-white. Achromatic → pure gray `#B8B8B8`. |
+| **Foreground** | Match temperature. Warm → off-white with warm tint. Cool → blue-white. Achromatic → pure gray. Usually the lightest text (APCA Lc 65–85), so plain identifiers read differently from highlighted tokens. |
 | **Keywords** | The theme's signature color. Should be bold and recognizable. |
 | **Control Flow** | Brighter/lighter version of keyword color. Must remain in the same hue family. Always italic. |
 | **Strings** | Green family is near-universal convention (sage, forest, lime, electric). Stay in green hues. |
@@ -376,22 +426,18 @@ Assign colors to these roles, ensuring they are visually distinct from each othe
 | **Classes** | Teal/cyan family is conventional. Serves as the "anchor" type color. |
 | **Structs** | Related to but lighter/greener than class color. |
 | **Interfaces** | Lavender/purple family to contrast with teal classes. |
-| **Enums** | Must contrast with other type colors AND keywords (≥45° hue gap from keywords — pink/rose enums collide with pink/purple keywords). Blue, indigo, or amber work well. |
+| **Enums** | Must contrast with other type colors AND keywords (ΔEok ≥ 12 from keywords — pink/rose enums collide with pink/purple keywords). Blue, indigo, or amber work well. |
 | **Comments** | Muted gray matching the background temperature. Should be clearly de-emphasized. |
-| **Doc Comments** | Dimmed below regular comments so documentation recedes behind code. Temperature-tinted gray matching the theme's comment hue family. Must be distinct from regular comments but never compete with syntax. |
-| **Tags** | Markup tags and CSS element selectors. Red/rose family is conventional, but must not exactly match keywords, properties, enums, functions or classes. See **Language Layer — Specification**. |
+| **Doc Comments** | Dimmed below regular comments (≥ 3 Lc) so documentation recedes behind code, but never below APCA Lc 30. Temperature-tinted gray matching the theme's comment hue family. |
+| **Tags** | Markup tags and CSS element selectors. Red/rose family is conventional; must stay distinct (ΔEok) from every core role. See **Language Layer — Specification**. |
 | **Attributes** | Use the Parameter color (markup attributes, JSX props, CSS class/id selectors). |
 | **Accent** | Usually matches function or keyword color. Used for links, focus borders, buttons. |
 
-### Step 4: Saturation & Contrast Checks
-- **Minimum contrast**: All syntax colors should be clearly readable against the editor BG. Aim for WCAG AA (~4.5:1) for primary tokens (keywords, functions, strings), relaxed for secondary tokens (comments).
-- **Saturation range**: Decide on a saturation character:
-  - Vibrant themes: 60–100% saturation (Neon)
-  - Standard themes: 40–70% saturation (Ember, Frost, Steel)
-  - Achromatic themes: 25–54% saturation with even hue distribution (Carbon)
-- **Hue distribution**: For achromatic/neutral variants, distribute hues evenly across the color wheel so no temperature dominates. For temperature-biased variants, cluster syntax hues around the chosen temperature with 1–2 complementary contrast pops (e.g., Frost uses warm orange `#FF9E64` for numbers as a deliberate contrast against cool blues).
-- **Minimum hue gap**: Every syntax role color must have ≥30° hue separation from all other syntax role colors. Enum vs keyword requires ≥45° — both tend toward pink/rose hues in warm and achromatic palettes, making them the most commonly confused pair. After assigning all colors, plot hue angles and verify no two roles violate these minimums.
-- **Inter-token luminance contrast**: Any two syntax roles that commonly appear adjacent to each other on the same line must have ≥1.2:1 WCAG contrast ratio between them. The most critical pair is **property vs keyword** — in C# auto-properties (`public static int TotalUsers { get; private set; }`), the property name is surrounded by keywords on both sides. If property and keyword colors share similar luminance, the property becomes invisible regardless of hue difference, because human spatial separation relies primarily on luminance, not hue. Target ≥1.2:1 minimum, ≥1.4:1 recommended. Other high-risk adjacent pairs: parameter vs variable, class vs function (in constructor calls), enum vs constant.
+### Step 4: Check Against the Design Standard
+- Put the palette in the token file and run `npm test`. Every failure names the role, the measured value and the target.
+- **Saturation character** (OKLCH chroma ceiling, set with `chromaMax` in the token file when it differs from the default 0.16): vibrant themes up to 0.19 (Neon), standard themes 0.16 (Ember, Frost, Steel, Carbon), pastel themes 0.09 (Pastel).
+- **Hue distribution**: For achromatic/neutral variants, distribute hues evenly across the color wheel so no temperature dominates. For temperature-biased variants, cluster syntax hues around the chosen temperature with 1–2 complementary contrast pops (e.g., Frost's warm amber numbers against cool blues).
+- **Fixing failures**: raise or lower OKLCH lightness first (it fixes contrast without changing the color's identity), then chroma, and move hue last and by at most ~15°. Readers rely on lightness differences most, and lightness is what survives color vision deficiency.
 
 ### Step 5: Build the Workbench Colors
 Clone the `colors` section from the closest existing Apex theme, then:
@@ -410,11 +456,7 @@ Clone the `colors` section from the closest existing Apex theme, then:
 4. Follow the ++ specification from the section below
 
 ### Palette Documentation
-After creating a new variant, add its palette table to this file following the existing format:
-- Include all roles from Foreground through Accent
-- Add "Design Source" descriptions explaining each color choice
-- For achromatic themes, include saturation percentages
-- For inspired themes, note which source theme influenced each color
+Write a one-line design note per role in the token file's `notes` (what the color is and where it comes from, e.g. "Catppuccin mauve (signature)") and a `description` for the theme. Add the palette markers to `README.md`, `CLAUDE.md` and `.github/copilot-instructions.md` and run `npm run docs`.
 
 ## C# Semantic Depth — ++ Specification
 
@@ -560,16 +602,128 @@ Every color in the layer **reuses an existing palette role**. The only roles add
 `variable.readonly` is upright with an explicit `"fontStyle": ""`, and `variable.readonly:csharp` keeps the ++ italic. The empty font style is needed because the TypeScript grammar scopes `const` declarations as `variable.other.constant`, which the TextMate rules make italic.
 
 ### Tag and Attribute rules
-- **Attributes** use the theme's Parameter color (attributes and JSX props are inputs to an element).
-- **Tags** must not exactly match Keywords, Properties, Enums, Functions or Classes. Sharing the regexp color is allowed (they never sit side by side).
-- Tags ≥4.0:1 against the editor background.
-- Tags vs Attributes ≥1.2:1 (they are adjacent in every tag: `<div class=…>`).
-- Any role within 30° hue of the Tag color must differ from it by ≥1.2:1 luminance.
+- **Attributes** use the theme's Parameter color (attributes and JSX props are inputs to an element). The audit checks this.
+- **Tags** are a core role: APCA Lc 60–90, ΔEok ≥ 8 from every core role, ≥ 10 from attributes, keywords and classes (adjacent in `<div class=…>`, `return <div>`, `<Component>` next to `<div>`), and ≥ 12 / CVD ≥ 5 from plain text. Sharing the regexp color is allowed (they never sit side by side).
 
 ### Later phases (not yet implemented)
 - **Phase 2**: rust-analyzer (`lifetime`, `selfKeyword`, `builtinType`, `formatSpecifier`, `macro`, `*.mutable`), Go and Java extras, Dockerfile and SQL TextMate scopes.
 - **Phase 3**: JetBrains ports, using only keys from the official scheme files (`expUI_darkScheme.xml` `HTML_*`, `CSS.*`, `JS.*`, `XML_*`, `MARKDOWN_*`, and `python/python-syntax/resources/colorSchemes/Python*.xml`). Visual Studio ports get nothing unless an official source turns up.
 
+
+## Apex Design System
+
+> *Applies to **original (Apex) themes only**. Ported themes follow their source IDE — see [Ported Theme Primacy Rule](#color-sources--accuracy).*
+
+The Apex themes are driven by a small design system instead of hand-maintained numbers:
+
+| Piece | File | What it holds |
+|-------|------|---------------|
+| **Design tokens** | `design/apex/{variant}.json` | Every palette role of one theme (surfaces, line numbers, syntax, comments, brackets), plus a one-line design note per role. The single source of truth for each palette. |
+| **Rules** | `design/apex/rules.json` | Every threshold of the **Apex Design Standard** below. |
+| **Audit** (`npm test`) | `scripts/apex-audit.js` | Checks that each theme file implements its tokens exactly and uses no syntax color outside them (documented extras: `extraSyntaxColors` in `rules.json` or the token file), that the tokens meet every rule, and that the generated docs are current. CI runs it on every pull request. |
+| **Sync** (`npm run sync`) | `scripts/apex-sync.js` | Pushes token changes into the theme files: every occurrence of a role's old hex (including `#RRGGBBAA` overlays derived from it) becomes the new hex. |
+| **Docs** (`npm run docs`) | `scripts/apex-docs.js` | Regenerates the Apex palette tables in `README.md`, `CLAUDE.md` and `.github/copilot-instructions.md` between `<!-- apex-palette:{variant} -->` markers. |
+
+None of this ships in the VSIX; the extension stays pure JSON.
+
+### Workflow for any Apex color change
+1. Edit the role in `design/apex/{variant}.json` (and its note if the meaning changed).
+2. `npm run sync` — updates the theme file. It refuses when two roles that share one hex would need to split; change that role's entries in the theme file by hand first, then run sync again.
+3. `npm test` — fix every reported rule failure (the message names the role, the measured value and the target).
+4. `npm run docs` — refreshes the palette tables.
+5. Check the result in VS Code (`F5`) — the audit does not judge taste, overlay tints or workbench colors outside the token list.
+
+Sync replaces a hex everywhere in the file. If a role's old hex was also reused for an unrelated workbench key (for example a line-number gray reused as a button background), review that key after syncing; the audit's workbench text checks catch unreadable results.
+
+### Apex Design Standard
+
+Every number below lives in `design/apex/rules.json` and is enforced by `npm test`.
+
+#### Why APCA instead of WCAG 2 for text
+WCAG 2 contrast ratios are unreliable for light text on dark backgrounds: they overstate contrast for dark colors and say nothing about too much contrast. APCA (the candidate contrast method for WCAG 3) models perceived lightness contrast by polarity and is the method its authors recommend for dark mode. Thresholds use APCA's published use-case levels: **Lc 75 minimum / Lc 90 preferred for body text, Lc 60 minimum for other content text, Lc 45 for large or heavy text, Lc 30 absolute minimum for any spot text, Lc 15 ≈ invisible**, and a dark-mode ceiling of about **Lc 90** for small text, beyond which halation (glow around light text, worst with astigmatism) sets in. WCAG 2 ratios are kept only for surface-vs-surface checks (selection visibility), where they still work.
+
+#### Text contrast on the editor background (APCA |Lc|)
+
+| Role | Range | Reasoning |
+|------|-------|-----------|
+| Foreground, Variables | 65–85 | Most-read text. Between APCA "content" (60) and "body" (75–90) levels; capped at 85, below the halation ceiling, to keep the Apex softness. Popular dark themes sit at 56–80 (One Dark 56, Tokyo Night 74, Dark+ 78, Catppuccin 80). |
+| Core syntax: keywords, control flow, strings, functions, numbers, properties, parameters, classes, structs, interfaces, enums, type parameters, tags | 60–90 | APCA content-text minimum. Code tokens are short words read in context, not long paragraphs. |
+| Secondary: namespace, operator, punctuation, decorator, regexp, bracket colors | 45–90 | Intentionally receding glyphs; still at APCA's large/heavy-text level. |
+| Comments | 35–48 | Above APCA's Lc 30 spot-text floor (old rule allowed ~Lc 20, which APCA treats as near-invisible), capped so comments stay clearly behind code. |
+| Doc comments | ≥ 30 and ≥ 3 below comments | Documentation recedes behind regular comments but stays readable prose. |
+| Doc keywords | 38–55 and ≥ comments | Tags inside doc comments must stand out of the doc body. |
+| Line numbers / active line number | 27–45 / 45–85 | Gutter numbers are spot text: dim but above Lc 15 invisibility (the old values were Lc 10–13). |
+
+Workbench text pairs (sidebar, buttons, badges, inputs, dropdowns, hover and suggest widgets, active tab, terminal, list selection) need **Lc ≥ 60**; secondary text (description text, status bar, inactive tabs) needs **Lc ≥ 30**.
+
+#### Chroma (OKLCH)
+- Syntax colors: **C ≤ 0.16** (Neon ≤ 0.19 via `chromaMax` in its token file, Pastel ≤ 0.09). Material Design's dark-theme guidance: saturated colors "vibrate" against dark surfaces and cause eye strain; use lighter, desaturated tones.
+- Foreground and variables: **C ≤ 0.03** (near-neutral text).
+- Hue and lightness are judged in OKLCH, not HSL. HSL lightness and hue are not perceptually uniform (HSL 50% yellow looks far brighter than 50% blue, and 30° of HSL hue is a small step in greens but a big one in blues).
+
+#### Distinctness (OKLab ΔE, Euclidean ×100)
+Text glyphs are tiny marks, and perceived color difference shrinks as mark size shrinks (Szafir, *Modeling Color Difference for Visualization Design*, IEEE VIS 2017). So the minimums are several times the ~2-unit just-noticeable difference measured on large swatches:
+
+| Check | Standard | Low-chroma (Pastel) |
+|-------|---------|--------------------|
+| Every two core roles (++ spec: every type category distinct) | ≥ 8 | ≥ 6 |
+| Tokens that sit side by side (keyword↔property, keyword↔function, class↔function, tag↔attribute, parameter↔string, …; full list in `scripts/apex-audit.js`) | ≥ 10 | ≥ 8 |
+| Enum ↔ keyword | ≥ 12 | ≥ 12 |
+| Highlighted token ↔ plain identifier (variable) | ≥ 12 | ≥ 9 |
+
+This replaces the old "≥30° HSL hue gap" and "≥1.2:1 luminance between adjacent tokens" rules: ΔE accounts for lightness, chroma and hue together, so it catches near-duplicates the hue rule missed (Carbon class vs type parameter was ΔE 0.5 with "different" values) and does not reject pairs that differ strongly in lightness.
+
+#### Color vision deficiency
+About 1 in 12 men has a red-green deficiency. After simulating deuteranopia and protanopia (Machado, Oliveira & Fernandes 2009, severity 1.0):
+- every highlighted role must stay **ΔE ≥ 5** from plain identifier text (≥ 4 for Pastel), so "is this a keyword or a name?" survives without color vision;
+- **keyword ↔ property ≥ 4** — the C# auto-property case (`public static int TotalUsers { get; private set; }`), where a property is surrounded by keywords.
+
+#### Control flow
+Same hue family as keywords (≤ 15° OKLCH hue apart) and lighter (ΔL ≥ 0.02). Always italic.
+
+#### Selection
+| Check | Target | Reasoning |
+|-------|--------|-----------|
+| Selection vs editor BG (WCAG) | 1.6–2.2:1 | Popular themes use 1.2–2.0 (Dark+ 1.96). Below ~1.4 selection was reported nearly invisible (Carbon at 1.36); above ~2.2 selected text loses contrast. |
+| Selection vs sidebar BG (WCAG) | ≥ 1.4:1 | List selection must read as a highlight. |
+| Core syntax on selection (APCA) | ≥ 40 | Selected code stays readable. The old bright selections left Ember/Frost/Neon comments at 1.06:1 (invisible) when selected. |
+| Foreground / variables on selection | ≥ 45 | |
+| Selection foreground on selection | ≥ 55, and at least as light as foreground and variables | List text on a selected row. |
+| Comments / doc comments / doc keywords on selection | ≥ 20 / 15 / 22 | Comments must not vanish when selected (achromatic themes are most at risk). |
+
+All 10 selection background keys (8 opaque + 2 inactive at `66` alpha) and all 5 selection foreground keys must match the tokens — see **Selection color consistency**.
+
+#### Brackets
+Bracket pair colors override token colors on brackets. Each of the six levels must be **ΔE ≥ 6** from every syntax color, levels 1–3 **ΔE ≥ 12** from keywords (C# accessor blocks `{ get; set; }` sit between keywords), and meet the secondary contrast range.
+
+#### Surfaces
+Sidebar lighter than editor. Achromatic themes (`achromaticSurfaces: true`) keep editor, sidebar and selection at R=G=B.
+
+#### Calibration
+Thresholds were checked against Dark+, One Dark Pro, Tokyo Night, Catppuccin Mocha, Dracula and GitHub Dark: the selection range and foreground levels sit inside what those themes use, most of their token-vs-text pairs clear the plain-identifier ΔE bar, and the floors are set where APCA's guidance and the size-dependent color-difference research put them.
+
+#### Sources
+- APCA introduction and use-case levels: https://github.com/Myndex/apca-introduction
+- APCA dark-mode maximum contrast (Lc −90 small text, −85 large): https://github.com/Myndex/SAPC-APCA/discussions/111
+- Material Design dark theme (desaturated colors, dark gray surfaces): https://m2.material.io/design/color/dark-theme
+- OKLab / OKLCH perceptual color space: https://bottosson.github.io/posts/oklab/
+- Szafir 2017, color difference vs mark size: https://cmci.colorado.edu/visualab/VisColors/
+- Machado, Oliveira & Fernandes 2009, CVD simulation: https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+
+## Change Protocol (Apex)
+
+> *For ported themes, changes must be verified against official source files — see [Ported Theme Primacy Rule](#color-sources--accuracy).*
+
+No color exists in isolation: changing a background changes every contrast on it; changing a syntax color changes its distance to every neighbor and every overlay derived from it. The audit re-checks the whole ripple chain on every run, so the protocol is:
+
+1. Make the change in the token file and run `npm run sync`.
+2. Run `npm test` until it passes. Never loosen `rules.json` to make a theme pass without saying so in the PR and updating the reasoning above.
+3. Things the audit does **not** check, verify by hand:
+   - **Overlays**: highlight overlays use a bright palette color as base with the alpha in the **Alpha guidelines** table (sync keeps the base in step with the role).
+   - **Temperature coherence**: tinted themes keep every background in one hue family.
+   - **Surface hierarchy beyond sidebar**: Editor BG < Sidebar BG < Input BG in lightness.
+   - **Invalid or deprecated keys**: check the VS Code Problems panel.
+4. Run `npm run docs` and update `CHANGELOG.md`.
 
 ## Conventions & Rules
 
@@ -594,11 +748,11 @@ Each theme file uses this structure (with JSONC — comments are allowed):
 5. **Never** add a flat `"comment"` entry to `semanticTokenColors` — it overrides all comment sub-types (including doc comments) with a single color. Instead, rely on TextMate `tokenColors` for comment styling.
 
 ### Bold Function/Method Declarations
-Themes with low-saturation syntax palettes (S≤36%, such as Pastel++) must use `fontStyle: "bold"` on `function.declaration` and `method.declaration` semantic tokens. At low saturation, hue differences between keywords and function names become hard to perceive — bold provides a secondary visual cue that makes method definitions stand out as landmarks regardless of color proximity.
+Themes with low-chroma syntax palettes (every core syntax color at OKLCH C ≤ 0.09, such as Pastel++) must use `fontStyle: "bold"` on `function.declaration` and `method.declaration` semantic tokens. At low saturation, hue differences between keywords and function names become hard to perceive — bold provides a secondary visual cue that makes method definitions stand out as landmarks regardless of color proximity.
 
 **When to apply:**
-- Required when both keyword and function colors have saturation ≤40% (the hue channel alone cannot carry the distinction)
-- Not needed for standard-saturation themes (Ember, Frost, Steel, Neon, Carbon) where S≥60% makes hue differences clearly visible
+- Required when every core syntax color has OKLCH chroma ≤ 0.09 (the hue channel alone cannot carry the distinction). `npm test` enforces it.
+- Not needed for standard-chroma themes (Ember, Frost, Steel, Neon, Carbon), where hue differences are clearly visible
 
 **Scope:** Only `function.declaration` and `method.declaration` in `semanticTokenColors` — not function calls/references (call sites should stay visually subtle), and not TextMate `tokenColors` (no reliable declaration-vs-call scope distinction in TextMate grammars).
 
@@ -634,12 +788,8 @@ C# Roslyn emits custom semantic token types for XML doc comments that are **not*
 | Visual Studio Dark 2019 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2022 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2026 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
-| Apex Ember++ | `#545866` | `#927A68` | Dimmed purple-gray + warm amber-sand |
-| Apex Frost++ | `#4D577A` | `#6E8098` | Dimmed blue-gray + cool steel-blue |
-| Apex Steel++ | `#515662` | `#8E7E6E` | Dimmed neutral gray + warm sand |
-| Apex Neon++ | `#4E5688` | `#8C7C94` | Dimmed blue-purple + muted lilac |
-| Apex Carbon++ | `#5A5A5A` | `#888078` | Pure gray + near-achromatic sand |
-| Apex Pastel++ | `#5D5B5C` | `#6E6862` | Near-achromatic gray + warm sand |
+
+Apex doc comment colors are the `comments.docBody` / `comments.docKeyword` tokens in `design/apex/*.json` (Doc Comments / Doc Keywords rows of each Apex palette table).
 
 ### C# Roslyn Custom Semantic Token Types
 The C# extension (powered by Roslyn LSP) emits custom semantic token types beyond the standard VS Code set. These are registered dynamically via the Language Server Protocol, not in the extension's `package.json`. If a theme doesn't explicitly handle them, they fall back through the `superType` chain — but this fallback is often wrong (e.g., `operatorOverloaded` falls back to `operator` instead of showing as method-yellow).
@@ -927,7 +1077,7 @@ A dark base at any alpha is nearly invisible against a dark editor background. A
 
 | Category | Base color | Alpha range | Notes |
 |----------|-----------|------------|-------|
-| `editor.selectionBackground` | Opaque selection | No alpha | ~15 lightness above editor BG, hue-matched |
+| `editor.selectionBackground` | Opaque selection | No alpha | 1.6–2.2:1 vs editor BG, hue-matched (Apex Design Standard) |
 | `editor.selectionHighlightBackground` | Accent | `30` | Same-word occurrences |
 | `editor.wordHighlightBackground` | Accent | `48` | Read-access highlights |
 | `editor.wordHighlightStrongBackground` | Keyword | `48` | Write-access highlights |
@@ -967,27 +1117,17 @@ The following keys must all share the same opaque selection color (or its alpha 
 | `terminal.selectionBackground` | Opaque |
 | `selection.background` | Opaque |
 
-**Foreground keys** (5 keys — must achieve ≥3:1 contrast against the selection background):
+**Foreground keys** (5 keys — must all use the `surfaces.selectionForeground` token):
 
-| Key | Value rule |
-|-----|-----------|
-| `list.activeSelectionForeground` | Brightest palette-derived foreground that achieves ≥3:1 vs selBG |
-| `list.focusForeground` | Same as above |
-| `quickInputList.focusForeground` | Same as above |
-| `peekViewResult.selectionForeground` | Same as above |
-| `editorSuggestWidget.selectedForeground` | Same as above |
+| Key |
+|-----|
+| `list.activeSelectionForeground` |
+| `list.focusForeground` |
+| `quickInputList.focusForeground` |
+| `peekViewResult.selectionForeground` |
+| `editorSuggestWidget.selectedForeground` |
 
-> **Selection foreground rule**: If a theme's default `foreground` achieves ≥3:1 contrast against the selection background, use the foreground value for all 5 keys. If the default foreground is too dim (as with Frost++ and Steel++), use a brighter palette-derived value (e.g., the Variables color or a lightened neutral). VS Code Dark+, Rider, and most major themes use an explicit bright white or near-white for selection foregrounds — this is industry standard.
-
-**Current selection foreground values per theme:**
-| Theme | Selection FG | Default FG | FG vs selBG | Strategy |
-|-------|-------------|-----------|-------------|----------|
-| Ember++ | `#C3C9DB` | `#B6BCCE` | 3.32:1 | Brightened neutral (FG dimmed below 3:1) |
-| Frost++ | `#C4C8D6` | `#B0B4C4` | 3.30:1 | Uses Variables color (brighter than FG) |
-| Steel++ | `#D0D6E0` | `#ABB2BF` | 3.58:1 | Uses brightened neutral |
-| Neon++ | `#D1D1D9` | `#C2C2CA` | 3.47:1 | Brightened neutral (FG dimmed below 3:1) |
-| Carbon++ | `#D0D0D0` | `#C2C2C2` | 3.40:1 | Brightened achromatic (FG dimmed below 3:1) |
-| Pastel++ | `#D0CED0` | `#BEBBBD` | 6.42:1 | Near-achromatic neutral |
+> **Selection foreground rule**: the selection foreground is at least as light as the foreground and variable colors and reaches APCA Lc ≥ 55 on the selection background. Usually it is simply the foreground. `npm test` checks the 15 keys and both contrast rules.
 
 ### Bracket Pair Colorization Rules
 
@@ -1000,10 +1140,12 @@ VS Code's bracket pair colorization assigns colors to nested brackets by level. 
 The most dangerous collision is **keyword color at level 2** — in C#, level 2 brackets include property accessor blocks (`{ get; set; }`), method bodies inside classes, and inner control flow blocks. These are surrounded by keyword-colored tokens, making identical-colored brackets invisible.
 
 #### Rules
-1. **No exact matches**: No `editorBracketHighlight.foregroundN` value may be an exact hex match for any `semanticTokenColors` entry (keyword, function, property, string, number, class, etc.)
-2. **Minimum contrast vs keywords**: Every bracket level color must have ≥1.2:1 WCAG contrast ratio against the keyword color, since keywords are the most common adjacent tokens around brackets
-3. **Level 1–3 priority**: Levels 1–3 are high-traffic — assign your most visually distinct, non-syntax colors here. Push any syntax-matching colors to levels 5–6 where they rarely appear
-4. **Verification**: After setting bracket colors, compare each `foregroundN` hex against ALL `semanticTokenColors` values. Flag and fix any exact matches or near-matches (< 1.1:1 contrast)
+1. **Distinct from syntax**: every `editorBracketHighlight.foregroundN` is ΔEok ≥ 6 from every syntax color — near-matches count, not only exact hex matches
+2. **Distinct from keywords at levels 1–3**: ΔEok ≥ 12 from the keyword color, since keywords are the most common neighbors of brackets
+3. **Readable**: APCA Lc 45–90 on the editor background
+4. **Level 1–3 priority**: Levels 1–3 are high-traffic — assign your most visually distinct, non-syntax colors here
+
+`npm test` checks all six levels against all syntax colors.
 
 #### Recommended bracket color strategy
 Draw from the palette but **avoid** the keyword, property, and variable/foreground colors:
@@ -1011,129 +1153,6 @@ Draw from the palette but **avoid** the keyword, property, and variable/foregrou
 - Level 2: A type color (class, interface, struct) or a color NOT used for any syntax token
 - Level 3: Function/method color (less collision risk since brackets rarely sit next to function names)
 - Levels 4–6: Remaining palette colors, including keyword if needed
-
-### Minimum Contrast Requirements
-
-> *These minimums apply to **original themes only**. For ported themes, faithfulness to the source IDE takes precedence — see [Ported Theme Primacy Rule](#color-sources--accuracy).*
-
-Every foreground/background combination in the theme must meet minimum contrast ratios. These are non-negotiable — they protect readability and accessibility.
-
-#### Syntax on Editor Background
-
-| Foreground role | Minimum ratio | Notes |
-|----------------|--------------|-------|
-| Keywords, Control Flow, Strings, Functions, Numbers, Properties, Parameters, Classes, Structs, Interfaces, Enums | ≥4.0:1 | Relaxed from WCAG AA to reduce eye strain on dark backgrounds |
-| Variables, Foreground | ≥4.0:1 | Primary content |
-| Comments | ≥2.75:1 | Relaxed — intentionally de-emphasized |
-| Doc Comments | ≥2.25:1 | Dimmer than comments, but still readable |
-| Doc Keywords | ≥2.75:1 | Tags within doc comments |
-
-#### UI Foregrounds on Backgrounds
-
-| Combination | Minimum ratio | Notes |
-|-------------|--------------|-------|
-| Foreground vs Sidebar BG | ≥4.0:1 | Must be clearly readable |
-| `descriptionForeground` / `icon.foreground` vs Sidebar BG | ≥3:1 | Secondary text / icons |
-| `descriptionForeground` vs Selection BG | ≥1.8:1 | Description text when item is selected |
-| Selection FG vs Selection BG | ≥3:1 | Primary text on selected items |
-| Foreground vs Selection BG | ≥2.5:1 | General text readability on selection |
-
-#### Syntax on Selection Background
-
-| Combination | Minimum ratio | Notes |
-|-------------|--------------|-------|
-| Comments vs Selection BG | ≥1.6:1 | Comments must remain readable when selected — achromatic themes are especially vulnerable because both comment and selection colors occupy the same gray channel |
-| Doc Comments vs Selection BG | ≥1.4:1 | Doc comments are dimmer than comments but must not vanish on selection |
-| Doc Keywords vs Selection BG | ≥1.8:1 | Tags within doc comments when line is selected |
-
-> **Achromatic selection trap**: In achromatic themes (R=G=B backgrounds), selection backgrounds and comment colors both live on the pure gray axis. A selection like `#6C6C6C` with a comment at `#6E6E6E` produces 1.03:1 contrast — completely invisible. Always verify comment visibility on selection backgrounds, especially when both are achromatic grays.
-
-#### Selection / Highlight Visibility
-
-| Combination | Minimum ratio | Notes |
-|-------------|--------------|-------|
-| Selection BG vs Editor BG | ≥1.3:1 | Industry standard allows low contrast (Dark+ = 1.96:1); compensate with bright selection FG |
-| Selection BG vs Sidebar BG | ≥1.2:1 | Sidebar selections rely more on FG contrast than BG contrast |
-
-#### How to Compute Contrast Ratios
-
-Use the WCAG 2.0 relative luminance formula. Quick Node.js check:
-```js
-function lum(r,g,b) {
-  function c(v) { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
-  return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b);
-}
-function hex(s) { return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)]; }
-function cr(a,b) { const L1=lum(...hex(a)),L2=lum(...hex(b)); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }
-// Example: cr('B6BCCE','1B1C2E') → 8.82:1
-```
-
-## Holistic Change Protocol
-
-> *This protocol applies to **original themes only**. For ported themes, changes must be verified against official source files — see [Ported Theme Primacy Rule](#color-sources--accuracy).*
-
-> **Critical rule**: No color in a theme exists in isolation. Every color participates in multiple foreground/background combinations. Changing ANY single color requires evaluating its full ripple chain.
-
-### The Ripple Chain
-
-When a change request targets a single property (e.g., "darken the editor background"), the following chain must be evaluated:
-
-1. **Direct impact**: The requested color change itself
-2. **Syntax readability**: All syntax foreground colors vs the changed background — re-check the ≥4.0:1 minimums
-3. **Comment readability**: Comments and doc comments vs the changed background — re-check ≥2.75:1 / ≥2.25:1
-4. **Overlay visibility**: All semi-transparent highlights re-blend against the new background — verify they are still visible
-5. **Selection visibility**: Selection BG vs new background — verify ≥2:1 editor / ≥2.5:1 sidebar
-6. **Selection text**: FG and description text vs selection BG — verify ≥3:1 / ≥1.8:1
-7. **Surface hierarchy**: Editor → Sidebar → Panel → Input backgrounds must maintain clear visual separation
-8. **Temperature coherence**: All backgrounds must stay in the same temperature family (warm/cool/neutral/achromatic)
-9. **Cross-palette consistency**: If a color role changes, ALL occurrences in `colors`, `tokenColors`, AND `semanticTokenColors` must be updated together
-
-### Affected Surface Matrix
-
-Before making any change, identify which cells in this matrix are affected:
-
-| Background ↓ / Foreground → | Syntax tokens | Comments | Description/Icon | Selection FG | Overlay highlights |
-|------------------------------|--------------|----------|-----------------|-------------|-------------------|
-| Editor BG | ✓ | ✓ | | | ✓ |
-| Sidebar BG | | | ✓ | | |
-| Selection BG | | | ✓ | ✓ | |
-| Input/Widget BG | ✓ | | ✓ | | |
-| Panel BG | ✓ | ✓ | | | |
-
-Any change that affects a row (background change) requires re-checking **all** foregrounds in that row. Any change that affects a column (foreground change) requires re-checking against **all** backgrounds in that column.
-
-### Examples of Ripple Effects
-
-| Requested change | Ripple chain |
-|-----------------|-------------|
-| "Darken the editor background" | Re-check ALL syntax contrasts, comment readability, overlay alpha visibility, selection-on-editor visibility, line highlight distinction |
-| "Brighten the sidebar" | Re-check description/icon contrast on sidebar, selection-on-sidebar visibility, list hover visibility, surface hierarchy gap to editor |
-| "Change keyword color" | Re-check keyword vs editor BG contrast, `wordHighlightStrongBackground` overlay (uses keyword as base), bracket highlight if keyword-derived |
-| "Change accent color" | Re-check ALL accent-derived overlays (selection highlight, word highlight, hover highlight, minimap selection), buttons, badges, links, focus borders |
-| "Change string color" | Re-check string vs editor BG, ALL find match overlays (use string as base), peek match highlights, minimap find match, diff inserted text if green-based |
-
-### Quality Checks
-- Run `get_errors` on all modified theme files after any edit to catch invalid/deprecated properties and transparency requirements
-- Colors marked "must be transparent" by VS Code need an alpha channel suffix (e.g., `CC`, `80`, `44`)
-- Property names must exist in the VS Code API — invalid ones cause warnings
-- **Overlay visibility**: Every semi-transparent highlight must use a bright base color from the palette — never a dark/muted color near the editor background. Verify visually or compute the effective blended color against the editor BG
-- **Selection consistency**: After changing any selection color, verify that all keys in the selection consistency table above are updated to match
-- For ported themes: verify colors match official sources before committing
-
-### Change Validation Protocol
-
-After **every** theme edit session, execute these steps in order:
-
-1. **Palette fidelity**: For each modified theme, verify that every syntax color in the file matches the documented palette table in this file. Use `grep` to confirm no undocumented hex values were introduced.
-2. **Error check**: Run `get_errors` on all modified theme files. Fix any invalid/deprecated property warnings.
-3. **Contrast audit**: For any changed foreground or background color, compute WCAG contrast ratios using the Node.js snippet above. Verify all pairs meet the minimums in the Minimum Contrast Requirements section.
-4. **Inter-token contrast audit**: For any changed syntax color, compute the WCAG contrast ratio between it and all commonly-adjacent syntax roles (especially property↔keyword, parameter↔variable, class↔function). Verify ≥1.2:1 minimum for all adjacent pairs.
-5. **Bracket collision audit**: Verify that no `editorBracketHighlight.foreground1`–`foreground6` value is an exact hex match for any `semanticTokenColors` entry, especially the keyword color. Check all 6 levels against all semantic token colors.
-6. **Overlay audit**: For any changed accent, keyword, or string color, verify that all overlay/highlight colors derived from it are updated and still use a bright base + correct alpha from the alpha guidelines table.
-7. **Selection audit**: If any selection-related color changed, verify all 10 background keys and 5 foreground keys in the selection consistency table are in sync. Also verify comment/doc-comment contrast against selection BG meets the Syntax on Selection Background minimums (≥1.6:1 for comments, ≥1.4:1 for doc comments, ≥1.8:1 for doc keywords).
-8. **Cross-reference**: If a color role was changed (e.g., keyword color), search the entire theme file for both the old and new hex values to ensure no orphaned references remain.
-9. **Surface hierarchy**: Verify that Editor BG < Sidebar BG < Input BG in lightness, maintaining clear visual separation.
-10. **Temperature check**: For color-tinted themes, verify all background surfaces share the same hue family. For achromatic themes (Carbon), verify R=G=B on all background surfaces.
 
 ### Packaging
 ```bash
@@ -1143,7 +1162,5 @@ vsce package
 This produces a `.vsix` file for distribution.
 
 ### Testing
-Press `F5` in VS Code to launch the Extension Development Host, then select the theme under **File > Preferences > Color Theme**.
-
-
-
+- `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule, generated docs up to date) and ported theme fidelity audit (every ported theme matches its pinned official sources). Needs only Node.js and network access on the first run; no `npm install`.
+- Press `F5` in VS Code to launch the Extension Development Host, then select the theme under **File > Preferences > Color Theme**.

@@ -1,0 +1,92 @@
+{
+    "$comment": "Apex Design Standard thresholds. Enforced by scripts/apex-audit.js (npm test). Rationale and sources: CLAUDE.md > Apex Design System.",
+    "apca": {
+        "$comment": "APCA |Lc| of text on editor.background. [min, max]. Max 90 is the dark-mode halation ceiling; foreground stops at 85 so the most-read text stays soft.",
+        "foreground": [
+            65,
+            85
+        ],
+        "core": [
+            60,
+            90
+        ],
+        "secondary": [
+            45,
+            90
+        ],
+        "comment": [
+            35,
+            48
+        ],
+        "docBody": [
+            30,
+            null
+        ],
+        "docBodyBelowComment": 3,
+        "docKeyword": [
+            38,
+            55
+        ],
+        "lineNumber": [
+            27,
+            45
+        ],
+        "activeLineNumber": [
+            45,
+            85
+        ],
+        "uiText": 60,
+        "uiSecondaryText": 30
+    },
+    "chroma": {
+        "$comment": "OKLCH chroma ceiling for syntax colors (Material: saturated colors vibrate on dark surfaces). Per-theme override: token file chromaMax.",
+        "default": 0.16,
+        "neutralForeground": 0.03
+    },
+    "deltaE": {
+        "$comment": "OKLab Euclidean distance x100. pair: every two core roles. adjacent: tokens that sit side by side. plain: highlighted token vs plain identifier text. cvd*: worst distance after Machado 2009 deuteranopia/protanopia simulation.",
+        "pair": 8,
+        "adjacent": 10,
+        "plain": 12,
+        "enumKeyword": 12,
+        "cvdPlain": 5,
+        "cvdKeywordProperty": 4
+    },
+    "deltaELowChroma": {
+        "$comment": "Used instead of deltaE when every core syntax color has OKLCH C <= 0.09 (Pastel). Low chroma leaves less room; bold declarations compensate.",
+        "pair": 6,
+        "adjacent": 8,
+        "plain": 9,
+        "enumKeyword": 12,
+        "cvdPlain": 4,
+        "cvdKeywordProperty": 4
+    },
+    "selection": {
+        "$comment": "vsEditor / vsSidebar are WCAG ratios (surface vs surface). The rest are APCA |Lc| of text on the selection color.",
+        "vsEditor": [
+            1.6,
+            2.2
+        ],
+        "vsSidebar": 1.4,
+        "coreText": 40,
+        "foreground": 45,
+        "selectionForeground": 55,
+        "comment": 20,
+        "docBody": 15,
+        "docKeyword": 22
+    },
+    "brackets": {
+        "$comment": "Minimum OKLab distance from every syntax color; levels 1-3 must also stay this far from keywords. Contrast uses apca.secondary.",
+        "vsSyntax": 6,
+        "vsKeywordTop3": 12
+    },
+    "controlFlow": {
+        "$comment": "Control flow is a brighter shade of keyword: same hue family, lighter.",
+        "maxHueShift": 15,
+        "minLightnessGain": 0.02
+    },
+    "extraSyntaxColors": [
+        "#808080"
+    ],
+    "$extraSyntaxColors": "Colors allowed in tokenColors/semanticTokenColors without being a token: #808080 is excludedCode (#if false blocks) from the Roslyn template. Per-theme extras go in the token file's extraSyntaxColors."
+}

@@ -1,0 +1,196 @@
+{
+    "name": "Rider Light (Classic)",
+    "theme": "themes/rider-light-classic-color-theme.json",
+    "sources": {
+        "scheme": {
+            "type": "jetbrains-scheme",
+            "repo": "intellij",
+            "scheme": "Default",
+            "files": [
+                "platform/platform-resources/src/DefaultColorSchemesManager.xml"
+            ],
+            "fallbackFiles": "intellijFallbacks"
+        },
+        "ui": {
+            "type": "jetbrains-theme",
+            "repo": "intellij",
+            "theme": "IntelliJ",
+            "files": [
+                "platform/platform-resources/src/themes/intellijlaf.theme.json",
+                "platform/platform-resources/src/themes/darcula.theme.json"
+            ]
+        },
+        "ide": {
+            "type": "documented",
+            "values": {
+                "TEXT": {
+                    "value": "#000000",
+                    "source": "The Default scheme leaves TEXT empty, so the editor falls back to the platform default text color, black (EditorColorsScheme default foreground)."
+                },
+                "TEXT/BACKGROUND": {
+                    "value": "#FFFFFF",
+                    "source": "The Default scheme leaves TEXT empty, so the editor falls back to the platform default background, white (EditorColorsScheme default background)."
+                }
+            }
+        }
+    },
+    "map": {
+        "scheme:@CARET_ROW_COLOR": [
+            "colors:editor.lineHighlightBackground"
+        ],
+        "scheme:@CARET_COLOR": [
+            "colors:editorCursor.foreground"
+        ],
+        "scheme:@SELECTION_BACKGROUND": [
+            "colors:editor.selectionBackground|rgb"
+        ],
+        "scheme:@LINE_NUMBERS_COLOR": [
+            "colors:editorLineNumber.foreground",
+            "colors:editorLineNumber.activeForeground"
+        ],
+        "scheme:@INDENT_GUIDE": [
+            "colors:editorIndentGuide.background1"
+        ],
+        "scheme:@SELECTED_INDENT_GUIDE": [
+            "colors:editorIndentGuide.activeBackground1"
+        ],
+        "scheme:@ADDED_LINES_COLOR": [
+            "colors:editorGutter.addedBackground"
+        ],
+        "scheme:@MODIFIED_LINES_COLOR": [
+            "colors:editorGutter.modifiedBackground"
+        ],
+        "scheme:@DELETED_LINES_COLOR": [
+            "colors:editorGutter.deletedBackground"
+        ],
+        "scheme:IDENTIFIER_UNDER_CARET_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.wordHighlightBackground|rgb"
+        ],
+        "scheme:WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.wordHighlightStrongBackground|rgb"
+        ],
+        "scheme:TEXT_SEARCH_RESULT_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.findMatchBackground|rgb"
+        ],
+        "scheme:DEFAULT_KEYWORD": [
+            "semantic:keyword",
+            "semantic:plainKeyword",
+            "textmate:keyword"
+        ],
+        "scheme:DEFAULT_STRING": [
+            "semantic:string",
+            "textmate:string"
+        ],
+        "scheme:DEFAULT_VALID_STRING_ESCAPE": [
+            "semantic:stringEscapeCharacter",
+            "textmate:constant.character.escape"
+        ],
+        "scheme:DEFAULT_NUMBER": [
+            "semantic:number",
+            "textmate:constant.numeric"
+        ],
+        "scheme:DEFAULT_FUNCTION_DECLARATION": [
+            "semantic:function.declaration",
+            "semantic:method.declaration"
+        ],
+        "scheme:DEFAULT_INSTANCE_FIELD": [
+            "semantic:property",
+            "semantic:field"
+        ],
+        "scheme:DEFAULT_LINE_COMMENT": [
+            "textmate:comment"
+        ],
+        "scheme:DEFAULT_DOC_COMMENT": [
+            "semantic:xmlDocCommentText",
+            "textmate:comment.block.documentation"
+        ],
+        "scheme:DEFAULT_METADATA": [
+            "semantic:decorator",
+            "textmate:meta.decorator"
+        ],
+        "scheme:DEFAULT_CONSTANT": [
+            "semantic:enumMember"
+        ],
+        "scheme:HTML_TAG_NAME": [
+            "textmate:entity.name.tag"
+        ],
+        "scheme:HTML_ATTRIBUTE_NAME": [
+            "textmate:entity.other.attribute-name"
+        ],
+        "ui:*.background": [
+            "colors:sideBar.background"
+        ],
+        "ui:*.foreground": [
+            "colors:sideBar.foreground"
+        ],
+        "ui:Button.default.startBackground": [
+            "colors:button.background"
+        ],
+        "ui:Link.activeForeground": [
+            "colors:textLink.activeForeground"
+        ],
+        "scheme:CONSOLE_BLACK_OUTPUT": [
+            "colors:terminal.ansiBlack"
+        ],
+        "scheme:CONSOLE_DARKGRAY_OUTPUT": [
+            "colors:terminal.ansiBrightBlack"
+        ],
+        "scheme:CONSOLE_RED_OUTPUT": [
+            "colors:terminal.ansiRed"
+        ],
+        "scheme:CONSOLE_RED_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightRed"
+        ],
+        "scheme:CONSOLE_GREEN_OUTPUT": [
+            "colors:terminal.ansiGreen"
+        ],
+        "scheme:CONSOLE_GREEN_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightGreen"
+        ],
+        "scheme:CONSOLE_YELLOW_OUTPUT": [
+            "colors:terminal.ansiYellow"
+        ],
+        "scheme:CONSOLE_YELLOW_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightYellow"
+        ],
+        "scheme:CONSOLE_BLUE_OUTPUT": [
+            "colors:terminal.ansiBlue"
+        ],
+        "scheme:CONSOLE_BLUE_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightBlue"
+        ],
+        "scheme:CONSOLE_MAGENTA_OUTPUT": [
+            "colors:terminal.ansiMagenta"
+        ],
+        "scheme:CONSOLE_MAGENTA_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightMagenta"
+        ],
+        "scheme:CONSOLE_CYAN_OUTPUT": [
+            "colors:terminal.ansiCyan"
+        ],
+        "scheme:CONSOLE_CYAN_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightCyan"
+        ],
+        "scheme:CONSOLE_WHITE_OUTPUT": [
+            "colors:terminal.ansiBrightWhite"
+        ],
+        "scheme:CONSOLE_GRAY_OUTPUT": [
+            "colors:terminal.ansiWhite"
+        ],
+        "scheme:MATCHED_BRACE_ATTRIBUTES/BACKGROUND": [
+            "colors:editorBracketMatch.background",
+            "colors:editorBracketMatch.border"
+        ],
+        "ide:TEXT/BACKGROUND": [
+            "colors:editor.background"
+        ],
+        "ide:TEXT": [
+            "colors:editor.foreground",
+            "textmate:source",
+            "semantic:variable",
+            "semantic:local"
+        ]
+    },
+    "deviations": {},
+    "unsourced": {}
+}

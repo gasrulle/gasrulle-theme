@@ -1,0 +1,76 @@
+{
+    "name": "Apex Neon++",
+    "description": "Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chroma ceiling 0.19 instead of 0.16).",
+    "theme": "themes/apex-neon-pp-color-theme.json",
+    "temperature": "vibrant",
+    "achromaticSurfaces": false,
+    "chromaMax": 0.19,
+    "surfaces": {
+        "editor": "#1B1B34",
+        "sidebar": "#23234B",
+        "selection": "#4C4E7F",
+        "selectionForeground": "#D5D6DE"
+    },
+    "ui": {
+        "lineNumber": "#6F71A4",
+        "activeLineNumber": "#9397C7"
+    },
+    "syntax": {
+        "foreground": "#D5D6DE",
+        "variable": "#D5D6DE",
+        "keyword": "#FF93C6",
+        "controlFlow": "#F8A5D4",
+        "string": "#CEF09F",
+        "function": "#59DE7A",
+        "number": "#D3A0FF",
+        "property": "#D1B580",
+        "parameter": "#FCC978",
+        "class": "#69CDE1",
+        "struct": "#77F8A6",
+        "interface": "#C2AED4",
+        "enum": "#8CB6FF",
+        "typeParameter": "#9DF4F4",
+        "tag": "#FA9D81",
+        "namespace": "#9096CD",
+        "operator": "#9596C6",
+        "punctuation": "#9596C6",
+        "decorator": "#FCC978",
+        "regexp": "#EA7764"
+    },
+    "comments": {
+        "comment": "#7384B8",
+        "docBody": "#6F78AD",
+        "docKeyword": "#97869E"
+    },
+    "brackets": [
+        "#F8E050",
+        "#8EE4C7",
+        "#FF6177",
+        "#A0F460",
+        "#F0BAA0",
+        "#8292F6"
+    ],
+    "notes": {
+        "editor": "Deep neon-dark",
+        "sidebar": "Raised dark purple",
+        "selection": "Indigo",
+        "foreground": "Near-white",
+        "variable": "Same as foreground",
+        "keyword": "Hot pink (signature)",
+        "controlFlow": "Lighter pink, italic",
+        "string": "Pale yellow-green",
+        "function": "Neon green",
+        "number": "Vivid purple",
+        "property": "Warm gold-sand",
+        "parameter": "Warm golden",
+        "class": "Electric cyan",
+        "struct": "Bright mint",
+        "interface": "Soft lilac",
+        "enum": "Electric blue",
+        "typeParameter": "Ice cyan",
+        "tag": "Neon coral",
+        "comment": "Dracula blue-gray",
+        "docBody": "Dimmer blue-purple, italic",
+        "docKeyword": "Muted lilac"
+    }
+}

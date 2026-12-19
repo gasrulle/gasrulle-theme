@@ -1,0 +1,76 @@
+{
+    "name": "Apex Pastel++",
+    "description": "Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma ceiling 0.09). Low chroma leaves less room between hues, so luminance spread does more of the work and function/method declarations are bold.",
+    "theme": "themes/apex-pastel-pp-color-theme.json",
+    "temperature": "achromatic background, pastel syntax",
+    "achromaticSurfaces": true,
+    "chromaMax": 0.09,
+    "surfaces": {
+        "editor": "#1F1F1F",
+        "sidebar": "#272727",
+        "selection": "#424242",
+        "selectionForeground": "#D0CED0"
+    },
+    "ui": {
+        "lineNumber": "#777577",
+        "activeLineNumber": "#A79797"
+    },
+    "syntax": {
+        "foreground": "#CBC8CA",
+        "variable": "#CBC8CA",
+        "keyword": "#6FC2D2",
+        "controlFlow": "#8DE4F2",
+        "string": "#97C094",
+        "function": "#BCADE9",
+        "number": "#FFDBC2",
+        "property": "#FFD5EC",
+        "parameter": "#CCE2A9",
+        "class": "#D7B77D",
+        "struct": "#A1D3BB",
+        "interface": "#E4ABD4",
+        "enum": "#CCC4F5",
+        "typeParameter": "#B1B5C4",
+        "tag": "#EAA3A3",
+        "namespace": "#A79696",
+        "operator": "#A89CA0",
+        "punctuation": "#A89CA0",
+        "decorator": "#CCE2A9",
+        "regexp": "#EAA3A3"
+    },
+    "comments": {
+        "comment": "#898587",
+        "docBody": "#7D7B7C",
+        "docKeyword": "#8C8C8C"
+    },
+    "brackets": [
+        "#DA826B",
+        "#A58FD0",
+        "#32AC8A",
+        "#9E91D2",
+        "#D480A0",
+        "#979F5C"
+    ],
+    "notes": {
+        "editor": "Pure gray (R=G=B=31)",
+        "sidebar": "Pure gray, raised surface",
+        "selection": "Pure gray (R=G=B)",
+        "foreground": "Near-achromatic warm gray",
+        "variable": "Same as foreground",
+        "keyword": "Pastel teal (signature)",
+        "controlFlow": "Lighter teal, italic",
+        "string": "Pastel sage",
+        "function": "Pastel lilac",
+        "number": "Pastel peach",
+        "property": "Pastel rose",
+        "parameter": "Pastel chartreuse",
+        "class": "Pastel amber",
+        "struct": "Pastel jade",
+        "interface": "Pastel orchid",
+        "enum": "Pastel periwinkle",
+        "typeParameter": "Pastel slate",
+        "tag": "Pastel coral (shared with regexp)",
+        "comment": "Near-achromatic warm gray",
+        "docBody": "Dimmer gray, italic",
+        "docKeyword": "Neutral gray"
+    }
+}

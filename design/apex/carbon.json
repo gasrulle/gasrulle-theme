@@ -1,0 +1,79 @@
+{
+    "name": "Apex Carbon++",
+    "description": "Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the wheel so no temperature dominates.",
+    "theme": "themes/apex-carbon-pp-color-theme.json",
+    "temperature": "achromatic",
+    "achromaticSurfaces": true,
+    "chromaMax": 0.16,
+    "surfaces": {
+        "editor": "#1F1F1F",
+        "sidebar": "#272727",
+        "selection": "#444444",
+        "selectionForeground": "#DBDBDB"
+    },
+    "ui": {
+        "lineNumber": "#757575",
+        "activeLineNumber": "#ACACAC"
+    },
+    "syntax": {
+        "foreground": "#DBDBDB",
+        "variable": "#DBDBDB",
+        "keyword": "#FF94BF",
+        "controlFlow": "#FAA7BF",
+        "string": "#B1EB88",
+        "function": "#67CDFB",
+        "number": "#E4BD73",
+        "property": "#FF9C6A",
+        "parameter": "#A6C68C",
+        "class": "#5EF4FE",
+        "struct": "#64E1A5",
+        "interface": "#CDA5F4",
+        "enum": "#A7B6D8",
+        "typeParameter": "#5BC7B5",
+        "tag": "#D6ACA0",
+        "namespace": "#ACACAC",
+        "operator": "#ACACAC",
+        "punctuation": "#ACACAC",
+        "decorator": "#A6C68C",
+        "regexp": "#D6ACA0"
+    },
+    "comments": {
+        "comment": "#868686",
+        "docBody": "#7C7C7C",
+        "docKeyword": "#958A83"
+    },
+    "brackets": [
+        "#E8D898",
+        "#94DCC2",
+        "#C08F75",
+        "#C2DBA2",
+        "#F3C5B6",
+        "#9C97AE"
+    ],
+    "extraSyntaxColors": {
+        "#E07070": "Errors, invalid code and deleted markup"
+    },
+    "notes": {
+        "editor": "Pure gray (R=G=B=31)",
+        "sidebar": "Pure gray, raised surface",
+        "selection": "Pure gray (R=G=B)",
+        "foreground": "Light silver (achromatic)",
+        "variable": "Same as foreground",
+        "keyword": "Rose pink (signature)",
+        "controlFlow": "Lighter rose, italic",
+        "string": "Spring green",
+        "function": "Steel blue",
+        "number": "Warm sand-gold",
+        "property": "Salmon-coral",
+        "parameter": "Eucalyptus sage (shared with decorators)",
+        "class": "Bright turquoise",
+        "struct": "Malachite green",
+        "interface": "Amethyst",
+        "enum": "Slate periwinkle",
+        "typeParameter": "Sea green",
+        "tag": "Dusty clay (shared with regexp)",
+        "comment": "Pure gray",
+        "docBody": "Dimmer pure gray, italic",
+        "docKeyword": "Near-achromatic sand"
+    }
+}

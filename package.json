@@ -2,9 +2,14 @@
     "name": "gasrulle-theme",
     "displayName": "Gasrulle Theme",
     "description": "A curated theme pack for VS Code — ported IDE themes (JetBrains Rider, Visual Studio, and more) plus original creations by Gasrulle.",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "publisher": "Gasrulle",
     "license": "Apache-2.0",
+    "scripts": {
+        "test": "node scripts/apex-audit.js && node scripts/ported-audit.js && node scripts/apex-docs.js --check",
+        "sync": "node scripts/apex-sync.js",
+        "docs": "node scripts/apex-docs.js"
+    },
     "engines": {
         "vscode": "^1.80.0"
     },
