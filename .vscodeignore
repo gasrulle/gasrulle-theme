@@ -1,14 +1,29 @@
+# Only package.json, README.md, CHANGELOG.md, LICENSE, resources/icon.png and themes/*.json ship in the VSIX.
+
+# Editor, agent and CI configuration
 .vscode/**
 .vscode-test/**
 .github/**
+.claude/**
 .gitignore
+.nvmrc
+
+# Build tooling (dev dependencies and the scripts CI runs)
+node_modules/**
+package-lock.json
+scripts/**
+
+# Documentation not shown on the Marketplace or Open VSX page
 *.md
 !README.md
 !CHANGELOG.md
+
+# Assets used only by the README (served from GitHub) or for local testing
 resources/*.svg
-node_modules/
 Demo.cs
 theme-hero.gif
+*.vsix
+
+# Design tokens, audit configs and the audit's download cache
 design/**
-scripts/**
 .cache/**

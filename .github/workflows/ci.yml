@@ -1,0 +1,79 @@
+name: CI
+
+# Runs on every pull request to main: validates the themes, packages the VSIX the Publish workflow
+# would publish, and says in the run summary what merging the pull request will publish.
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Validate & Package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Validate the themes
+        run: npm run validate
+
+      - name: Package VSIX
+        id: package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          npx vsce package --out "gasrulle-theme-v${VERSION}.vsix"
+
+      - name: Upload VSIX
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vsix
+          path: gasrulle-theme-v${{ steps.package.outputs.version }}.vsix
+          if-no-files-found: error
+
+      # Informational: a registry that does not answer does not fail the pull request.
+      - name: Check the registries
+        id: registry
+        continue-on-error: true
+        run: node scripts/registry-status.mjs
+
+      - name: Summary
+        if: steps.registry.outcome == 'success'
+        env:
+          VERSION: ${{ steps.registry.outputs.version }}
+          MARKETPLACE: ${{ steps.registry.outputs.marketplace }}
+          OPENVSX: ${{ steps.registry.outputs.openvsx }}
+        run: |
+          plan() { if [ "$1" = "published" ]; then echo "already published: merging publishes nothing here"; else echo "missing: merging publishes ${VERSION}"; fi; }
+          {
+            echo "## What merging publishes"
+            echo ""
+            echo "| Registry | ${VERSION} |"
+            echo "|---|---|"
+            echo "| Visual Studio Marketplace | $(plan "$MARKETPLACE") |"
+            echo "| Open VSX | $(plan "$OPENVSX") |"
+            echo ""
+            echo "Publishing runs only when the merge changes package.json. Bump \`version\` to ship theme changes."
+          } >> "$GITHUB_STEP_SUMMARY"

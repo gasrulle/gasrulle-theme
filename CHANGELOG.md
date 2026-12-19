@@ -1,98 +1,63 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-19
 
-### Added
-- **Apex Prime Dark** and **Apex Prime Light**, the flagship of the Apex family and its first light theme. Designed from user reviews and issue trackers of the popular themes, the methods of professional theme teams (JetBrains Islands, VS Code Dark Modern, GitHub Primer, Flexoki, Linear) and readability research (APCA contrast, dark vs light mode, color blindness). Near-neutral graphite (dark) and faint cool off-white (light) editors, copper keywords against blue functions (apart for red-green color-blind readers too), comments and line numbers readable without squinting, highlights told apart by hue (blue selection, teal/cyan read, orange write, green find), lavender upright ghost text so AI suggestions never look like comments, and the same role hues in both modes with lightness and chroma solved for each background.
-- **Apex Language Layer, phase 2: Rust, Go and Java**. Rust (rust-analyzer): lifetimes in the type-parameter color (italic), `self` like `this`, `Self` as a type, built-in types (`u32`, `str`) in the keyword color, `true`/`false` as constants, `const`/`static` italic, attributes in the decorator color, macros in the function color, format specifiers and escapes in the escape color, `union` as a struct, and `mut` bindings underlined (rust-analyzer's convention). Go (gopls): struct and interface types in their own colors, built-in types in the keyword color, receivers like `self`, `%v` verbs in the escape color, `true`/`false`/`nil`/`iota` as constants. Java: annotations in the decorator color, annotation arguments in the parameter color, enum constants italic. Matching TextMate rules for when the language server is off. No new palette colors.
-- **Apex Language Layer tests**: the whole Language Layer mapping (phase 1 and 2) now lives in `design/apex/rules.json` → `languageLayer`. `npm test` fails an Apex theme that lacks an entry or colors it differently from its role, and checks six new side-by-side pairs (type parameter/keyword, function/string, number/class, control flow/number, decorator/keyword, decorator/class). `npm run sync` adds missing Language Layer entries to a theme file.
-- **Rider Dark** and **Rider Light**: Rider's own default color schemes, ported from the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) (Rider 2025.3). Syntax from `RiderDark.xml` / `RiderLight.xml`, including Rider's C# keys (structs, enums and delegates in their own color, type parameters, namespaces, events, extension methods), and window colors from the Rider Night / Rider Day New UI themes.
-- **Rider Islands Dark**: Rider's default scheme for the Islands UI (`RiderIslandsDark.xml`, Rider Dark on `#191A1C`) with the window colors of IntelliJ's Islands Dark theme (`ManyIslandsDark.theme.json`).
-- Fidelity audit: `JetBrains/rider-theme-pack` and `intellij-community` branch `253` pinned as sources; the audit resolves UI themes whose `parentTheme` names a theme id (`ExperimentalDark`), source files split across two repositories, and scheme values written with a `#`.
-- **Apex overlay tests**: the audit now checks every highlight VS Code paints under code (find matches, word and selection highlights, git diff lines and changed characters, merge conflicts, bracket match, hover, inactive selection, current line). Each must be visible, keep code readable, and keep both true when stacked on a selection (VS Code draws these highlights over the selection). Added vs removed diff lines and merge current vs incoming must stay apart for red-green color-blind readers.
-- **Apex font style rules**: every bold and italic an Apex theme uses is listed in the design rules and checked, based on reading research on italics and bold and APCA's font weight table.
-- **Apex light theme rules**: a ready light-theme profile (text contrast without the dark-mode ceiling, chroma, selection, sidebar and background lightness), calibrated on eight popular light themes, for when the first light Apex theme arrives.
-- README: recommended font settings for the Apex themes.
+The biggest update so far: a new flagship pair with the first Apex light theme, real Rider themes, a readability overhaul of every Apex theme, colors for web, Python, Rust, Go and Java code, and availability on Open VSX.
 
-### Changed
-- **Apex light rules**: comments may reach APCA Lc 58 and doc keywords 62 on light themes (dark stays 48 / 55). The dark cap guards against glare that light backgrounds do not have, and on light it forced the faint gray comments users complain about. The docs also record what made highlights work on a light selection.
-- **Apex Neon**: control flow `#F8A5D4` → `#FEA6CC` and **Apex Pastel**: type parameters `#B1B5C4` → `#B6B3C3`, small shifts (ΔEok 1.6 and 0.8) so `return true` and Rust `&'a mut` pass the new side-by-side checks.
-- **Breaking: the Apex themes drop the "++" suffix**. Every Apex theme has the maximum C# depth now, so the suffix no longer told them apart from anything. If you use one of them, VS Code falls back to its default theme after the update; pick the new name under **Preferences: Color Theme**.
-  - Gasrulle - Apex Ember++ → **Gasrulle - Apex Ember**
-  - Gasrulle - Apex Frost++ → **Gasrulle - Apex Frost**
-  - Gasrulle - Apex Steel++ → **Gasrulle - Apex Steel**
-  - Gasrulle - Apex Neon++ → **Gasrulle - Apex Neon**
-  - Gasrulle - Apex Carbon++ → **Gasrulle - Apex Carbon**
-  - Gasrulle - Apex Pastel++ → **Gasrulle - Apex Pastel**
-- Apex theme files renamed to match (`apex-{variant}-color-theme.json`), and the docs call the "++ specification" the C# depth specification.
-- IntelliJ theme comments no longer call JetBrains defaults "Rider" behavior.
-- **Apex: highlights fixed for selected text**. Selecting text inside a search result, word highlight, git diff or merge conflict could make comments disappear (contrast Lc 0 in Carbon). Highlight strengths were rebalanced in all six themes, the current search match now has a border, and git diffs get their own added/removed line colors with a deep red for removed lines so added and removed stay apart for color-blind readers.
-- **Apex Ember, Frost, Neon, Steel**: selection a step darker (`#524892` → `#453C7C`, `#334E9E` → `#2A4186`, `#4C4E7F` → `#40416B`, `#445277` → `#384464`) so highlights drawn on top of it stay readable.
-- **Apex Carbon** numbers `#E4BD73` → `#E1C46C`, **Pastel** numbers `#FFDBC2` → `#FDDBB5`, **Steel** numbers `#DCAD6D` → `#E2AA65` and properties `#FF9A87` → `#FF979D`: CSS values (`display: block`), JSON values, Python `self.name` and string escapes now stand apart from the colors next to them.
+### ⚠️ Renamed themes: pick yours again after updating
+If you used one of these themes, VS Code switches to its default theme after the update. Open **Preferences: Color Theme** and pick the new name:
 
-## [0.12.0] - 2026-12-19
+| Before | Now |
+|--------|-----|
+| Gasrulle - Rider Dark (New UI) | Gasrulle - IntelliJ Dark (New UI) |
+| Gasrulle - Rider Dark (Darcula) | Gasrulle - IntelliJ Darcula |
+| Gasrulle - Rider Light (New UI) | Gasrulle - IntelliJ Light (New UI) |
+| Gasrulle - Rider Light (Classic) | Gasrulle - IntelliJ Light (Classic) |
+| Gasrulle - Apex Ember++ | Gasrulle - Apex Ember |
+| Gasrulle - Apex Frost++ | Gasrulle - Apex Frost |
+| Gasrulle - Apex Steel++ | Gasrulle - Apex Steel |
+| Gasrulle - Apex Neon++ | Gasrulle - Apex Neon |
+| Gasrulle - Apex Carbon++ | Gasrulle - Apex Carbon |
+| Gasrulle - Apex Pastel++ | Gasrulle - Apex Pastel |
 
-### Changed
-- **Breaking: the four JetBrains platform themes are renamed from "Rider" to "IntelliJ"**. They come from `intellij-community`, the schemes IntelliJ IDEA ships by default, not from Rider's own color schemes. If you use one of them, VS Code falls back to its default theme after the update; pick the new name under **Preferences: Color Theme**.
-  - Gasrulle - Rider Dark (New UI) → **Gasrulle - IntelliJ Dark (New UI)**
-  - Gasrulle - Rider Dark (Darcula) → **Gasrulle - IntelliJ Darcula**
-  - Gasrulle - Rider Light (New UI) → **Gasrulle - IntelliJ Light (New UI)**
-  - Gasrulle - Rider Light (Classic) → **Gasrulle - IntelliJ Light (Classic)**
-- Theme files, port configs and reset skills renamed to match (`intellij-*`).
+The themes called "Rider" were IntelliJ IDEA's color schemes, so they now carry the IntelliJ name, and the real Rider schemes have been added. The Apex themes drop "++" because every Apex theme now has the full C# depth, so the suffix no longer told them apart.
 
-### Fixed
-- **IntelliJ Dark (New UI)**: classes, structs, interfaces, enums, delegates and records `#6FAFBD` → `#BCBEC4`. `#6FAFBD` was Rider's closed-source C# type color; IntelliJ's Dark scheme gives types (`DEFAULT_CLASS_NAME`) the text color. The theme now has no unsourced colors.
+### New themes
+- **Apex Prime Dark** and **Apex Prime Light**: the new flagship of the Apex family, and its first light theme. Designed from what developers praise and complain about in the most popular themes, how professional teams build their IDE themes, and readability research. A calm near-neutral graphite editor (or a soft off-white one), copper keywords against blue functions that stay apart for color-blind readers too, comments you can read without squinting, highlights told apart by color (blue selection, teal reads, orange writes, green search results), and lavender AI suggestions that never look like comments.
+- **Rider Dark**: the color scheme Rider uses out of the box, with Rider's own C# colors (structs, enums and delegates in their own shade, plus type parameters, namespaces, events and extension methods) and the Rider Night window colors. From JetBrains' official Rider theme pack (Rider 2025.3).
+- **Rider Light**: Rider's default light scheme with the Rider Day window colors.
+- **Rider Islands Dark**: Rider's scheme for JetBrains' new Islands UI, on a deeper `#191A1C` editor with the Islands Dark window colors.
 
-## [0.11.0] - 2026-12-19
+### Apex themes: easier on the eyes
+All Apex themes were re-tuned against a published readability standard (APCA contrast, a glare ceiling, and checks with simulated red-green color blindness). Each palette keeps its character; the changes are as small as possible.
+- **Comments are readable**: brighter in every theme, and they no longer disappear when you select them. Doc comments sit one step dimmer, with their tags standing out.
+- **Highlights work on selected text**: selecting text inside a search result, word highlight, git diff or merge conflict keeps your code and comments readable. Before, comments could vanish completely (Carbon). The current search match now has a border.
+- **Clearer git diffs**: added and removed lines have their own colors, with a deep red for removed lines, so they stay apart for color-blind readers too.
+- **Selections are calmer** in Ember, Frost, Steel and Neon: darker, so selected code keeps its colors and highlights on top stay readable.
+- **Plain names stand apart from highlighted code**: variables and plain text are slightly lighter, also with color blindness.
+- **No more look-alike colors**: dim syntax colors were lifted (most visible in Steel's keywords and properties), and near-identical pairs were separated, such as Carbon's classes and type parameters. CSS values, JSON values and string escapes now stand apart from the colors next to them.
+- **Line numbers** are easier to read.
 
-### Added
-- **Apex design system**: one token file per Apex theme (`design/apex/{variant}.json`) holds every palette role with a design note, and `design/apex/rules.json` holds every threshold. Three dev scripts (not shipped in the VSIX): `npm test` audits the themes against their tokens and the rules, `npm run sync` pushes token changes into the theme files (including derived overlays), `npm run docs` regenerates the Apex palette tables in README.md, CLAUDE.md and copilot-instructions.md.
-- **Ported theme fidelity audit** (`scripts/ported-audit.js`, part of `npm test`): every ported theme is checked against the official files of the IDE it ports, pinned to a commit in `design/ported/sources.json` (intellij-community, Roslyn, VS Code). Mapped roles must match their source key exactly (JetBrains schemes resolved through `parent_scheme`, `baseAttributes` and the Java fallback keys), and every other color must appear in the sources or be listed under `unsourced` with the reason.
-- **CI**: `.github/workflows/apex-design.yml` runs `npm test` on pull requests that touch themes, tokens, scripts or docs.
-- **Apex Design Standard** (CLAUDE.md / copilot-instructions.md), replacing the WCAG minimums, HSL hue-gap and luminance-ratio rules with research-backed checks: APCA text contrast with a dark-mode halation ceiling, OKLCH chroma ceilings, OKLab color distance between token types (scaled for small text), separation from plain text under deuteranopia/protanopia simulation, selection visibility and readability, bracket distance, line-number and workbench text contrast. Sources and calibration against Dark+, One Dark Pro, Tokyo Night, Catppuccin, Dracula and GitHub Dark are documented.
+### Apex themes: beyond C#
+- **HTML, JSX/TSX, Vue and XML**: tags, attributes, components, entities and Vue directives each have their own color.
+- **CSS, SCSS and Less**: selectors, pseudo-classes, nesting `&`, keyframe offsets and variables.
+- **Python**: docstrings look like documentation, f-string placeholders stand out, keyword arguments match parameters, `self` and `cls` are highlighted.
+- **TypeScript and JavaScript**: built-ins such as `console`, `window` and `document` are highlighted, and `const` variables are no longer all italic (italic read-only variables are now a C#-only touch).
+- **Rust**: lifetimes, `self` and `Self`, built-in types, macros, attributes, format specifiers and escapes, and `mut` bindings underlined the way rust-analyzer intends.
+- **Go**: struct and interface types in their own colors, built-in types, receivers, `%v` format verbs, and `true`/`false`/`nil`/`iota` as constants. Turn on `"gopls": { "ui.semanticTokens": true }` for the full effect.
+- **Java**: annotations and their arguments, and enum constants.
 
-### Changed
-- **Apex themes (all 6)**: palettes re-tuned with the smallest changes that meet the new standard (lightness first, chroma second, hue by at most 15°). Notable effects:
-  - **Selections** in Ember, Frost, Steel and Neon are darker (3.0–3.2:1 → 2.16:1 vs editor). The old selections hid comments completely when selected (APCA Lc 0); comments now stay readable (Lc 21). Carbon and Pastel keep their selections.
-  - **Comments** are brighter in every theme (APCA Lc 19–25 → 36; the old values sat below APCA's Lc 30 minimum for any text), with doc comments one step dimmer (Lc 31) and doc keywords above both (Lc 39).
-  - **Foreground / variables** are lighter (Lc 59–72 → 72–85) so plain identifiers read differently from highlighted tokens, also with red-green color blindness.
-  - **Syntax colors** below APCA Lc 60 were lifted (lowest was Lc 41 in Steel). Steel's keywords and properties change most (One Dark purple and red lifted to `#E598FA` and `#FF9A87`).
-  - Near-duplicate roles separated: Carbon class vs type parameter (were 0.5 ΔE apart), string vs struct in several themes, Pastel number vs property and parameter vs class.
-  - **Line numbers** brighter (Lc 10–13 → 28; below Lc 15 counts as invisible).
-  - Pastel drops its "3-band" luminance scheme: its low band (functions, interfaces, enums at Lc 44) was below the content-text floor.
-- **Theme Auditor agent**: runs `npm test` for all metrics and only checks the remaining structural rules by hand.
-- Apex README prose no longer repeats hex values; the generated tables are the reference.
+### Ported themes: closer to the original
+Every JetBrains and Visual Studio port is now checked automatically against the IDE's official color files, which turned up and fixed a number of differences:
+- **IntelliJ Dark (New UI)**: C# types use the text color, as in IntelliJ, instead of a blue borrowed from Rider. Editor selection, HTML attributes and terminal colors now match.
+- **IntelliJ Darcula**: panels, sidebars, tabs and UI text use Darcula's real grays, the default button its real blue, and word highlights and find matches the scheme's own colors.
+- **IntelliJ Light (New UI) and Light (Classic)**: HTML tag names, title bar text, buttons, active line number, bracket and find match borders now match.
+- **Visual Studio Dark 2019, 2022 and 2026**: comments, doc comments and secondary text use Visual Studio's colors again (a few JetBrains colors had leaked in).
+- All ports: terminal colors come from the original's console colors.
 
-### Fixed
-- **Ported themes now match their sources** (found by the new fidelity audit):
-  - **Rider Dark (New UI)**: editor selection `#2E436E` → `#214283` (the scheme's `SELECTION_BACKGROUND`, inherited from Darcula; list selections keep the UI's `#2E436E`), HTML attribute names `#BCBEC4` → `#BABABA`, input validation borders, find range highlight, terminal ANSI colors from the scheme's console colors.
-  - **Rider Dark (Darcula)**: panels, sidebar, tab strip and widgets `#2D2F31` → `#3C3F41` and UI text `#D0D0D0` → `#BBBBBB` (Darcula's `*.background` / `*.foreground`), default button `#4A88C7` → `#365880`, word highlights and find match use the scheme's own colors instead of accent overlays, deleted-line gutter `#BC3F3C` → `#656E76`, seven invented grays and blues replaced by Darcula UI keys, terminal ANSI colors.
-  - **Rider Light (New UI)**: HTML tag names `#080808` → `#0033B3` (angle brackets stay text color), inactive title bar text, terminal ANSI colors.
-  - **Rider Light (Classic)**: HTML tag names `#000000` → `#000080`, active line number `#787878` → `#999999`, default button `#4083C9` → `#528CC7`, bracket match and find match borders, active link color, terminal ANSI colors.
-  - **Visual Studio Dark 2019 / 2022**: TextMate comments `#7A7E85` → `#57A64A`, doc comments `#656A6E` → `#608B4E` and doc tags `#A89888` → `#608B4E` (Rider colors had leaked in). **2026**: TextMate doc tags `#C8C8C8` → `#608B4E`. **All three**: `descriptionForeground` `#9DA0A8` (a Rider gray) → VS Code's default `#CCCCCCB3`.
-  - README's Darcula descriptions and comparison column listed colors the theme never used; corrected.
-- **Apex Frost++, Steel++**: secondary buttons kept readable after the line-number change (`button.secondaryBackground` stays dark; Frost's secondary button text now uses the variable color, Lc 48 → 73).
-- README palette tables had drifted from the theme files (for example Neon and Ember's editor background); they are now generated.
-
-## [0.10.0] - 2026-12-19
-
-### Added
-- **Apex themes (all 6)**: Language Layer, phase 1. Language-specific colors for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python, all reusing existing palette roles:
-  - HTML character entities (`&amp;`) in the escape/number color; doctype recedes to the operator color.
-  - Vue directive shorthands (`:`, `@`, `#`) and `{{ }}` interpolation in the keyword color.
-  - CSS pseudo-classes and pseudo-elements in keyword italic; nesting `&` in keyword color; `@keyframes` offsets in number color; SCSS/Less variables in the property color (same as CSS custom properties).
-  - Python f-string placeholders and format specs in the escape/number color, docstrings in the doc comment color (italic), keyword arguments at call sites in the parameter color.
-  - Semantic tokens: TS/JS built-ins (`variable.defaultLibrary`: `console`, `window`, `document`) in the class color, Vue `component`, Pylance `selfParameter`/`clsParameter` (number italic), `magicFunction` (function italic) and `module` (namespace color).
-- **Docs**: New **Language Layer — Specification** section in `CLAUDE.md` and `.github/copilot-instructions.md`; Tags and Attributes added as documented roles in every Apex palette table.
-
-### Changed
-- **Apex themes**: Standardized on the ++ (maximum) C# semantic depth only. Removed the base and + tier specifications, scope reduction guides and tier file naming from the project instructions (`CLAUDE.md`, `.github/copilot-instructions.md`) and the theme auditor agent. No theme files change.
-- **Apex themes (all 6)**: `variable.readonly` is now italic only in C# (`variable.readonly:csharp`). TypeScript/JavaScript mark every `const` as readonly, which made most variables italic.
-- **Apex themes (all 6)**: CSS class and id selectors now use the Attributes (parameter) color, matching HTML attributes. Changes Ember (`#F9E2AF` → `#E5C890`), Neon (`#61E984` → `#EFD090`), Carbon (`#D9B086` → `#A8C98E`) and Pastel (`#D8C890` → `#C7D3B3`); Frost and Steel already used it.
-
-### Fixed
-- **Apex Steel++**: Tag color was identical to the property color (`#E06C75`). Tags are now periwinkle `#8579D8` (4.55:1 on editor BG, 2.12:1 vs attributes).
-- **Apex Frost++**: Tag color was identical to the enum color (`#F7768E`). Tags are now coral red `#DE6A6A` (5.05:1 on editor BG, 1.36:1 vs attributes, 1.24:1 vs enums).
+### Available in more editors
+- Gasrulle Theme is now on [Open VSX](https://open-vsx.org/extension/Gasrulle/gasrulle-theme) too, so you can install it in VSCodium, Cursor, Windsurf, Eclipse Theia, code-server and other VS Code-based editors.
+- Releases now ship to both stores at the same time, straight from the repository.
 
 ## [0.9.0] - 2026-04-17
 

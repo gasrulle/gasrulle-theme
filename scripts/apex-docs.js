@@ -2,7 +2,7 @@
 /*
  * Apex design-system docs (npm run docs).
  *
- * Regenerates the Apex palette tables in README.md, CLAUDE.md and
+ * Regenerates the Apex palette tables in CLAUDE.md and
  * .github/copilot-instructions.md from the token files in design/apex/, so the
  * documented hex values can never drift from the themes. A table lives between
  *     <!-- apex-palette:VARIANT -->  and  <!-- /apex-palette:VARIANT -->
@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const L = require("./apex-lib");
 
-const DOCS = ["README.md", "CLAUDE.md", path.join(".github", "copilot-instructions.md")];
+const DOCS = ["CLAUDE.md", path.join(".github", "copilot-instructions.md")];
 const ROWS = [
     ["Editor BG", "surfaces.editor", "editor"],
     ["Sidebar BG", "surfaces.sidebar", "sidebar"],

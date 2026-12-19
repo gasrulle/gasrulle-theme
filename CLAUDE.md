@@ -31,7 +31,7 @@ This is a **VS Code theme pack extension** containing a growing collection of co
 ### Planned
 - Visual Studio Light
 
-This is a **pure JSON declarative extension** — no TypeScript, no compilation, no runtime code.
+This is a **pure JSON declarative extension** — no TypeScript, no compilation, no runtime code. The only Node tooling is dev-only (`@vscode/vsce`, `ovsx`, `jsonc-parser`) for validating, packaging and publishing; none of it ships in the VSIX.
 
 ## File Structure
 - `package.json` — Extension manifest; registers all themes via `contributes.themes`
@@ -56,10 +56,15 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `apex-prime-light-color-theme.json` — Original Apex Prime Light (flagship light sibling)
 - `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`, `prime-dark.json`, `prime-light.json`)
 - `design/ported/` — Ported theme fidelity configs: `sources.json` (official source repositories pinned to a commit) and one config per ported theme mapping its colors to source keys
-- `scripts/` — Development tooling, not shipped in the VSIX: `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
-- `.github/workflows/apex-design.yml` — CI: runs `npm test` on pull requests
-- `README.md` — User-facing documentation
-- `CHANGELOG.md` — Version history
+- `scripts/` — Development tooling, not shipped in the VSIX: `validate-themes.mjs` and `registry-status.mjs` (see below), `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
+- `.github/workflows/apex-design.yml` — CI: runs `npm test` (the Apex and ported-theme audits) on pull requests
+- `scripts/validate-themes.mjs` — `npm run validate`: every registered theme parses as JSONC, its `type` matches `uiTheme`, every color is valid hex, labels start with `Gasrulle - `
+- `scripts/registry-status.mjs` — reports whether `package.json`'s version is already on the Marketplace and on Open VSX
+- `.github/workflows/ci.yml` — PR check: validate, package the VSIX, and report what merging will publish
+- `.github/workflows/publish.yml` — publishes to the Visual Studio Marketplace and Open VSX (see **Publishing** below)
+- `.vscodeignore` — keeps everything but `package.json`, `README.md`, `CHANGELOG.md`, `LICENSE`, `resources/icon.png` and `themes/*.json` out of the VSIX
+- `README.md` — The store page on the Marketplace and Open VSX: user-facing copy that sells the pack, not developer docs
+- `CHANGELOG.md` — Release notes shown on the store: written for users, one entry per published version
 - `LICENSE` — Apache 2.0
 
 ## Theme Naming Convention
@@ -75,9 +80,9 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
 5. **Apply the C# depth specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**; `npm run sync` adds any that are missing).
 6. **Validate**: Run `npm test` (Apex themes must pass every rule, ported themes must match their sources) and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
-7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`CLAUDE.md`), and `.github/copilot-instructions.md` with the new theme's file listing. For Apex themes add an `<!-- apex-palette:{variant} -->` / `<!-- /apex-palette:{variant} -->` marker pair where the palette table goes and run `npm run docs`.
+7. **Document**: Add the theme to `README.md` (one line in the right table, written for users) and to `CHANGELOG.md`, and add its file listing to this file (`CLAUDE.md`) and `.github/copilot-instructions.md`. For Apex themes add an `<!-- apex-palette:{variant} -->` / `<!-- /apex-palette:{variant} -->` marker pair where the palette table goes in this file and in `.github/copilot-instructions.md`, and run `npm run docs`.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
-9. **Bump version** in `package.json`.
+9. **Bump version** in `package.json`. Merging a version bump to `main` publishes it to both registries automatically — see **Publishing**.
 
 ## Color Sources & Accuracy
 For ported themes, colors must be sourced from official repositories to maintain fidelity.
@@ -573,7 +578,7 @@ Clone the `colors` section from the closest existing Apex theme, then:
 4. Follow the C# depth specification from the section below
 
 ### Palette Documentation
-Write a one-line design note per role in the token file's `notes` (what the color is and where it comes from, e.g. "Catppuccin mauve (signature)") and a `description` for the theme. Add the palette markers to `README.md`, `CLAUDE.md` and `.github/copilot-instructions.md` and run `npm run docs`.
+Write a one-line design note per role in the token file's `notes` (what the color is and where it comes from, e.g. "Catppuccin mauve (signature)") and a `description` for the theme. Add the palette markers to `CLAUDE.md` and `.github/copilot-instructions.md` and run `npm run docs`.
 
 ## C# Semantic Depth — Specification
 
@@ -787,7 +792,7 @@ The Apex themes are driven by a small design system instead of hand-maintained n
 | **Rules** | `design/apex/rules.json` | Every threshold of the **Apex Design Standard** below. |
 | **Audit** (`npm test`) | `scripts/apex-audit.js` | Checks that each theme file implements its tokens exactly and uses no syntax color outside them (documented extras: `extraSyntaxColors` in `rules.json` or the token file), that the tokens meet every rule, and that the generated docs are current. CI runs it on every pull request. |
 | **Sync** (`npm run sync`) | `scripts/apex-sync.js` | Pushes token changes into the theme files: every occurrence of a role's old hex (including `#RRGGBBAA` overlays derived from it) becomes the new hex. |
-| **Docs** (`npm run docs`) | `scripts/apex-docs.js` | Regenerates the Apex palette tables in `README.md`, `CLAUDE.md` and `.github/copilot-instructions.md` between `<!-- apex-palette:{variant} -->` markers. |
+| **Docs** (`npm run docs`) | `scripts/apex-docs.js` | Regenerates the Apex palette tables in `CLAUDE.md` and `.github/copilot-instructions.md` between `<!-- apex-palette:{variant} -->` markers. |
 
 None of this ships in the VSIX; the extension stays pure JSON.
 
@@ -1429,10 +1434,24 @@ Draw from the palette but **avoid** the keyword, property, and variable/foregrou
 
 ### Packaging
 ```bash
-npm install -g @vscode/vsce
-vsce package
+npm ci
+npm run package
 ```
-This produces a `.vsix` file for distribution.
+This validates the themes and produces a `.vsix` file. `npx vsce ls` lists what the VSIX will contain.
+
+### Publishing
+Releases go out through CI only — nobody publishes from a local machine and no publishing token exists anywhere.
+
+- **Trigger**: `.github/workflows/publish.yml` runs on every push to `main` that changes `package.json`. It validates, packages, checks both registries, and publishes `package.json`'s version to each registry that does not have it yet. A push that does not change `version` publishes nothing; a run that failed half way can simply be rerun.
+- **Release flow**: bump `version` in `package.json`, turn the `[Unreleased]` CHANGELOG entries into user-facing release notes under the new version, check that `README.md` (the store page) describes what ships, open a PR (CI's summary says what the merge will publish), squash-merge.
+- **Manual run**: Actions → Publish → Run workflow. `dry_run` (default on) validates and packages only. Publishing only happens from `main`.
+- **Visual Studio Marketplace**: `vsce publish --oidc` through the publisher's Trusted Publishing policy (publisher `Gasrulle`, owner `gasrulle`, repository `gasrulle-theme`, workflow `publish.yml`, no environment). Needs `@vscode/vsce` 4.1.0+ and Node 22+ (`.nvmrc` pins 24).
+- **Open VSX**: `ovsx publish <vsix> --trusted-publishing` through the extension's trusted publisher (GitHub, `gasrulle/gasrulle-theme`, `publish.yml`, no environment). Runs after the Marketplace step and is skipped if that step fails. Open VSX registers trusted publishers per extension (one each), so the very first version was uploaded by hand at open-vsx.org and the trusted publisher was added afterwards.
+- **Do not** rename `publish.yml` (both trust policies name it), add a GitHub environment, or add a `VSCE_PAT`/`OVSX_PAT` secret.
+- **No tags**: the `main tag` ruleset blocks tag creation for everyone but admins, so the workflow does not tag releases.
+
+### Other Editors (Open VSX)
+The themes are plain `contributes.themes` JSON and work in every VS Code-based editor that installs from Open VSX (VSCodium, Cursor, Windsurf, Eclipse Theia, code-server, Gitpod). Verified 2026-12-19 in code-server 4.151.0 (Code 1.151.0): all 13 themes of that day (the Rider and Apex Prime themes came later) load with the expected editor background and keyword colors and no theme errors. The full C# semantic depth relies on Roslyn semantic tokens from Microsoft's C# extension, which is licensed for Microsoft's VS Code only; elsewhere C# is colored by the TextMate `tokenColors` rules (or by whatever semantic tokens the editor's C# extension emits), so type categories show fewer distinctions.
 
 ### Testing
 - `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule including overlays stacked on the selection, font styles and the light profile, generated docs up to date) and ported theme fidelity audit (every ported theme matches its pinned official sources). Needs only Node.js and network access on the first run; no `npm install`.
