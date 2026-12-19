@@ -1,0 +1,476 @@
+{
+    "name": "Rider Islands Dark",
+    "$comment": "Rider Islands Dark scheme (Rider 2025.3 default for the Islands UI) with the IntelliJ Islands Dark UI theme. Window surfaces follow the IntelliJ Dark (New UI) port key by key; where Islands redefines a surface through its own token set, the VS Code key takes the Islands key named in the map (ToolWindow.background, MainToolbar.background, StatusBar.background, ToolWindow.Stripe.background, EditorTabs.background, Popup.background, Borders.color, *.foreground).",
+    "theme": "themes/rider-islands-dark-color-theme.json",
+    "sources": {
+        "scheme": {
+            "type": "jetbrains-scheme",
+            "repo": "intellij-253",
+            "scheme": "Rider Islands Dark",
+            "files": [
+                "rider::src/main/resources/colorSchemes/RiderIslandsDark.xml",
+                "platform/platform-resources/src/DefaultColorSchemesManager.xml"
+            ],
+            "fallbackFiles": "intellijFallbacks"
+        },
+        "ui": {
+            "type": "jetbrains-theme",
+            "repo": "intellij-253",
+            "theme": "Islands Dark",
+            "themeIds": {
+                "ExperimentalDark": "Dark"
+            },
+            "files": [
+                "platform/platform-resources/src/themes/islands/ManyIslandsDark.theme.json",
+                "platform/platform-resources/src/themes/expUI/expUI_dark.theme.json",
+                "platform/platform-resources/src/themes/darcula.theme.json"
+            ]
+        }
+    },
+    "map": {
+        "scheme:TEXT": [
+            "textmate:source",
+            "textmate:support.variable",
+            "semantic:preprocessorText",
+            "colors:editor.foreground"
+        ],
+        "scheme:DEFAULT_LINE_COMMENT": [
+            "textmate:comment",
+            "textmate:markup.quote",
+            "semantic:xmlDocCommentComment"
+        ],
+        "scheme:DEFAULT_DOC_COMMENT": [
+            "textmate:comment.block.documentation",
+            "semantic:xmlDocCommentText",
+            "semantic:xmlDocCommentDelimiter",
+            "semantic:xmlDocCommentAttributeQuotes",
+            "semantic:xmlDocCommentCDataSection"
+        ],
+        "scheme:DEFAULT_DOC_COMMENT_TAG": [
+            "textmate:comment.block.documentation keyword",
+            "semantic:xmlDocCommentName",
+            "semantic:xmlDocCommentAttributeName",
+            "semantic:xmlDocCommentEntityReference",
+            "semantic:xmlDocCommentProcessingInstruction"
+        ],
+        "scheme:DEFAULT_KEYWORD": [
+            "textmate:keyword",
+            "textmate:constant.language",
+            "textmate:markup.heading",
+            "textmate:keyword.other.using.cs",
+            "textmate:variable.parameter.function.language.special.self.python",
+            "semantic:keyword",
+            "semantic:newOperator",
+            "semantic:controlKeyword",
+            "semantic:preprocessorKeyword",
+            "semantic:plainKeyword"
+        ],
+        "scheme:DEFAULT_OPERATION_SIGN": [
+            "textmate:keyword.operator",
+            "semantic:operator",
+            "semantic:operatorOverloaded"
+        ],
+        "scheme:DEFAULT_STRING": [
+            "textmate:string",
+            "textmate:string.regexp",
+            "semantic:string",
+            "semantic:stringVerbatim",
+            "semantic:regexp"
+        ],
+        "scheme:DEFAULT_VALID_STRING_ESCAPE": [
+            "textmate:constant.character.escape",
+            "semantic:stringEscapeCharacter"
+        ],
+        "scheme:DEFAULT_NUMBER": [
+            "textmate:constant.numeric",
+            "semantic:number"
+        ],
+        "scheme:DEFAULT_FUNCTION_DECLARATION": [
+            "textmate:entity.name.function",
+            "semantic:function.declaration",
+            "semantic:method.declaration"
+        ],
+        "scheme:DEFAULT_INSTANCE_METHOD": [
+            "textmate:entity.name.function.member",
+            "textmate:support.function.builtin.python",
+            "semantic:method"
+        ],
+        "scheme:DEFAULT_CLASS_NAME": [
+            "textmate:entity.name.type",
+            "semantic:type",
+            "semantic:class",
+            "semantic:recordClass"
+        ],
+        "scheme:ReSharper.STRUCT_IDENTIFIER": [
+            "textmate:entity.name.type.struct",
+            "semantic:struct",
+            "semantic:recordStruct"
+        ],
+        "scheme:ReSharper.TYPE_PARAMETER_IDENTIFIER": [
+            "textmate:entity.name.type.parameter",
+            "semantic:typeParameter"
+        ],
+        "scheme:DEFAULT_LOCAL_VARIABLE": [
+            "textmate:variable",
+            "semantic:variable",
+            "semantic:local"
+        ],
+        "scheme:DEFAULT_INSTANCE_FIELD": [
+            "textmate:variable.other.property",
+            "textmate:variable.css",
+            "textmate:entity.name.variable.property.cs",
+            "textmate:variable.other.normal.shell",
+            "semantic:property",
+            "semantic:field"
+        ],
+        "scheme:DEFAULT_CONSTANT": [
+            "textmate:variable.other.constant",
+            "semantic:variable.readonly",
+            "semantic:enumMember"
+        ],
+        "scheme:DEFAULT_METADATA": [
+            "textmate:meta.decorator",
+            "textmate:meta.function.decorator.python",
+            "semantic:decorator",
+            "semantic:macro"
+        ],
+        "scheme:ReSharper.NAMESPACE_IDENTIFIER": [
+            "textmate:entity.name.namespace",
+            "semantic:namespace"
+        ],
+        "scheme:DEFAULT_BRACES": [
+            "textmate:punctuation.definition.block",
+            "semantic:punctuation"
+        ],
+        "scheme:HTML_TAG_NAME": [
+            "textmate:entity.name.tag"
+        ],
+        "scheme:HTML_CUSTOM_TAG_NAME": [
+            "textmate:entity.name.tag.custom"
+        ],
+        "scheme:HTML_ATTRIBUTE_NAME": [
+            "textmate:entity.other.attribute-name"
+        ],
+        "scheme:CSS.IDENT": [
+            "textmate:entity.other.attribute-name.class.css"
+        ],
+        "scheme:CSS.PROPERTY_NAME": [
+            "textmate:support.type.property-name.css"
+        ],
+        "scheme:CSS.PROPERTY_VALUE": [
+            "textmate:support.constant.property-value.css"
+        ],
+        "scheme:CSS.TAG_NAME": [
+            "textmate:entity.name.tag.css"
+        ],
+        "scheme:CSS.NUMBER": [
+            "textmate:keyword.other.unit.css"
+        ],
+        "scheme:JSON.PROPERTY_KEY": [
+            "textmate:support.type.property-name.json"
+        ],
+        "scheme:JSON.STRING": [
+            "textmate:string.value.json"
+        ],
+        "scheme:MARKDOWN_CODE_SPAN": [
+            "textmate:markup.inline.raw"
+        ],
+        "scheme:HYPERLINK_ATTRIBUTES": [
+            "textmate:markup.underline.link"
+        ],
+        "scheme:@FILESTATUS_ADDED": [
+            "textmate:markup.inserted"
+        ],
+        "scheme:@FILESTATUS_DELETED": [
+            "textmate:markup.deleted"
+        ],
+        "scheme:@FILESTATUS_MODIFIED": [
+            "textmate:markup.changed"
+        ],
+        "scheme:REGEXP.META": [
+            "textmate:keyword.operator.quantifier.regexp"
+        ],
+        "scheme:DEFAULT_FUNCTION_CALL": [
+            "textmate:meta.function-call.generic.python",
+            "semantic:function"
+        ],
+        "scheme:TS.INTERFACE": [
+            "textmate:entity.name.type.alias.ts"
+        ],
+        "scheme:TS.INSTANCE_MEMBER_VARIABLE": [
+            "textmate:variable.object.property.ts"
+        ],
+        "scheme:YAML_SCALAR_KEY": [
+            "textmate:entity.name.tag.yaml"
+        ],
+        "scheme:WRONG_REFERENCES_ATTRIBUTES": [
+            "textmate:invalid",
+            "textmate:invalid.deprecated"
+        ],
+        "scheme:DEFAULT_INTERFACE_NAME": [
+            "semantic:interface"
+        ],
+        "scheme:ReSharper.ENUM_IDENTIFIER": [
+            "semantic:enum"
+        ],
+        "scheme:DEFAULT_PARAMETER": [
+            "semantic:parameter"
+        ],
+        "scheme:ReSharper.EVENT_IDENTIFIER": [
+            "semantic:event"
+        ],
+        "scheme:DEFAULT_LABEL": [
+            "semantic:label"
+        ],
+        "scheme:ReSharper.INACTIVE_PREPROCESSOR_BRANCH": [
+            "semantic:excludedCode"
+        ],
+        "scheme:ReSharper.DELEGATE_IDENTIFIER": [
+            "semantic:delegate"
+        ],
+        "scheme:ReSharper.EXTENSION_METHOD_IDENTIFIER": [
+            "semantic:extensionMethod"
+        ],
+        "scheme:DEFAULT_STATIC_METHOD": [
+            "semantic:function.static",
+            "semantic:method.static"
+        ],
+        "scheme:DEFAULT_STATIC_FIELD": [
+            "semantic:property.static",
+            "semantic:variable.static"
+        ],
+        "scheme:DEFAULT_DOC_COMMENT_TAG_VALUE": [
+            "semantic:xmlDocCommentAttributeValue"
+        ],
+        "scheme:TEXT/BACKGROUND": [
+            "colors:editor.background",
+            "colors:peekViewEditor.background",
+            "colors:peekViewEditorGutter.background",
+            "colors:walkThrough.embeddedEditorBackground",
+            "colors:editorStickyScroll.background"
+        ],
+        "scheme:@CARET_ROW_COLOR": [
+            "colors:editor.lineHighlightBackground"
+        ],
+        "scheme:@CARET_COLOR": [
+            "colors:editorCursor.foreground"
+        ],
+        "scheme:@SELECTION_BACKGROUND": [
+            "colors:editor.selectionBackground"
+        ],
+        "scheme:@LINE_NUMBERS_COLOR": [
+            "colors:editorLineNumber.foreground"
+        ],
+        "scheme:@LINE_NUMBER_ON_CARET_ROW_COLOR": [
+            "colors:editorLineNumber.activeForeground"
+        ],
+        "scheme:@INDENT_GUIDE": [
+            "colors:editorIndentGuide.background1"
+        ],
+        "scheme:@SELECTED_INDENT_GUIDE": [
+            "colors:editorIndentGuide.activeBackground1"
+        ],
+        "scheme:@ADDED_LINES_COLOR": [
+            "colors:editorGutter.addedBackground"
+        ],
+        "scheme:@MODIFIED_LINES_COLOR": [
+            "colors:editorGutter.modifiedBackground"
+        ],
+        "scheme:@DELETED_LINES_COLOR": [
+            "colors:editorGutter.deletedBackground"
+        ],
+        "scheme:IDENTIFIER_UNDER_CARET_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.wordHighlightBackground|rgb"
+        ],
+        "scheme:WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.wordHighlightStrongBackground|rgb"
+        ],
+        "scheme:TEXT_SEARCH_RESULT_ATTRIBUTES/BACKGROUND": [
+            "colors:editor.findMatchBackground|rgb"
+        ],
+        "ui:*.background": [
+            "colors:sideBar.background"
+        ],
+        "ui:*.foreground": [
+            "colors:sideBar.foreground",
+            "colors:tab.activeForeground",
+            "colors:sideBarTitle.foreground",
+            "colors:sideBarSectionHeader.foreground",
+            "colors:activityBar.foreground",
+            "colors:titleBar.activeForeground",
+            "colors:panelTitle.activeForeground",
+            "colors:list.activeSelectionForeground",
+            "colors:list.focusForeground",
+            "colors:list.hoverForeground",
+            "colors:list.inactiveSelectionForeground",
+            "colors:input.foreground",
+            "colors:dropdown.foreground",
+            "colors:button.secondaryForeground",
+            "colors:peekViewResult.fileForeground",
+            "colors:peekViewResult.selectionForeground",
+            "colors:peekViewTitleLabel.foreground",
+            "colors:breadcrumb.focusForeground",
+            "colors:breadcrumb.activeSelectionForeground",
+            "colors:notificationCenterHeader.foreground",
+            "colors:quickInput.foreground",
+            "colors:quickInputList.focusForeground",
+            "colors:editorWidget.foreground",
+            "colors:editorSuggestWidget.foreground",
+            "colors:editorSuggestWidget.selectedForeground",
+            "colors:editorHoverWidget.foreground",
+            "colors:settings.headerForeground",
+            "colors:foreground"
+        ],
+        "ui:Button.default.startBackground": [
+            "colors:button.background"
+        ],
+        "ui:Link.activeForeground": [
+            "colors:textLink.activeForeground"
+        ],
+        "scheme:CONSOLE_BLACK_OUTPUT": [
+            "colors:terminal.ansiBlack"
+        ],
+        "scheme:CONSOLE_DARKGRAY_OUTPUT": [
+            "colors:terminal.ansiBrightBlack"
+        ],
+        "scheme:CONSOLE_RED_OUTPUT": [
+            "colors:terminal.ansiRed"
+        ],
+        "scheme:CONSOLE_RED_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightRed"
+        ],
+        "scheme:CONSOLE_GREEN_OUTPUT": [
+            "colors:terminal.ansiGreen"
+        ],
+        "scheme:CONSOLE_GREEN_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightGreen"
+        ],
+        "scheme:CONSOLE_YELLOW_OUTPUT": [
+            "colors:terminal.ansiYellow"
+        ],
+        "scheme:CONSOLE_YELLOW_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightYellow"
+        ],
+        "scheme:CONSOLE_BLUE_OUTPUT": [
+            "colors:terminal.ansiBlue"
+        ],
+        "scheme:CONSOLE_BLUE_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightBlue"
+        ],
+        "scheme:CONSOLE_MAGENTA_OUTPUT": [
+            "colors:terminal.ansiMagenta"
+        ],
+        "scheme:CONSOLE_MAGENTA_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightMagenta"
+        ],
+        "scheme:CONSOLE_CYAN_OUTPUT": [
+            "colors:terminal.ansiCyan"
+        ],
+        "scheme:CONSOLE_CYAN_BRIGHT_OUTPUT": [
+            "colors:terminal.ansiBrightCyan"
+        ],
+        "scheme:CONSOLE_WHITE_OUTPUT": [
+            "colors:terminal.ansiBrightWhite"
+        ],
+        "scheme:CONSOLE_GRAY_OUTPUT": [
+            "colors:terminal.ansiWhite"
+        ],
+        "ui:*.selectionBackground": [
+            "colors:list.activeSelectionBackground"
+        ],
+        "ui:ValidationTooltip.warningBorderColor": [
+            "colors:inputValidation.warningBorder"
+        ],
+        "ui:ValidationTooltip.errorBorderColor": [
+            "colors:inputValidation.errorBorder"
+        ],
+        "scheme:@RIGHT_MARGIN_COLOR": [
+            "colors:editorRuler.foreground"
+        ],
+        "scheme:@WHITESPACES": [
+            "colors:editorWhitespace.foreground|rgb"
+        ],
+        "scheme:MATCHED_BRACE_ATTRIBUTES/BACKGROUND": [
+            "colors:editorBracketMatch.background|rgb"
+        ],
+        "scheme:ERRORS_ATTRIBUTES/ERROR_STRIPE_COLOR": [
+            "colors:editorOverviewRuler.errorForeground"
+        ],
+        "scheme:WARNING_ATTRIBUTES/ERROR_STRIPE_COLOR": [
+            "colors:editorOverviewRuler.warningForeground"
+        ],
+        "scheme:TEXT_SEARCH_RESULT_ATTRIBUTES/ERROR_STRIPE_COLOR": [
+            "colors:editorOverviewRuler.findMatchForeground|rgb",
+            "colors:minimap.findMatchHighlight|rgb"
+        ],
+        "ui:Borders.color": [
+            "colors:editorOverviewRuler.border",
+            "colors:editorGroup.border",
+            "colors:editorGroupHeader.tabsBorder",
+            "colors:tab.border",
+            "colors:sideBar.border",
+            "colors:sideBarSectionHeader.border",
+            "colors:activityBar.border",
+            "colors:titleBar.border",
+            "colors:statusBar.border",
+            "colors:merge.border"
+        ],
+        "ui:EditorTabs.background": [
+            "colors:editorGroupHeader.tabsBackground",
+            "colors:editorGroupHeader.noTabsBackground",
+            "colors:tab.activeBackground",
+            "colors:tab.inactiveBackground",
+            "colors:tab.unfocusedActiveBackground",
+            "colors:tab.unfocusedInactiveBackground"
+        ],
+        "ui:EditorTabs.hoverBackground": [
+            "colors:tab.hoverBackground"
+        ],
+        "ui:ToolWindow.background": [
+            "colors:sideBar.background",
+            "colors:sideBarSectionHeader.background",
+            "colors:panel.background",
+            "colors:welcomePage.background",
+            "colors:terminal.background"
+        ],
+        "ui:ToolWindow.Stripe.background": [
+            "colors:activityBar.background"
+        ],
+        "ui:MainToolbar.background": [
+            "colors:titleBar.activeBackground",
+            "colors:titleBar.inactiveBackground"
+        ],
+        "ui:StatusBar.background": [
+            "colors:statusBar.background",
+            "colors:statusBar.noFolderBackground"
+        ],
+        "ui:TextField.background": [
+            "colors:input.background"
+        ],
+        "ui:Popup.background": [
+            "colors:inputValidation.errorBackground",
+            "colors:inputValidation.warningBackground",
+            "colors:inputValidation.infoBackground",
+            "colors:peekViewResult.background",
+            "colors:peekViewTitle.background",
+            "colors:breadcrumbPicker.background",
+            "colors:notificationCenterHeader.background",
+            "colors:quickInput.background",
+            "colors:quickInputTitle.background",
+            "colors:editorWidget.background",
+            "colors:editorSuggestWidget.background",
+            "colors:editorHoverWidget.background",
+            "colors:debugToolBar.background",
+            "colors:debugExceptionWidget.background"
+        ],
+        "ui:ComboBox.background": [
+            "colors:dropdown.background",
+            "colors:dropdown.listBackground"
+        ],
+        "ui:Notification.background": [
+            "colors:notifications.background"
+        ]
+    },
+    "deviations": {},
+    "unsourced": {}
+}

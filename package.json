@@ -74,6 +74,11 @@
                 "path": "./themes/rider-light-color-theme.json"
             },
             {
+                "label": "Gasrulle - Rider Islands Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/rider-islands-dark-color-theme.json"
+            },
+            {
                 "label": "Gasrulle - Visual Studio Dark 2019",
                 "uiTheme": "vs-dark",
                 "path": "./themes/vs-dark-color-theme.json"

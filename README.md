@@ -28,7 +28,10 @@ Rider's own default dark color scheme, the one Rider shows out of the box, with 
 ### Rider Light
 Rider's own default light color scheme with its Rider Day window colors: blue keywords (`#0F54D6`), brown strings (`#8C6C41`), green methods (`#00855F`), teal fields (`#0093A1`), purple classes (`#6B2FBA`) and italic green comments (`#248700`).
 
-Both Rider themes are sourced from `RiderDark.xml` / `RiderLight.xml` and `RiderNight.theme.json` / `RiderDay.theme.json` in the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) repository (Apache 2.0), as bundled with Rider 2025.3. The IntelliJ themes above are IntelliJ IDEA's defaults; these two are what Rider itself uses.
+### Rider Islands Dark
+Rider's default scheme for JetBrains' new Islands UI: the Rider Dark syntax colors on a deeper `#191A1C` editor, with the window colors of IntelliJ's Islands Dark theme (`#26282B` toolbar, stripe and status bar, `#191A1C` tool windows and tabs). Islands' rounded, floating panels have no VS Code equivalent, so only the colors carry over.
+
+The Rider themes are sourced from `RiderDark.xml` / `RiderLight.xml` and `RiderNight.theme.json` / `RiderDay.theme.json` in the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) repository (Apache 2.0), as bundled with Rider 2025.3. Rider Islands Dark uses `RiderIslandsDark.xml` with IntelliJ's `ManyIslandsDark.theme.json`. The IntelliJ themes above are IntelliJ IDEA's defaults; these are what Rider itself uses.
 
 ### Visual Studio Dark 2019
 A faithful port of the Visual Studio IDE Dark theme, with key differences from VS Code's built-in Dark+:

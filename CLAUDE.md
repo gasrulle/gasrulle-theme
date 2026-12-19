@@ -15,6 +15,7 @@ This is a **VS Code theme pack extension** containing a growing collection of co
 - **IntelliJ Light (Classic)** — The classic JetBrains IntelliJ light theme (`themes/intellij-light-classic-color-theme.json`)
 - **Rider Dark** — Rider's own default dark scheme with the Rider Night New UI theme, Rider 2025.3 (`themes/rider-dark-color-theme.json`)
 - **Rider Light** — Rider's own default light scheme with the Rider Day New UI theme, Rider 2025.3 (`themes/rider-light-color-theme.json`)
+- **Rider Islands Dark** — Rider's default scheme for the Islands UI with IntelliJ's Islands Dark UI theme, Rider 2025.3 (`themes/rider-islands-dark-color-theme.json`)
 - **Visual Studio Dark 2019** — Faithful VS IDE Dark port (`themes/vs-dark-color-theme.json`)
 - **Visual Studio Dark 2022** — Faithful VS IDE 2022 Dark port (`themes/vs-dark-2022-color-theme.json`)
 - **Visual Studio Dark 2026** — Faithful VS IDE 2026 Dark port, Fluent Design tokens (`themes/vs-dark-2026-color-theme.json`)
@@ -39,6 +40,7 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `intellij-light-classic-color-theme.json` — Classic IntelliJ Light workbench colors, tokenColors, and semanticTokenColors
   - `rider-dark-color-theme.json` — Rider Dark scheme + Rider Night UI (from `JetBrains/rider-theme-pack`)
   - `rider-light-color-theme.json` — Rider Light scheme + Rider Day UI (from `JetBrains/rider-theme-pack`)
+  - `rider-islands-dark-color-theme.json` — Rider Islands Dark scheme + IntelliJ Islands Dark UI
   - `vs-dark-color-theme.json` — Visual Studio IDE 2019 Dark port
   - `vs-dark-2022-color-theme.json` — Visual Studio IDE 2022 Dark port
   - `vs-dark-2026-color-theme.json` — Visual Studio IDE 2026 Dark port
@@ -95,6 +97,7 @@ Rider adds its own bundled plugin, the Rider UI Theme Pack, on top of the Intell
 
 - **Rider Dark**: `RiderNight.theme.json` (workbench, parent `expUI_dark.theme.json`) + `colorSchemes/RiderDark.xml` (syntax, parent Darcula → Default in `DefaultColorSchemesManager.xml`)
 - **Rider Light**: `RiderDay.theme.json` (workbench, parent `expUI_light.theme.json`) + `colorSchemes/RiderLight.xml` (syntax, parent Default)
+- **Rider Islands Dark**: `islands/ManyIslandsDark.theme.json` from `intellij-community` (workbench, parent `expUI_dark.theme.json`) + `colorSchemes/RiderIslandsDark.xml` (syntax: Rider Dark with a `#191A1C` background). `plugin.xml` registers this scheme as Rider's default for the Islands UI. Islands redefines the window surfaces through its own token set, so the port maps them by role (tool windows and tabs `ToolWindow.background` / `EditorTabs.background`, toolbar, stripe and status bar `MainToolbar.background` / `ToolWindow.Stripe.background` / `StatusBar.background`, popups and widgets `Popup.background`, borders `Borders.color`); every other key follows the IntelliJ Dark (New UI) port. Islands' rounded, floating panels have no VS Code equivalent.
 
 The parents come from `intellij-community` branch `253`, the platform Rider 2025.3 builds on. C# colors use Rider's `ReSharper.*` keys where the scheme sets them (structs, enums, delegates, type parameters, namespaces, events, extension methods, inactive preprocessor branches). Keys the scheme leaves out, such as properties, fall back to the IntelliJ default keys (`DEFAULT_INSTANCE_FIELD` and so on); Rider decides those fallbacks in closed code, so they are an assumption. Rider underlines reassigned locals in color, which a VS Code theme cannot express.
 
@@ -123,7 +126,7 @@ Ported themes do not follow the Apex rules; they follow the IDE they port. `npm 
 
 | Repository | Pinned files |
 |------------|--------------|
-| `JetBrains/rider-theme-pack` (Apache 2.0) | Rider's schemes (`RiderDark.xml`, `RiderLight.xml`) and UI themes (`RiderNight.theme.json`, `RiderDay.theme.json`), branch `253`. Their IntelliJ parents are pinned separately as `intellij-253` (branch `253` of `intellij-community`) |
+| `JetBrains/rider-theme-pack` (Apache 2.0) | Rider's schemes (`RiderDark.xml`, `RiderLight.xml`, `RiderIslandsDark.xml`) and UI themes (`RiderNight.theme.json`, `RiderDay.theme.json`), branch `253`. Their IntelliJ parents are pinned separately as `intellij-253` (branch `253` of `intellij-community`) |
 | `JetBrains/intellij-community` (Apache 2.0) | Editor schemes (`expUI_darkScheme.xml`, `expUI_lightScheme.xml`, `DefaultColorSchemesManager.xml`), UI themes (`expUI_dark/light.theme.json`, `darcula.theme.json`, `intellijlaf.theme.json`) and the Java declarations of attribute-key fallbacks |
 | `dotnet/roslyn` (MIT) | `VisualStudio2019.xml`, the C# classification colors |
 | `microsoft/vscode` (MIT) | `dark_vs.json` and the workbench color registry (VS Code defaults for UI elements Visual Studio has no counterpart for) |
@@ -836,6 +839,7 @@ C# Roslyn emits custom semantic token types for XML doc comments that are **not*
 | IntelliJ Light (Classic) | `#808080` | `#808080` | Gray, italic + bold tags |
 | Rider Dark | `#85C46C` | `#487D34` | Green, italic (Rider DEFAULT_DOC_COMMENT / DEFAULT_DOC_COMMENT_TAG) |
 | Rider Light | `#248700` | `#8BC775` | Green, italic (Rider DEFAULT_DOC_COMMENT / DEFAULT_DOC_COMMENT_TAG) |
+| Rider Islands Dark | `#85C46C` | `#487D34` | Same as Rider Dark |
 | Visual Studio Dark 2019 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2022 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2026 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
@@ -1126,6 +1130,8 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `plainKeyword` | `#6C95EB` | Same as keyword |
 | `field` | `#66C3CC` | DEFAULT_INSTANCE_FIELD |
 | `local` | `#BDBDBD` | DEFAULT_LOCAL_VARIABLE |
+
+**Rider Islands Dark:** same as Rider Dark.
 
 **Rider Light:**
 | Token | Color | Source |
