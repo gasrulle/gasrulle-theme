@@ -1,6 +1,6 @@
 {
-    "name": "Rider Light (New UI)",
-    "theme": "themes/rider-light-new-ui-color-theme.json",
+    "name": "IntelliJ Light (New UI)",
+    "theme": "themes/intellij-light-new-ui-color-theme.json",
     "sources": {
         "scheme": {
             "type": "jetbrains-scheme",

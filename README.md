@@ -6,18 +6,18 @@ A curated **theme pack** for Visual Studio Code — featuring faithfully ported 
 
 ## Currently Included
 
-### Rider Dark (New UI)
+### IntelliJ Dark (New UI)
 The modern JetBrains New UI dark theme (2023+), featuring the refined gray palette, blue accents, and updated syntax highlighting with distinct colors for functions (`#56A8F5`), keywords (`#CF8E6D`), strings (`#6AAB73`), and more.
 
-### Rider Dark (Darcula)
+### IntelliJ Darcula
 The classic JetBrains Darcula theme, featuring the iconic warm color palette with golden functions (`#FFC66D`), orange keywords (`#CC7832`), green strings (`#6A8759`), and purple properties (`#9876AA`).
 
-### Rider Light (New UI)
+### IntelliJ Light (New UI)
 The modern JetBrains New UI light theme, featuring a white editor canvas, cool gray sidebar (`#F7F8FA`), dark title bar (`#27282E`), and refined syntax highlighting with teal functions (`#00627A`), blue keywords (`#0033B3`), green strings (`#067D17`), and purple fields (`#871094`).
 
 Colors sourced from `expUI_light.theme.json` (workbench) and `expUI_lightScheme.xml` (syntax) from the [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0).
 
-### Rider Light (Classic)
+### IntelliJ Light (Classic)
 The classic JetBrains IntelliJ light theme, featuring a warm gray panel (`#F2F2F2`), light title bar, bold blue keywords (`#000080`), bold green strings (`#008000`), blue numbers (`#0000FF`), and bold purple fields (`#660E7A`). Uses the "Default" editor scheme with its distinctively bold styling on keywords and strings.
 
 Colors sourced from `intellijlaf.theme.json` (workbench) and `DefaultColorSchemesManager.xml` Default scheme (syntax) from the [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0).

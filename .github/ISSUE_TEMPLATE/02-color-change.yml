@@ -24,10 +24,10 @@ body:
       label: Theme
       description: Which theme needs the color adjustment?
       options:
-        - Gasrulle - Rider Dark (New UI)
-        - Gasrulle - Rider Dark (Darcula)
-        - Gasrulle - Rider Light (New UI)
-        - Gasrulle - Rider Light (Classic)
+        - Gasrulle - IntelliJ Dark (New UI)
+        - Gasrulle - IntelliJ Darcula
+        - Gasrulle - IntelliJ Light (New UI)
+        - Gasrulle - IntelliJ Light (Classic)
         - Gasrulle - Visual Studio Dark 2019
         - Gasrulle - Visual Studio Dark 2022
         - Gasrulle - Visual Studio Dark 2026

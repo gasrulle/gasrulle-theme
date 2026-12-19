@@ -1,21 +1,21 @@
 ---
-name: reset-rider-dark-new-ui
-description: Reset the Rider Dark (New UI) theme to its original faithful port from the initial commit. Use this when asked to reset, restore, or revert the Rider Dark New UI theme to its original state before any automated modifications.
+name: reset-intellij-dark-new-ui
+description: Reset the IntelliJ Dark (New UI) theme to its original faithful port from the initial commit. Use this when asked to reset, restore, or revert the Rider Dark New UI theme to its original state before any automated modifications.
 ---
 
-# Reset Rider Dark (New UI) Theme
+# Reset IntelliJ Dark (New UI) Theme
 
-This skill restores `themes/rider-dark-new-ui-color-theme.json` to its verified faithful state — all colors sourced from official JetBrains `expUI_dark.theme.json` (UI) and `expUI_darkScheme.xml` (syntax).
+This skill restores `themes/intellij-dark-new-ui-color-theme.json` to its verified faithful state — all colors sourced from official JetBrains `expUI_dark.theme.json` (UI) and `expUI_darkScheme.xml` (syntax).
 
 ## When to use
-- User asks to "reset", "restore", or "revert" the Rider Dark (New UI) theme
+- User asks to "reset", "restore", or "revert" the IntelliJ Dark (New UI) theme
 - User wants to undo all modifications made after the initial faithful port
 - User wants the pre-modification baseline to start fresh
 
 ## Instructions
 
-1. Read the file `rider-dark-new-ui-original.json` from this skill's directory (`.github/skills/reset-rider-dark-new-ui/rider-dark-new-ui-original.json`)
-2. Replace the **entire contents** of `themes/rider-dark-new-ui-color-theme.json` with the contents of that file
+1. Read the file `intellij-dark-new-ui-original.json` from this skill's directory (`.github/skills/reset-intellij-dark-new-ui/intellij-dark-new-ui-original.json`)
+2. Replace the **entire contents** of `themes/intellij-dark-new-ui-color-theme.json` with the contents of that file
 3. Confirm the reset was applied
 
 ## What this resets

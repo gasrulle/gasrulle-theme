@@ -9,7 +9,7 @@ body:
         <!-- AGENT INSTRUCTIONS (not visible to users):
         - Read .github/copilot-instructions.md for all project rules, palette tables, and conventions
         - Theme files are in themes/ — match the "Affected Theme" dropdown to the correct file
-        - For PORTED themes (Rider, Visual Studio): verify fix against official source files listed in "Color Sources & Accuracy"
+        - For PORTED themes (IntelliJ, Visual Studio): verify fix against official source files listed in "Color Sources & Accuracy"
         - For ORIGINAL themes (Apex): follow the "Holistic Change Protocol" — evaluate the full ripple chain
         - Check palette tables to verify the correct expected color for each token role
         - After any fix: run get_errors on modified theme files, verify contrast minimums, update CHANGELOG.md
@@ -22,10 +22,10 @@ body:
       label: Affected Theme
       description: Which theme has the issue?
       options:
-        - Gasrulle - Rider Dark (New UI)
-        - Gasrulle - Rider Dark (Darcula)
-        - Gasrulle - Rider Light (New UI)
-        - Gasrulle - Rider Light (Classic)
+        - Gasrulle - IntelliJ Dark (New UI)
+        - Gasrulle - IntelliJ Darcula
+        - Gasrulle - IntelliJ Light (New UI)
+        - Gasrulle - IntelliJ Light (Classic)
         - Gasrulle - Visual Studio Dark 2019
         - Gasrulle - Visual Studio Dark 2022
         - Gasrulle - Visual Studio Dark 2026

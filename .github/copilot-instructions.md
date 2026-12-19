@@ -5,14 +5,14 @@
 ## Project Overview
 This is a **VS Code theme pack extension** containing a growing collection of color themes:
 
-- **Ported themes** — faithful recreations of IDE themes from JetBrains Rider, Visual Studio, and others
+- **Ported themes** — faithful recreations of IDE themes from JetBrains IntelliJ, Visual Studio, and others
 - **Original themes** — unique color schemes designed from scratch
 
 ### Currently Implemented
-- **Rider Dark (New UI)** — The modern JetBrains 2023+ New UI dark theme (`themes/rider-dark-new-ui-color-theme.json`)
-- **Rider Dark (Darcula)** — The classic JetBrains Darcula theme (`themes/rider-dark-darcula-color-theme.json`)
-- **Rider Light (New UI)** — The modern JetBrains 2023+ New UI light theme (`themes/rider-light-new-ui-color-theme.json`)
-- **Rider Light (Classic)** — The classic JetBrains IntelliJ light theme (`themes/rider-light-classic-color-theme.json`)
+- **IntelliJ Dark (New UI)** — The modern JetBrains 2023+ New UI dark theme (`themes/intellij-dark-new-ui-color-theme.json`)
+- **IntelliJ Darcula** — The classic JetBrains Darcula theme (`themes/intellij-darcula-color-theme.json`)
+- **IntelliJ Light (New UI)** — The modern JetBrains 2023+ New UI light theme (`themes/intellij-light-new-ui-color-theme.json`)
+- **IntelliJ Light (Classic)** — The classic JetBrains IntelliJ light theme (`themes/intellij-light-classic-color-theme.json`)
 - **Visual Studio Dark 2019** — Faithful VS IDE Dark port (`themes/vs-dark-color-theme.json`)
 - **Visual Studio Dark 2022** — Faithful VS IDE 2022 Dark port (`themes/vs-dark-2022-color-theme.json`)
 - **Visual Studio Dark 2026** — Faithful VS IDE 2026 Dark port, Fluent Design tokens (`themes/vs-dark-2026-color-theme.json`)
@@ -31,10 +31,10 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 ## File Structure
 - `package.json` — Extension manifest; registers all themes via `contributes.themes`
 - `themes/` — Theme JSON files, one per theme variant
-  - `rider-dark-new-ui-color-theme.json` — New UI Dark workbench colors, tokenColors, and semanticTokenColors
-  - `rider-dark-darcula-color-theme.json` — Classic Darcula workbench colors, tokenColors, and semanticTokenColors
-  - `rider-light-new-ui-color-theme.json` — New UI Light workbench colors, tokenColors, and semanticTokenColors
-  - `rider-light-classic-color-theme.json` — Classic IntelliJ Light workbench colors, tokenColors, and semanticTokenColors
+  - `intellij-dark-new-ui-color-theme.json` — New UI Dark workbench colors, tokenColors, and semanticTokenColors
+  - `intellij-darcula-color-theme.json` — Classic Darcula workbench colors, tokenColors, and semanticTokenColors
+  - `intellij-light-new-ui-color-theme.json` — New UI Light workbench colors, tokenColors, and semanticTokenColors
+  - `intellij-light-classic-color-theme.json` — Classic IntelliJ Light workbench colors, tokenColors, and semanticTokenColors
   - `vs-dark-color-theme.json` — Visual Studio IDE 2019 Dark port
   - `vs-dark-2022-color-theme.json` — Visual Studio IDE 2022 Dark port
   - `vs-dark-2026-color-theme.json` — Visual Studio IDE 2026 Dark port
@@ -54,9 +54,9 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 
 ## Theme Naming Convention
 - All theme labels in `package.json` must be prefixed with `Gasrulle - ` for discoverability in the VS Code theme picker
-- Ported themes: `Gasrulle - {Source IDE} {Variant}` (e.g., `Gasrulle - Rider Dark (New UI)`, `Gasrulle - Visual Studio Dark 2019`)
+- Ported themes: `Gasrulle - {Source IDE} {Variant}` (e.g., `Gasrulle - IntelliJ Dark (New UI)`, `Gasrulle - Visual Studio Dark 2019`)
 - Original themes: `Gasrulle - {Name}` (e.g., `Gasrulle - Midnight`)
-- Theme file names: `{source}-{variant}-color-theme.json` (e.g., `rider-dark-new-ui-color-theme.json`)
+- Theme file names: `{source}-{variant}-color-theme.json` (e.g., `intellij-dark-new-ui-color-theme.json`)
 
 ## Adding a New Theme
 1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex ++ file; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
@@ -74,13 +74,13 @@ For ported themes, colors must be sourced from official repositories to maintain
 
 > **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# ++ depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, ++ depth spec, holistic change protocol, etc.) apply **only to original themes**. `npm test` checks every ported theme against its pinned official sources — see **Ported Theme Fidelity**.
 
-### JetBrains Rider Themes
+### JetBrains IntelliJ Themes
 Sourced from the official [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0):
 
 - **New UI Dark**: `expUI_dark.theme.json` (workbench) + `expUI_darkScheme.xml` (syntax)
 - **Classic Darcula**: `darcula.theme.json` (workbench) + classic Darcula syntax defaults
 
-### JetBrains Rider Light Themes
+### JetBrains IntelliJ Light Themes
 Sourced from the same repository:
 
 - **New UI Light**: `expUI_light.theme.json` (workbench) + `expUI_lightScheme.xml` (syntax)
@@ -121,7 +121,7 @@ Each ported theme has a config `design/ported/{theme}.json` with:
 
 - **`sources`**: which files make up the original. JetBrains schemes are resolved the way the IDE does it: `parent_scheme` (Dark → Darcula → Default), `baseAttributes`, and for keys no scheme sets, the fallback key from the key's Java declaration. UI themes follow `parentTheme` and named palette colors. A `documented` source records values that only exist in documentation (Visual Studio 2026 Fluent tokens from Microsoft Learn, VS IDE Fonts and Colors defaults), each with its citation.
 - **`map`**: source key → theme locations that must have exactly that color, e.g. `"scheme:DEFAULT_KEYWORD": ["semantic:keyword", "textmate:keyword"]`. Locations are `colors:{key}`, `semantic:{token}` or `textmate:{scope}` (the last rule naming that scope); `|rgb` compares only the RGB part, for selections that need an alpha in VS Code.
-- **`unsourced`**: colors no official file defines, each with the reason (for example Rider's closed-source C# type color, or VS Code-only UI elements). Every other color in the theme, syntax and workbench, must appear in the sources, so a color cannot be invented silently.
+- **`unsourced`**: colors no official file defines, each with the reason (for example VS Code-only UI elements). Every other color in the theme, syntax and workbench, must appear in the sources, so a color cannot be invented silently.
 - **`deviations`**: mapped locations that knowingly differ from their source, with the reason. Currently none.
 
 The audit fails when a mapped color differs, when a color is in no source and not listed, and when an `unsourced` or `deviations` entry no longer applies, so the lists stay true. To move a port to a newer upstream version, change the commit in `sources.json`, run `npm test`, and review every reported difference against the new source.
@@ -742,7 +742,7 @@ Each theme file uses this structure (with JSONC — comments are allowed):
 
 ### When Adding New Token Colors
 1. For ported themes: map source IDE attribute names → VS Code TextMate scopes (e.g., JetBrains `DEFAULT_KEYWORD` → `keyword`, `keyword.control`)
-2. When updating a theme family (e.g., Rider), add the rule to **all** variants with the appropriate color for each palette
+2. When updating a theme family (e.g., IntelliJ), add the rule to **all** variants with the appropriate color for each palette
 3. Use semantic token colors where VS Code supports them for more precise highlighting
 4. Keep scope arrays sorted alphabetically within each rule
 5. **Never** add a flat `"comment"` entry to `semanticTokenColors` — it overrides all comment sub-types (including doc comments) with a single color. Instead, rely on TextMate `tokenColors` for comment styling.
@@ -781,10 +781,10 @@ C# Roslyn emits custom semantic token types for XML doc comments that are **not*
 **Current doc comment colors per theme:**
 | Theme | Doc Body | Doc Keywords | Style |
 |-------|---------|-------------|-------|
-| Rider New UI | `#5F826B` | `#67A37C` | Green-tinted (official JetBrains DEFAULT_DOC_COMMENT) |
-| Rider Darcula | `#629755` | `#629755` | Green, italic (DEFAULT_DOC_COMMENT) |
-| Rider New UI Light | `#8C8C8C` | `#999999` | Gray, italic |
-| Rider Classic Light | `#808080` | `#808080` | Gray, italic + bold tags |
+| IntelliJ Dark (New UI) | `#5F826B` | `#67A37C` | Green-tinted (official JetBrains DEFAULT_DOC_COMMENT) |
+| IntelliJ Darcula | `#629755` | `#629755` | Green, italic (DEFAULT_DOC_COMMENT) |
+| IntelliJ Light (New UI) | `#8C8C8C` | `#999999` | Gray, italic |
+| IntelliJ Light (Classic) | `#808080` | `#808080` | Gray, italic + bold tags |
 | Visual Studio Dark 2019 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2022 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2026 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
@@ -981,10 +981,10 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `field` | `#DCDCDC` | Identifier color |
 | `local` | `#9CDCFE` | Same as variable |
 
-**Rider New UI Dark:**
+**IntelliJ Dark (New UI):**
 | Token | Color | Source |
 |-------|-------|--------|
-| `controlKeyword` | `#CF8E6D` | Same as keyword (Rider doesn't distinguish) |
+| `controlKeyword` | `#CF8E6D` | Same as keyword (JetBrains doesn't distinguish) |
 | `operatorOverloaded` | `#BCBEC4` | Same as operator |
 | `stringVerbatim` | `#6AAB73` | Same as string |
 | `stringEscapeCharacter` | `#CF8E6D` | JetBrains DEFAULT_VALID_STRING_ESCAPE |
@@ -992,15 +992,15 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `preprocessorText` | `#BCBEC4` | Foreground |
 | `excludedCode` | `#808080` | Gray |
 | `punctuation` | `#BCBEC4` | Foreground |
-| `delegate` | `#6FAFBD` | Type color |
+| `delegate` | `#BCBEC4` | DEFAULT_CLASS_NAME (same as text) |
 | `extensionMethod` | `#56A8F5` | Function color |
-| `recordClass` | `#6FAFBD` | Type color |
-| `recordStruct` | `#6FAFBD` | Type color |
+| `recordClass` | `#BCBEC4` | DEFAULT_CLASS_NAME (same as text) |
+| `recordStruct` | `#BCBEC4` | DEFAULT_CLASS_NAME (same as text) |
 | `plainKeyword` | `#CF8E6D` | Same as keyword |
 | `field` | `#C77DBB` | DEFAULT_INSTANCE_FIELD |
 | `local` | `#BCBEC4` | Foreground |
 
-**Rider Dark (Darcula):**
+**IntelliJ Darcula:**
 | Token | Color | Source |
 |-------|-------|--------|
 | `controlKeyword` | `#CC7832` | Same as keyword |
@@ -1019,7 +1019,7 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `field` | `#9876AA` | Instance field color |
 | `local` | `#A9B7C6` | Foreground |
 
-**Rider New UI Light:**
+**IntelliJ Light (New UI):**
 | Token | Color | Source |
 |-------|-------|--------|
 | `controlKeyword` | `#0033B3` | Same as keyword |
@@ -1038,7 +1038,7 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `field` | `#871094` | DEFAULT_INSTANCE_FIELD |
 | `local` | `#080808` | Foreground |
 
-**Rider Classic Light:**
+**IntelliJ Light (Classic):**
 | Token | Color | Source |
 |-------|-------|--------|
 | `controlKeyword` | `#000080` | Same as keyword (bold) |

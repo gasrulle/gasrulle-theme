@@ -60,7 +60,7 @@ For every Apex theme, verify the **Language Layer — Specification** in `CLAUDE
 
 ## Audit Checks (Ported Themes)
 
-For ported themes (Rider, Visual Studio), only run:
+For ported themes (IntelliJ, Visual Studio), only run:
 - Check 11 (Roslyn Custom Token Coverage)
 - Source fidelity: `npm test` checks each ported theme against its pinned official sources (`design/ported/`); report its failures. Review any new `unsourced` or `deviations` entry and its reason
 - Verify `semanticHighlighting: true` is present

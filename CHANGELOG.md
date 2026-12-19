@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.0] - 2026-12-19
+
+### Changed
+- **Breaking: the four JetBrains platform themes are renamed from "Rider" to "IntelliJ"**. They come from `intellij-community`, the schemes IntelliJ IDEA ships by default, not from Rider's own color schemes. If you use one of them, VS Code falls back to its default theme after the update; pick the new name under **Preferences: Color Theme**.
+  - Gasrulle - Rider Dark (New UI) → **Gasrulle - IntelliJ Dark (New UI)**
+  - Gasrulle - Rider Dark (Darcula) → **Gasrulle - IntelliJ Darcula**
+  - Gasrulle - Rider Light (New UI) → **Gasrulle - IntelliJ Light (New UI)**
+  - Gasrulle - Rider Light (Classic) → **Gasrulle - IntelliJ Light (Classic)**
+- Theme files, port configs and reset skills renamed to match (`intellij-*`).
+
+### Fixed
+- **IntelliJ Dark (New UI)**: classes, structs, interfaces, enums, delegates and records `#6FAFBD` → `#BCBEC4`. `#6FAFBD` was Rider's closed-source C# type color; IntelliJ's Dark scheme gives types (`DEFAULT_CLASS_NAME`) the text color. The theme now has no unsourced colors.
+
 ## [0.11.0] - 2026-12-19
 
 ### Added

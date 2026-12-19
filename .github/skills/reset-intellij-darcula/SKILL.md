@@ -1,21 +1,21 @@
 ---
-name: reset-rider-dark-darcula
-description: Reset the Rider Dark (Darcula) theme to its original faithful port from the initial commit. Use this when asked to reset, restore, or revert the Rider Dark Darcula theme to its original state before any automated modifications.
+name: reset-intellij-darcula
+description: Reset the IntelliJ Darcula theme to its original faithful port from the initial commit. Use this when asked to reset, restore, or revert the Rider Dark Darcula theme to its original state before any automated modifications.
 ---
 
-# Reset Rider Dark (Darcula) Theme
+# Reset IntelliJ Darcula Theme
 
-This skill restores `themes/rider-dark-darcula-color-theme.json` to its exact original state from the initial commit (`9def7a0b71910c21535f6fcfebbb8cb30d73a034`, 2026-02-13).
+This skill restores `themes/intellij-darcula-color-theme.json` to its exact original state from the initial commit (`9def7a0b71910c21535f6fcfebbb8cb30d73a034`, 2026-02-13).
 
 ## When to use
-- User asks to "reset", "restore", or "revert" the Rider Dark (Darcula) theme
+- User asks to "reset", "restore", or "revert" the IntelliJ Darcula theme
 - User wants to undo all modifications made after the initial faithful port
 - User wants the pre-modification baseline to start fresh
 
 ## Instructions
 
-1. Read the file `rider-dark-darcula-original.json` from this skill's directory (`.github/skills/reset-rider-dark-darcula/rider-dark-darcula-original.json`)
-2. Replace the **entire contents** of `themes/rider-dark-darcula-color-theme.json` with the contents of that file
+1. Read the file `intellij-darcula-original.json` from this skill's directory (`.github/skills/reset-intellij-darcula/intellij-darcula-original.json`)
+2. Replace the **entire contents** of `themes/intellij-darcula-color-theme.json` with the contents of that file
 3. Confirm the reset was applied
 
 ## What this resets

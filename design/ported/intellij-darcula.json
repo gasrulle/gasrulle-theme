@@ -1,13 +1,12 @@
 {
-    "name": "Rider Dark (New UI)",
-    "theme": "themes/rider-dark-new-ui-color-theme.json",
+    "name": "IntelliJ Darcula",
+    "theme": "themes/intellij-darcula-color-theme.json",
     "sources": {
         "scheme": {
             "type": "jetbrains-scheme",
             "repo": "intellij",
-            "scheme": "Dark",
+            "scheme": "Darcula",
             "files": [
-                "platform/platform-resources/src/themes/expUI/expUI_darkScheme.xml",
                 "platform/platform-resources/src/DefaultColorSchemesManager.xml"
             ],
             "fallbackFiles": "intellijFallbacks"
@@ -15,9 +14,8 @@
         "ui": {
             "type": "jetbrains-theme",
             "repo": "intellij",
-            "theme": "Dark",
+            "theme": "Darcula",
             "files": [
-                "platform/platform-resources/src/themes/expUI/expUI_dark.theme.json",
                 "platform/platform-resources/src/themes/darcula.theme.json"
             ]
         }
@@ -176,24 +174,19 @@
         "scheme:CONSOLE_GRAY_OUTPUT": [
             "colors:terminal.ansiWhite"
         ],
-        "scheme:DEFAULT_INSTANCE_METHOD": [
-            "semantic:method"
-        ],
         "scheme:DEFAULT_DOC_COMMENT_TAG": [
             "semantic:xmlDocCommentName"
         ],
-        "ui:*.selectionBackground": [
-            "colors:list.activeSelectionBackground"
+        "ui:EditorTabs.underlinedTabBackground": [
+            "colors:tab.activeBackground"
         ],
-        "ui:ValidationTooltip.warningBorderColor": [
-            "colors:inputValidation.warningBorder"
+        "ui:EditorTabs.background": [
+            "colors:editorGroupHeader.tabsBackground"
         ],
-        "ui:ValidationTooltip.errorBorderColor": [
-            "colors:inputValidation.errorBorder"
+        "ui:Button.startBackground": [
+            "colors:button.secondaryBackground"
         ]
     },
     "deviations": {},
-    "unsourced": {
-        "#6FAFBD": "Rider's C# type color (classes, structs, interfaces, enums, delegates, records). Rider sets it in its closed-source ReSharper color keys; neither intellij-community nor JetBrains/rider-theme-pack defines it."
-    }
+    "unsourced": {}
 }

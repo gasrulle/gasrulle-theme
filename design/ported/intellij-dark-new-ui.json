@@ -1,12 +1,13 @@
 {
-    "name": "Rider Light (Classic)",
-    "theme": "themes/rider-light-classic-color-theme.json",
+    "name": "IntelliJ Dark (New UI)",
+    "theme": "themes/intellij-dark-new-ui-color-theme.json",
     "sources": {
         "scheme": {
             "type": "jetbrains-scheme",
             "repo": "intellij",
-            "scheme": "Default",
+            "scheme": "Dark",
             "files": [
+                "platform/platform-resources/src/themes/expUI/expUI_darkScheme.xml",
                 "platform/platform-resources/src/DefaultColorSchemesManager.xml"
             ],
             "fallbackFiles": "intellijFallbacks"
@@ -14,27 +15,23 @@
         "ui": {
             "type": "jetbrains-theme",
             "repo": "intellij",
-            "theme": "IntelliJ",
+            "theme": "Dark",
             "files": [
-                "platform/platform-resources/src/themes/intellijlaf.theme.json",
+                "platform/platform-resources/src/themes/expUI/expUI_dark.theme.json",
                 "platform/platform-resources/src/themes/darcula.theme.json"
             ]
-        },
-        "ide": {
-            "type": "documented",
-            "values": {
-                "TEXT": {
-                    "value": "#000000",
-                    "source": "The Default scheme leaves TEXT empty, so the editor falls back to the platform default text color, black (EditorColorsScheme default foreground)."
-                },
-                "TEXT/BACKGROUND": {
-                    "value": "#FFFFFF",
-                    "source": "The Default scheme leaves TEXT empty, so the editor falls back to the platform default background, white (EditorColorsScheme default background)."
-                }
-            }
         }
     },
     "map": {
+        "scheme:TEXT/BACKGROUND": [
+            "colors:editor.background"
+        ],
+        "scheme:TEXT": [
+            "colors:editor.foreground",
+            "textmate:source",
+            "semantic:variable",
+            "semantic:local"
+        ],
         "scheme:@CARET_ROW_COLOR": [
             "colors:editor.lineHighlightBackground"
         ],
@@ -42,10 +39,12 @@
             "colors:editorCursor.foreground"
         ],
         "scheme:@SELECTION_BACKGROUND": [
-            "colors:editor.selectionBackground|rgb"
+            "colors:editor.selectionBackground"
         ],
         "scheme:@LINE_NUMBERS_COLOR": [
-            "colors:editorLineNumber.foreground",
+            "colors:editorLineNumber.foreground"
+        ],
+        "scheme:@LINE_NUMBER_ON_CARET_ROW_COLOR": [
             "colors:editorLineNumber.activeForeground"
         ],
         "scheme:@INDENT_GUIDE": [
@@ -177,18 +176,31 @@
         "scheme:CONSOLE_GRAY_OUTPUT": [
             "colors:terminal.ansiWhite"
         ],
-        "scheme:MATCHED_BRACE_ATTRIBUTES/BACKGROUND": [
-            "colors:editorBracketMatch.background",
-            "colors:editorBracketMatch.border"
+        "scheme:DEFAULT_INSTANCE_METHOD": [
+            "semantic:method"
         ],
-        "ide:TEXT/BACKGROUND": [
-            "colors:editor.background"
+        "scheme:DEFAULT_DOC_COMMENT_TAG": [
+            "semantic:xmlDocCommentName"
         ],
-        "ide:TEXT": [
-            "colors:editor.foreground",
-            "textmate:source",
-            "semantic:variable",
-            "semantic:local"
+        "ui:*.selectionBackground": [
+            "colors:list.activeSelectionBackground"
+        ],
+        "ui:ValidationTooltip.warningBorderColor": [
+            "colors:inputValidation.warningBorder"
+        ],
+        "ui:ValidationTooltip.errorBorderColor": [
+            "colors:inputValidation.errorBorder"
+        ],
+        "scheme:DEFAULT_CLASS_NAME": [
+            "semantic:type",
+            "semantic:class",
+            "semantic:struct",
+            "semantic:interface",
+            "semantic:enum",
+            "semantic:delegate",
+            "semantic:recordClass",
+            "semantic:recordStruct",
+            "textmate:entity.name.type.class"
         ]
     },
     "deviations": {},

@@ -22,7 +22,7 @@ body:
     attributes:
       label: Source IDE and Theme Name
       description: The IDE and exact theme name you want ported.
-      placeholder: "e.g., JetBrains Rider Light (New UI)"
+      placeholder: "e.g., JetBrains IntelliJ Light (New UI)"
     validations:
       required: true
   - type: input
@@ -48,7 +48,7 @@ body:
     attributes:
       label: Description
       description: Why should this theme be ported? What makes it distinct or desirable?
-      placeholder: "e.g., The Rider Light (New UI) theme is popular among C# devs who prefer light backgrounds..."
+      placeholder: "e.g., The IntelliJ Light (New UI) theme is popular among C# devs who prefer light backgrounds..."
     validations:
       required: true
   - type: textarea
