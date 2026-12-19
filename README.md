@@ -84,6 +84,8 @@ An original "golden standard" dark theme synthesized from the best elements of t
 
 All six use **maximum C# semantic depth (++)** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
+Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#.
+
 ### Apex Pastel++ *(Soft & Chalky)*
 An achromatic dark theme with soft, chalky pastel syntax. Pure gray backgrounds (R=G=B) paired with teal keywords, lilac functions, and amber classes — entirely different hue families from Ember. Uses a 3-band WCAG luminance strategy to maintain readability across all pastels (S≤36%).
 - Keywords in pastel teal (`#8CBDC6`), functions in lilac (`#AA8BC1`)
@@ -151,6 +153,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#A6D9A6` | Muted sage |
 | Interfaces      | `#B4BEFE` | Catppuccin lavender |
 | Enums           | `#EEBEBE` | Flamingo/coral |
+| Tags            | `#F38BA8` | Catppuccin red (shared with regexp) |
+| Attributes      | `#E5C890` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#60647A` | Warm muted gray |
 | Accent          | `#8CAAEE` | Warm blue |
 
@@ -173,6 +177,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#89DDFF` | Sky blue |
 | Interfaces      | `#BB9AF7` | Lavender-purple |
 | Enums           | `#F7768E` | Rose-pink |
+| Tags            | `#DE6A6A` | Coral red, kept apart from rose enums |
+| Attributes      | `#BAA478` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#535D87` | Cool blue-gray |
 | Accent          | `#7AA2F7` | Azure blue |
 
@@ -195,6 +201,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#73C990` | Balanced green |
 | Interfaces      | `#C8A2D6` | Soft lavender |
 | Enums           | `#E5A6A6` | Soft coral |
+| Tags            | `#8579D8` | Periwinkle, kept apart from red-rose properties |
+| Attributes      | `#E5C07B` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#5B6270` | Neutral gray |
 | Accent          | `#61AFEF` | Clear blue |
 
@@ -217,6 +225,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#69FF94` | Bright green |
 | Interfaces      | `#CAA0F5` | Vivid lavender |
 | Enums           | `#FF6E6E` | Neon coral |
+| Tags            | `#FF6E6E` | Neon red |
+| Attributes      | `#EFD090` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#566698` | Dracula blue-gray |
 | Accent          | `#BD93F9` | Vivid purple |
 
@@ -239,6 +249,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#7AD6A2` | Malachite green, brighter |
 | Interfaces      | `#B896D8` | Bright amethyst, brighter |
 | Enums           | `#D48C94` | Bright garnet, brighter |
+| Tags            | `#C07070` | Muted brick (shared with regexp) |
+| Attributes      | `#A8C98E` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#6E6E6E` | Pure gray (achromatic) |
 | Accent          | `#78C8F0` | Steel blue |
 
@@ -261,6 +273,8 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 | Structs         | `#8EBFAB` | Pastel jade (MID band) |
 | Interfaces      | `#BB87B2` | Pastel orchid (LOW band) |
 | Enums           | `#9393C5` | Pastel periwinkle (LOW band) |
+| Tags            | `#E098A8` | Pastel rose (shared with regexp) |
+| Attributes      | `#C7D3B3` | Parameter color (attributes, JSX props, CSS selectors) |
 | Comments        | `#6E6A6C` | Near-achromatic warm gray |
 | Accent          | `#8CBDC6` | Teal |
 

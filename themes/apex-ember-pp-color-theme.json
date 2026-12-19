@@ -677,7 +677,7 @@
                 "entity.other.attribute-name.id.css"
             ],
             "settings": {
-                "foreground": "#f9e2af"
+                "foreground": "#e5c890"
             }
         },
         {
@@ -1020,6 +1020,116 @@
                 "foreground": "#9aa2c0"
             }
         },
+        // ── Language Layer (HTML, CSS/SCSS/Less, Vue, Python) ──
+        // HTML: character entities (&amp;) use the escape/number color
+        {
+            "scope": [
+                "constant.character.entity",
+                "punctuation.definition.entity"
+            ],
+            "settings": {
+                "foreground": "#f2b07a"
+            }
+        },
+        // HTML: doctype recedes to the operator color
+        {
+            "scope": [
+                "meta.tag.metadata.doctype entity.name.tag",
+                "meta.tag.metadata.doctype entity.other.attribute-name",
+                "meta.tag.metadata.doctype punctuation.definition.tag"
+            ],
+            "settings": {
+                "foreground": "#9aa2c0"
+            }
+        },
+        // Vue: directive shorthands (: @ #) and {{ }} interpolation use the keyword color
+        {
+            "scope": [
+                "punctuation.attribute-shorthand.bind.html.vue",
+                "punctuation.attribute-shorthand.event.html.vue",
+                "punctuation.attribute-shorthand.slot.html.vue",
+                "punctuation.definition.interpolation.begin.html.vue",
+                "punctuation.definition.interpolation.end.html.vue"
+            ],
+            "settings": {
+                "foreground": "#c9a0f5"
+            }
+        },
+        // CSS: pseudo-classes and pseudo-elements, keyword italic
+        {
+            "scope": [
+                "entity.other.attribute-name.pseudo-class.css",
+                "entity.other.attribute-name.pseudo-element.css"
+            ],
+            "settings": {
+                "foreground": "#c9a0f5",
+                "fontStyle": "italic"
+            }
+        },
+        // CSS/SCSS: nesting selector (&)
+        {
+            "scope": [
+                "entity.name.tag.nesting.css",
+                "entity.name.tag.reference.scss"
+            ],
+            "settings": {
+                "foreground": "#c9a0f5"
+            }
+        },
+        // CSS: @keyframes offsets (from, to, 50%)
+        {
+            "scope": [
+                "entity.other.keyframe-offset.css",
+                "entity.other.keyframe-offset.percentage.css"
+            ],
+            "settings": {
+                "foreground": "#f2b07a"
+            }
+        },
+        // SCSS/Less: variables match CSS custom properties (property color)
+        {
+            "scope": [
+                "punctuation.definition.variable.less",
+                "variable.interpolation.scss",
+                "variable.other.readwrite.less",
+                "variable.scss"
+            ],
+            "settings": {
+                "foreground": "#f4b8e4"
+            }
+        },
+        // Python: f-string placeholders and format specs use the escape/number color
+        {
+            "scope": [
+                "constant.character.format.placeholder.other.python",
+                "storage.type.format.python"
+            ],
+            "settings": {
+                "foreground": "#f2b07a"
+            }
+        },
+        // Python: docstrings use the doc comment color, italic
+        {
+            "scope": [
+                "string.quoted.docstring.multi.python",
+                "string.quoted.docstring.raw.multi.python",
+                "string.quoted.docstring.raw.single.python",
+                "string.quoted.docstring.single.python"
+            ],
+            "settings": {
+                "foreground": "#545866",
+                "fontStyle": "italic"
+            }
+        },
+        // Python: keyword arguments at call sites use the parameter color
+        {
+            "scope": [
+                "variable.parameter.function-call.python"
+            ],
+            "settings": {
+                "foreground": "#e5c890"
+            }
+        },
         // ── Invalid ─────────────────────────────────────────────
         {
             "scope": [
@@ -1072,6 +1182,10 @@
         // ── Variables — foreground, Night Owl: white for state/data ──
         "variable": "#B6BCCE",
         "variable.readonly": {
+            "foreground": "#B6BCCE",
+            "fontStyle": ""
+        },
+        "variable.readonly:csharp": {
             "foreground": "#B6BCCE",
             "fontStyle": "italic"
         },
@@ -1159,6 +1273,29 @@
         "method.static": {
             "foreground": "#8caaee",
             "fontStyle": "italic"
-        }
+        },
+        // ── Language Layer: semantic tokens from other language servers ──
+        // TypeScript/JavaScript built-ins (console, window, document) use the class color
+        "variable.defaultLibrary": "#81c8be",
+        "variable.readonly.defaultLibrary": {
+            "foreground": "#81c8be",
+            "fontStyle": ""
+        },
+        // Vue: component tags in templates (vue language tools)
+        "component": "#81c8be",
+        // Python (Pylance): self/cls match this/self, dunder methods italic, modules as namespaces
+        "selfParameter": {
+            "foreground": "#f2b07a",
+            "fontStyle": "italic"
+        },
+        "clsParameter": {
+            "foreground": "#f2b07a",
+            "fontStyle": "italic"
+        },
+        "magicFunction": {
+            "foreground": "#8caaee",
+            "fontStyle": "italic"
+        },
+        "module": "#9399b2"
     }
 }

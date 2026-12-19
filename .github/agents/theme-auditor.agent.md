@@ -95,8 +95,14 @@ For every Apex theme, verify the full ++ specification is met:
 - Unique property and parameter colors
 - enumMember = number color + italic
 - keyword.controlFlow = brighter + italic
-- variable.readonly and variable.static = italic
+- variable.static = italic; variable.readonly:csharp = italic; plain variable.readonly upright (`"fontStyle": ""`)
 - All .static entries present with italic
+
+### 13. Language Layer Compliance
+For every Apex theme, verify the **Language Layer — Specification** in `CLAUDE.md`:
+- The `// ── Language Layer ──` TextMate block and semantic block are present, with colors matching the mapped palette roles
+- Tags and Attributes match the palette table; Attributes = Parameter color; CSS class/id selectors = Attributes
+- Tags do not exactly match keyword, property, enum, function or class colors; Tags ≥4.0:1 on editor BG; Tags vs Attributes ≥1.2:1
 
 ## Audit Checks (Ported Themes)
 

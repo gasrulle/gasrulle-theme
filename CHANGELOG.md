@@ -1,9 +1,24 @@
 # Changelog
 
-## [Unreleased]
+## [0.10.0] - 2026-12-19
+
+### Added
+- **Apex themes (all 6)**: Language Layer, phase 1. Language-specific colors for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python, all reusing existing palette roles:
+  - HTML character entities (`&amp;`) in the escape/number color; doctype recedes to the operator color.
+  - Vue directive shorthands (`:`, `@`, `#`) and `{{ }}` interpolation in the keyword color.
+  - CSS pseudo-classes and pseudo-elements in keyword italic; nesting `&` in keyword color; `@keyframes` offsets in number color; SCSS/Less variables in the property color (same as CSS custom properties).
+  - Python f-string placeholders and format specs in the escape/number color, docstrings in the doc comment color (italic), keyword arguments at call sites in the parameter color.
+  - Semantic tokens: TS/JS built-ins (`variable.defaultLibrary`: `console`, `window`, `document`) in the class color, Vue `component`, Pylance `selfParameter`/`clsParameter` (number italic), `magicFunction` (function italic) and `module` (namespace color).
+- **Docs**: New **Language Layer — Specification** section in `CLAUDE.md` and `.github/copilot-instructions.md`; Tags and Attributes added as documented roles in every Apex palette table.
 
 ### Changed
 - **Apex themes**: Standardized on the ++ (maximum) C# semantic depth only. Removed the base and + tier specifications, scope reduction guides and tier file naming from the project instructions (`CLAUDE.md`, `.github/copilot-instructions.md`) and the theme auditor agent. No theme files change.
+- **Apex themes (all 6)**: `variable.readonly` is now italic only in C# (`variable.readonly:csharp`). TypeScript/JavaScript mark every `const` as readonly, which made most variables italic.
+- **Apex themes (all 6)**: CSS class and id selectors now use the Attributes (parameter) color, matching HTML attributes. Changes Ember (`#F9E2AF` → `#E5C890`), Neon (`#61E984` → `#EFD090`), Carbon (`#D9B086` → `#A8C98E`) and Pastel (`#D8C890` → `#C7D3B3`); Frost and Steel already used it.
+
+### Fixed
+- **Apex Steel++**: Tag color was identical to the property color (`#E06C75`). Tags are now periwinkle `#8579D8` (4.55:1 on editor BG, 2.12:1 vs attributes).
+- **Apex Frost++**: Tag color was identical to the enum color (`#F7768E`). Tags are now coral red `#DE6A6A` (5.05:1 on editor BG, 1.36:1 vs attributes, 1.24:1 vs enums).
 
 ## [0.9.0] - 2026-04-17
 

@@ -59,7 +59,7 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 2. **Design the palette**: For new Apex variants, follow the **Creating a New Apex Palette** methodology section. For ported themes, extract colors from official sources.
 3. **Apply colors**: Replace all hex values in the cloned file with your new palette. Do not remove or reorder existing scopes — only change color values.
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
-5. **Apply the ++ specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — ++ Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it.
+5. **Apply the ++ specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — ++ Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**).
 6. **Validate**: Validate the JSON file for syntax errors and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
 7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`CLAUDE.md`), and `.github/copilot-instructions.md` with the new theme's palette table and file listing.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
@@ -188,6 +188,8 @@ Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (se
 | Structs         | `#A6D9A6` | Muted sage (++ only)                 |
 | Interfaces      | `#B4BEFE` | Catppuccin lavender (++ only)        |
 | Enums           | `#EEBEBE` | Flamingo/coral (++ only)             |
+| Tags            | `#F38BA8` | Catppuccin red (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#E5C890` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#60647A` | Warm muted gray                      |
 | Accent          | `#8CAAEE` | Warm blue                            |
 | Doc Comments    | `#545866` | Dimmed purple-gray, italic             |
@@ -213,6 +215,8 @@ Inspired by Tokyo Night Storm. Cool blue tones throughout, pronounced frost tint
 | Structs         | `#8BD4A0` | Frosted mint (++ only)               |
 | Interfaces      | `#BB9AF7` | Lavender-purple (++ only)            |
 | Enums           | `#F7768E` | Rose-pink (++ only)                  |
+| Tags            | `#DE6A6A` | Coral red, kept apart from rose enums (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#BAA478` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#586390` | Cool blue-gray                       |
 | Accent          | `#7AA2F7` | Azure blue                           |
 | Doc Comments    | `#4D577A` | Dimmed blue-gray, italic               |
@@ -238,6 +242,8 @@ Inspired by One Dark Pro. Clean, balanced, no strong color temperature bias.
 | Structs         | `#73C990` | Balanced green (++ only)             |
 | Interfaces      | `#C8A2D6` | Soft lavender (++ only)              |
 | Enums           | `#E5A6A6` | Soft coral (++ only)                 |
+| Tags            | `#8579D8` | Periwinkle, kept apart from red-rose properties (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#E5C07B` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#5B6270` | Neutral gray                         |
 | Accent          | `#61AFEF` | Clear blue                           |
 | Doc Comments    | `#515662` | Dimmed neutral gray, italic            |
@@ -263,6 +269,8 @@ Inspired by Dracula. Maximum visual energy, vivid saturated colors.
 | Structs         | `#7CEC9C` | Softened bright green (++ only)               |
 | Interfaces      | `#CAA3F2` | Softened vivid lavender (++ only)             |
 | Enums           | `#7990EC` | Softened electric blue (++ only)              |
+| Tags            | `#FF6E6E` | Neon red (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#EFD090` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#566698` | Dracula blue-gray                    |
 | Accent          | `#BE9BF1` | Softened vivid purple                         |
 | Doc Comments    | `#4E5688` | Dimmed blue-purple, italic             |
@@ -288,6 +296,8 @@ Pure graphite. Zero color cast in backgrounds (R=G=B). Measured saturation synta
 | Structs         | `#7AD6A2` | Malachite green, brighter            |
 | Interfaces      | `#B896D8` | Bright amethyst, brighter              |
 | Enums           | `#8A8EC8` | Slate indigo (hue 236°, S≈36%)             |
+| Tags            | `#C07070` | Muted brick (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#A8C98E` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#6E6E6E` | Pure gray (achromatic)               |
 | Accent          | `#78C8F0` | Steel blue                           |
 | Doc Comments    | `#5A5A5A` | Pure gray (R=G=B), italic              |
@@ -313,6 +323,8 @@ Achromatic dark background (pure gray, R=G=B) with soft pastel syntax colors. 3-
 | Structs         | `#8EBFAB` | Pastel jade (MID band)               |
 | Interfaces      | `#BB87B2` | Pastel orchid (LOW band)             |
 | Enums           | `#9393C5` | Pastel periwinkle (LOW band)         |
+| Tags            | `#E098A8` | Pastel rose (shared with regexp) (HTML/JSX/Vue/XML tags, CSS element selectors) |
+| Attributes      | `#C7D3B3` | Parameter color (markup attributes, JSX props, CSS class/id selectors) |
 | Comments        | `#6E6A6C` | Near-achromatic warm gray              |
 | Accent          | `#8CBDC6` | Teal                                 |
 | Doc Comments    | `#5D5B5C` | Dimmed near-achromatic gray, italic  |
@@ -367,6 +379,8 @@ Assign colors to these roles, ensuring they are visually distinct from each othe
 | **Enums** | Must contrast with other type colors AND keywords (≥45° hue gap from keywords — pink/rose enums collide with pink/purple keywords). Blue, indigo, or amber work well. |
 | **Comments** | Muted gray matching the background temperature. Should be clearly de-emphasized. |
 | **Doc Comments** | Dimmed below regular comments so documentation recedes behind code. Temperature-tinted gray matching the theme's comment hue family. Must be distinct from regular comments but never compete with syntax. |
+| **Tags** | Markup tags and CSS element selectors. Red/rose family is conventional, but must not exactly match keywords, properties, enums, functions or classes. See **Language Layer — Specification**. |
+| **Attributes** | Use the Parameter color (markup attributes, JSX props, CSS class/id selectors). |
 | **Accent** | Usually matches function or keyword color. Used for links, focus borders, buttons. |
 
 ### Step 4: Saturation & Contrast Checks
@@ -416,7 +430,7 @@ Every Apex theme uses the **++ (maximum)** C# semantic depth: every type categor
 | Enum members | Number color + italic |
 | Control flow keywords | Brighter shade + italic |
 | Static modifiers | Italic on all: property, variable, function, method |
-| Variable.readonly | Italic |
+| Variable.readonly | Italic in C# only (`variable.readonly:csharp`). Upright in other languages, because TypeScript/JavaScript mark every `const` readonly |
 | Events | Explicit type color entry |
 
 ### Full `semanticTokenColors` Pattern
@@ -443,7 +457,8 @@ Every Apex theme implements this full pattern:
     "property.static": { "foreground": "{PROPERTY_COLOR}", "fontStyle": "italic" },
     // Variables
     "variable": "{FOREGROUND}",
-    "variable.readonly": { "foreground": "{FOREGROUND}", "fontStyle": "italic" },
+    "variable.readonly": { "foreground": "{FOREGROUND}", "fontStyle": "" },          // upright outside C#
+    "variable.readonly:csharp": { "foreground": "{FOREGROUND}", "fontStyle": "italic" },
     "variable.static": { "foreground": "{FOREGROUND}", "fontStyle": "italic" },
     // Parameters — distinct from variables
     "parameter": "{PARAMETER_COLOR}",   // unique
@@ -492,6 +507,69 @@ Every Apex theme must:
 2. Maintain the variant's color temperature (warm/cool/neutral/vibrant/achromatic)
 3. Implement the full ++ `semanticTokenColors` pattern above
 4. Keep `semanticHighlighting: true`
+5. Implement the full **Language Layer** below
+
+## Language Layer — Specification
+
+> *This specification applies to **original (Apex) themes only**. Ported themes get language-specific colors only where the source IDE's official files define them, and nothing otherwise. See [Ported Theme Primacy Rule](#color-sources--accuracy).*
+
+The ++ spec covers C#. Most of it already carries over to other languages, because TypeScript/JavaScript, Python (Pylance), Java, Go, Rust and Vue emit the same standard semantic token types (class, interface, enum, parameter, property, variable, function, method). The Language Layer adds what those language servers emit beyond the standard set, and TextMate rules for languages that have no semantic tokens (HTML, CSS/SCSS/Less, JSX markup, Vue templates).
+
+Every color in the layer **reuses an existing palette role**. The only roles added for it are **Tags** and **Attributes**, documented in each Apex palette table.
+
+### Phase 1 coverage: JS/TS, React, Vue, HTML, CSS/SCSS/Less, Python
+
+**TextMate `tokenColors`** (one block, `// ── Language Layer ──`, placed before the Invalid rules):
+
+| Construct | Scopes | Role |
+|-----------|--------|------|
+| Markup tags, CSS element selectors | `entity.name.tag`, `punctuation.definition.tag`, `entity.name.tag.css` | Tags |
+| Markup attributes, JSX props | `entity.other.attribute-name` | Attributes |
+| CSS class / id selectors | `entity.other.attribute-name.class.css`, `entity.other.attribute-name.class.mixin.css`, `entity.other.attribute-name.id.css` | Attributes |
+| Component tags (JSX, Vue, custom elements) | `support.class.component`, `entity.name.tag.custom` | Classes |
+| HTML character entities | `constant.character.entity`, `punctuation.definition.entity` | Numbers (escape color) |
+| HTML doctype | `meta.tag.metadata.doctype entity.name.tag`, `… entity.other.attribute-name`, `… punctuation.definition.tag` | Operators (recedes) |
+| Vue `v-if` / `v-for` | `keyword.control.conditional.vue`, `keyword.control.loop.vue` (already matched by the control flow rule) | Control Flow |
+| Vue shorthands `:` `@` `#`, `{{ }}` | `punctuation.attribute-shorthand.{bind,event,slot}.html.vue`, `punctuation.definition.interpolation.{begin,end}.html.vue` | Keywords |
+| CSS pseudo-classes / pseudo-elements | `entity.other.attribute-name.pseudo-class.css`, `entity.other.attribute-name.pseudo-element.css` | Keywords, italic |
+| CSS / SCSS nesting `&` | `entity.name.tag.nesting.css`, `entity.name.tag.reference.scss` | Keywords |
+| `@keyframes` offsets | `entity.other.keyframe-offset.css`, `entity.other.keyframe-offset.percentage.css` | Numbers |
+| SCSS / Less variables | `variable.scss`, `variable.interpolation.scss`, `variable.other.readwrite.less`, `punctuation.definition.variable.less` | Properties (same as CSS custom properties) |
+| Python f-string placeholders, format specs | `constant.character.format.placeholder.other.python`, `storage.type.format.python` | Numbers (escape color) |
+| Python docstrings | `string.quoted.docstring.{single,multi}.python`, `string.quoted.docstring.raw.{single,multi}.python` | Doc Comments, italic |
+| Python keyword arguments at call sites | `variable.parameter.function-call.python` | Parameters |
+
+**`semanticTokenColors`** (one block at the end, `// ── Language Layer ──`):
+
+```jsonc
+"semanticTokenColors": {
+    // ... ++ tokens ...
+    // TypeScript/JavaScript built-ins (console, window, document)
+    "variable.defaultLibrary": "{CLASS_COLOR}",
+    "variable.readonly.defaultLibrary": { "foreground": "{CLASS_COLOR}", "fontStyle": "" },
+    // Vue component tags (vue language tools)
+    "component": "{CLASS_COLOR}",
+    // Python (Pylance)
+    "selfParameter": { "foreground": "{NUMBER_COLOR}", "fontStyle": "italic" },
+    "clsParameter": { "foreground": "{NUMBER_COLOR}", "fontStyle": "italic" },
+    "magicFunction": { "foreground": "{FUNCTION_COLOR}", "fontStyle": "italic" },
+    "module": "{NAMESPACE_COLOR}"
+}
+```
+
+`variable.readonly` is upright with an explicit `"fontStyle": ""`, and `variable.readonly:csharp` keeps the ++ italic. The empty font style is needed because the TypeScript grammar scopes `const` declarations as `variable.other.constant`, which the TextMate rules make italic.
+
+### Tag and Attribute rules
+- **Attributes** use the theme's Parameter color (attributes and JSX props are inputs to an element).
+- **Tags** must not exactly match Keywords, Properties, Enums, Functions or Classes. Sharing the regexp color is allowed (they never sit side by side).
+- Tags ≥4.0:1 against the editor background.
+- Tags vs Attributes ≥1.2:1 (they are adjacent in every tag: `<div class=…>`).
+- Any role within 30° hue of the Tag color must differ from it by ≥1.2:1 luminance.
+
+### Later phases (not yet implemented)
+- **Phase 2**: rust-analyzer (`lifetime`, `selfKeyword`, `builtinType`, `formatSpecifier`, `macro`, `*.mutable`), Go and Java extras, Dockerfile and SQL TextMate scopes.
+- **Phase 3**: JetBrains ports, using only keys from the official scheme files (`expUI_darkScheme.xml` `HTML_*`, `CSS.*`, `JS.*`, `XML_*`, `MARKDOWN_*`, and `python/python-syntax/resources/colorSchemes/Python*.xml`). Visual Studio ports get nothing unless an official source turns up.
+
 
 ## Conventions & Rules
 
