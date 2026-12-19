@@ -5,9 +5,11 @@
 //
 // It downloads VS Code stable, installs Microsoft's C# extension (for Roslyn's semantic tokens, the full C# depth the themes are
 // built for) and the packaged theme VSIX into a throwaway profile, opens scripts/preview/workspace (Demo.cs and its project),
-// waits until Roslyn has loaded the project, opens the Color Theme picker and types each theme's name in ORDER: the picker
-// previews the focused theme, and each is captured as a PNG with a sidecar JSON. It fails unless ORDER holds every theme
-// registered in package.json exactly once. render-gif.mjs then composes the frames.
+// waits until Roslyn has loaded the project, opens the Color Theme picker filtered to "Gasrulle" and moves to each theme in
+// ORDER with the arrow keys: the picker previews the focused theme, and each is captured as a PNG with a sidecar JSON. It
+// fails unless ORDER holds every theme registered in package.json exactly once, and when the focused picker row reads below
+// 4.5:1 (its matched word below 3:1) in any theme.
+// render-gif.mjs then composes the frames.
 //
 // .github/workflows/preview.yml runs it and commits the GIF to the branch it ran on.
 import { spawnSync } from 'node:child_process';
@@ -34,6 +36,8 @@ const ORDER = [
     'IntelliJ Dark (New UI)', 'IntelliJ Darcula', 'IntelliJ Light (New UI)', 'IntelliJ Light (Classic)',
     'Visual Studio Dark 2019', 'Visual Studio Dark 2022', 'Visual Studio Dark 2026',
 ].map(name => `Gasrulle - ${name}`);
+/** What is typed into the picker: the pack's prefix, so the list holds only its themes. */
+const FILTER = 'Gasrulle';
 /** Roslyn needs to start, load the project and send semantic tokens and CodeLens; the first start also fetches the .NET runtime. */
 const READY_TIMEOUT_MS = 6 * 60_000;
 
@@ -160,37 +164,113 @@ try {
     await page.keyboard.press('Control+K');
     await page.keyboard.press('Control+T');
     await page.waitForSelector('.quick-input-widget input', { state: 'visible' });
-    await page.keyboard.type('Gasrulle - ');
+    // Filtered to the pack, so the list shows only its themes. The picker draws the matched word in the theme's
+    // match-highlight color, as it does whenever anyone searches it; the readability check below covers that color too.
+    await page.keyboard.type(FILTER);
     await sleep(1_000);
     const focused = () => page.evaluate(() => {
         const row = document.querySelector('.quick-input-list .monaco-list-row.focused');
         return row?.querySelector('.label-name')?.textContent?.trim() ?? row?.getAttribute('aria-label')?.split(',')[0].trim();
     });
 
+    // The arrow keys move the focus, and the picker previews each theme it passes. Typing a theme's full name instead would
+    // draw the whole label in the match-highlight color.
+    const moveTo = async label => {
+        let previous;
+        for (let step = 0; step < 400; step++) {
+            const current = await focused();
+            if (current === label) {
+                return;
+            }
+            if (current === previous) {
+                // The end of the list: back to the top, then down again.
+                for (let up = 0; up < 20; up++) {
+                    await page.keyboard.press('PageUp');
+                }
+                await sleep(200);
+            }
+            previous = current;
+            await page.keyboard.press('ArrowDown');
+            await sleep(120);
+        }
+        throw new Error(`the picker never focused ${label}`);
+    };
+
+    // The focused picker row is the most visible text in every frame: its label must read clearly on its background.
+    const readability = () => page.evaluate(() => {
+        const parse = value => {
+            const m = value.match(/rgba?\(([^)]+)\)/);
+            if (!m) {
+                return undefined;
+            }
+            const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+            return { r, g, b, a };
+        };
+        const over = (top, bottom) => ({
+            r: top.r * top.a + bottom.r * (1 - top.a),
+            g: top.g * top.a + bottom.g * (1 - top.a),
+            b: top.b * top.a + bottom.b * (1 - top.a),
+            a: 1,
+        });
+        const background = element => {
+            const layers = [];
+            for (let node = element; node instanceof Element; node = node.parentElement) {
+                const color = parse(getComputedStyle(node).backgroundColor);
+                if (color && color.a > 0) {
+                    layers.push(color);
+                    if (color.a >= 1) {
+                        break;
+                    }
+                }
+            }
+            return layers.reduceRight((below, layer) => over(layer, below), { r: 255, g: 255, b: 255, a: 1 });
+        };
+        const luminance = ({ r, g, b }) => {
+            const [R, G, B] = [r, g, b].map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+            return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+        };
+        const ratio = (x, y) => {
+            const [hi, lo] = [luminance(x), luminance(y)].sort((p, q) => q - p);
+            return (hi + 0.05) / (lo + 0.05);
+        };
+        const row = document.querySelector('.quick-input-list .monaco-list-row.focused');
+        const label = row?.querySelector('.label-name');
+        if (!row || !label) {
+            return undefined;
+        }
+        const back = background(row);
+        const contrast = node => ratio(over(parse(getComputedStyle(node).color), back), back);
+        const highlights = [...label.querySelectorAll('.highlight')].filter(node => node.textContent.trim() !== '');
+        return { text: contrast(label), match: highlights.length > 0 ? Math.min(...highlights.map(contrast)) : undefined };
+    });
+    /** WCAG 2's minimums: normal text for the label, and 3:1 for the matched word, which the picker draws bold. */
+    const MIN_ROW_CONTRAST = { text: 4.5, match: 3 };
+
     rmSync(args.frames, { recursive: true, force: true });
     mkdirSync(args.frames, { recursive: true });
     const frames = [];
+    const unreadable = [];
     for (const [i, label] of ORDER.entries()) {
-        // Typing the theme's name focuses it in the picker, which previews it in the whole window.
-        await page.keyboard.press('Control+A');
-        await page.keyboard.type(label);
-        await sleep(400);
-        for (let step = 0; step < 10 && (await focused()) !== label; step++) {
-            await page.keyboard.press('ArrowDown');
-            await sleep(200);
-        }
-        if ((await focused()) !== label) {
-            throw new Error(`the picker never focused ${label}`);
-        }
+        await moveTo(label);
+        // Wait for the workbench and the editor to repaint in the previewed theme.
         await sleep(1_500);
+        const contrast = await readability();
         const name = String(i + 1).padStart(2, '0');
         const frame = path.join(args.frames, `${name}.png`);
         await page.screenshot({ path: frame });
-        writeFileSync(frame.replace(/\.png$/, '.json'), JSON.stringify({ theme: label, delayMs: DELAY_MS, scale: SCALE, window: WINDOW }, null, 2));
-        log(`${name} ${label}`);
+        writeFileSync(frame.replace(/\.png$/, '.json'), JSON.stringify({ theme: label, delayMs: DELAY_MS, scale: SCALE, window: WINDOW, pickerRowContrast: contrast }, null, 2));
+        const shown = `text ${contrast?.text.toFixed(2) ?? 'not measured'}, match ${contrast?.match?.toFixed(2) ?? 'none'}`;
+        log(`${name} ${label} (picker row contrast: ${shown})`);
+        if (contrast === undefined || contrast.text < MIN_ROW_CONTRAST.text || (contrast.match !== undefined && contrast.match < MIN_ROW_CONTRAST.match)) {
+            unreadable.push(`${label} (${shown})`);
+        }
         frames.push(frame);
     }
     await page.keyboard.press('Escape');
+
+    if (unreadable.length > 0) {
+        throw new Error(`the focused picker row is below ${MIN_ROW_CONTRAST.text}:1 (text) or ${MIN_ROW_CONTRAST.match}:1 (matched word) in ${unreadable.join(', ')}; fix the theme before publishing this GIF`);
+    }
 
     const info = renderGif(frames, args.out);
     log(`${args.out}: ${info.width}x${info.height}, ${info.frames} frames, ${(info.totalMs / 1000).toFixed(1)} s, ${info.bytes} bytes`);
