@@ -72,7 +72,7 @@ An original "golden standard" dark theme synthesized from the best elements of t
 - Static members get italic styling across all categories
 - Enum members use italic to distinguish from the enum type
 
-**Apex Theme Family** — four color temperatures, each with maximum C# semantic depth:
+**Apex Theme Family** — six variants, each with maximum C# semantic depth:
 | Variant | Color Temperature | Inspiration | Key Accent |
 |---------|------------------|-------------|------------|
 | **Ember++** | Warm pastels | Catppuccin + Night Owl warmth | `#8CAAEE` warm blue |
@@ -82,7 +82,7 @@ An original "golden standard" dark theme synthesized from the best elements of t
 | **Carbon++** | Achromatic dark | Pure gray, measured saturation | `#78C8F0` steel blue |
 | **Pastel++** | Soft pastel | Achromatic BG, chalky pastels | `#8CBDC6` teal |
 
-All five use **maximum C# semantic depth (++)** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
+All six use **maximum C# semantic depth (++)** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
 ### Apex Pastel++ *(Soft & Chalky)*
 An achromatic dark theme with soft, chalky pastel syntax. Pure gray backgrounds (R=G=B) paired with teal keywords, lilac functions, and amber classes — entirely different hue families from Ember. Uses a 3-band WCAG luminance strategy to maintain readability across all pastels (S≤36%).

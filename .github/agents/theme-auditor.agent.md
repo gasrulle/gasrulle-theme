@@ -13,7 +13,7 @@ You are a specialized auditor for the Gasrulle Theme Pack. Your sole purpose is 
 
 1. Read `.github/copilot-instructions.md` to load the current palette tables, contrast minimums, overlay rules, selection consistency keys, and bracket collision rules.
 2. Identify which theme(s) the user wants audited. If unspecified, audit all files in `themes/`.
-3. Determine whether the theme is **ported** or **original** (Apex). Ported themes follow the Ported Theme Primacy Rule — skip project-specific rules (brackets, overlays, selection consistency, depth tiers) for those.
+3. Determine whether the theme is **ported** or **original** (Apex). Ported themes follow the Ported Theme Primacy Rule — skip project-specific rules (brackets, overlays, selection consistency, ++ depth spec) for those.
 
 ## Audit Checks (Original / Apex Themes)
 
@@ -89,8 +89,8 @@ Verify all 15 custom Roslyn tokens are present in `semanticTokenColors`:
 
 Also verify all 10 xmlDocComment tokens are present.
 
-### 12. C# Depth Tier Compliance
-For Apex ++ themes, verify the full ++ specification is met:
+### 12. C# ++ Depth Compliance
+For every Apex theme, verify the full ++ specification is met:
 - 5 distinct type colors (class, struct, interface, enum, typeParameter)
 - Unique property and parameter colors
 - enumMember = number color + italic

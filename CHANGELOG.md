@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **Apex themes**: Standardized on the ++ (maximum) C# semantic depth only. Removed the base and + tier specifications, scope reduction guides and tier file naming from the project instructions (`CLAUDE.md`, `.github/copilot-instructions.md`) and the theme auditor agent. No theme files change.
+
 ## [0.9.0] - 2026-04-17
 
 ### Added

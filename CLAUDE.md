@@ -55,11 +55,11 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 - Theme file names: `{source}-{variant}-color-theme.json` (e.g., `rider-dark-new-ui-color-theme.json`)
 
 ## Adding a New Theme
-1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex file at your target tier; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
+1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex ++ file; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
 2. **Design the palette**: For new Apex variants, follow the **Creating a New Apex Palette** methodology section. For ported themes, extract colors from official sources.
-3. **Apply colors**: Replace all hex values in the cloned file with your new palette. Do not remove or reorder existing scopes — only change color values and font styles as needed for your tier.
+3. **Apply colors**: Replace all hex values in the cloned file with your new palette. Do not remove or reorder existing scopes — only change color values.
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
-5. **Choose a depth tier** (base/+/++) — see **C# Semantic Depth Tiers** section for the full specification. Adjust `semanticTokenColors` and `tokenColors` to match.
+5. **Apply the ++ specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — ++ Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it.
 6. **Validate**: Validate the JSON file for syntax errors and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
 7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`CLAUDE.md`), and `.github/copilot-instructions.md` with the new theme's palette table and file listing.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
@@ -68,7 +68,7 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 ## Color Sources & Accuracy
 For ported themes, colors must be sourced from official repositories to maintain fidelity.
 
-> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# depth tiers, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, depth tiers, holistic change protocol, etc.) apply **only to original themes**.
+> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# ++ depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, ++ depth spec, holistic change protocol, etc.) apply **only to original themes**.
 
 ### JetBrains Rider Themes
 Sourced from the official [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0):
@@ -320,13 +320,13 @@ Achromatic dark background (pure gray, R=G=B) with soft pastel syntax colors. 3-
 
 ### Apex Theme Family Naming
 - **Variants**: Ember (warm), Frost (cool), Steel (neutral), Neon (vibrant), Carbon (achromatic), Pastel (soft, achromatic background)
-- **C# depth**: Only ++ (maximum) tier is currently implemented
+- **C# depth**: All Apex themes use the ++ (maximum) depth. Base and + tiers are retired — do not create them.
 - **Labels**: `Gasrulle - Apex {Variant}++`
 - **File names**: `apex-{variant}-pp-color-theme.json`
 
 ## Creating a New Apex Palette — Design Methodology
 
-When creating a brand-new Apex color variant (not converting tiers), follow this process to produce a cohesive palette that fits the family.
+When creating a brand-new Apex color variant, follow this process to produce a cohesive palette that fits the family.
 
 ### Step 1: Choose a Color Temperature & Inspiration
 - Pick a temperature identity: **warm**, **cool**, **neutral**, **vibrant**, or **achromatic**
@@ -355,16 +355,16 @@ Assign colors to these roles, ensuring they are visually distinct from each othe
 |------|-----------------|
 | **Foreground** | Match temperature. Warm → off-white with warm tint. Cool → blue-white. Achromatic → pure gray `#B8B8B8`. |
 | **Keywords** | The theme's signature color. Should be bold and recognizable. |
-| **Control Flow** | Brighter/lighter version of keyword color. Must remain in the same hue family. Always italic in + and ++ tiers. |
+| **Control Flow** | Brighter/lighter version of keyword color. Must remain in the same hue family. Always italic. |
 | **Strings** | Green family is near-universal convention (sage, forest, lime, electric). Stay in green hues. |
 | **Functions** | High-readability color, often blue or cyan. Must contrast clearly with keywords. |
 | **Numbers** | Warm accent (orange, amber, peach) or a hue distinct from strings and keywords. |
 | **Properties** | Distinct from both foreground/variables and functions. Pink, red, copper, or teal work well. |
-| **Parameters** | Warm amber/gold tones work across all temperatures. Must differ from properties and foreground. Only distinct in ++ tier. |
+| **Parameters** | Warm amber/gold tones work across all temperatures. Must differ from properties and foreground. |
 | **Classes** | Teal/cyan family is conventional. Serves as the "anchor" type color. |
-| **Structs** | Related to but lighter/greener than class color. Only distinct in ++ tier. |
-| **Interfaces** | Lavender/purple family to contrast with teal classes. Only distinct in ++ tier. |
-| **Enums** | Must contrast with other type colors AND keywords (≥45° hue gap from keywords — pink/rose enums collide with pink/purple keywords). Blue, indigo, or amber work well. Only distinct in ++ tier. |
+| **Structs** | Related to but lighter/greener than class color. |
+| **Interfaces** | Lavender/purple family to contrast with teal classes. |
+| **Enums** | Must contrast with other type colors AND keywords (≥45° hue gap from keywords — pink/rose enums collide with pink/purple keywords). Blue, indigo, or amber work well. |
 | **Comments** | Muted gray matching the background temperature. Should be clearly de-emphasized. |
 | **Doc Comments** | Dimmed below regular comments so documentation recedes behind code. Temperature-tinted gray matching the theme's comment hue family. Must be distinct from regular comments but never compete with syntax. |
 | **Accent** | Usually matches function or keyword color. Used for links, focus borders, buttons. |
@@ -390,10 +390,10 @@ Clone the `colors` section from the closest existing Apex theme, then:
 7. Set `editorBracketHighlight.foreground1` through `foreground6` — follow the **Bracket Pair Colorization Rules** below
 
 ### Step 6: Build tokenColors and semanticTokenColors
-1. Clone from the closest existing Apex theme at the same tier
+1. Clone from the closest existing Apex theme
 2. Replace every hex value with the corresponding role from your palette table
 3. Do NOT change scope selectors, font styles, or structural patterns — only colors
-4. Follow the tier specification (base/+/++) from the section below
+4. Follow the ++ specification from the section below
 
 ### Palette Documentation
 After creating a new variant, add its palette table to this file following the existing format:
@@ -402,147 +402,26 @@ After creating a new variant, add its palette table to this file following the e
 - For achromatic themes, include saturation percentages
 - For inspired themes, note which source theme influenced each color
 
-## C# Semantic Depth Tiers — Base / + / ++
+## C# Semantic Depth — ++ Specification
 
-> *The tier system applies to **original (Apex) themes only**. Ported themes follow the source IDE's semantic model, not our tier system. See [Ported Theme Primacy Rule](#color-sources--accuracy).*
+> *This specification applies to **original (Apex) themes only**. Ported themes follow the source IDE's semantic model. See [Ported Theme Primacy Rule](#color-sources--accuracy).*
 
-The Apex family supports three depth tiers controlling how many distinct semantic tokens are used. Each tier builds on the previous. When creating a new theme or converting between tiers, use this reference.
+Every Apex theme uses the **++ (maximum)** C# semantic depth: every type category gets its own color, properties and parameters are distinct from variables, control flow keywords are a brighter italic shade, and static/readonly members are italic. The former base and + tiers are retired and must not be created.
 
-### Tier Overview
+| Aspect | ++ behavior |
+|--------|-------------|
+| Type colors | class ≠ struct ≠ interface ≠ enum ≠ typeParameter (5 distinct) |
+| Property vs variable | Properties get a unique color |
+| Parameter vs variable | Parameters get a unique color |
+| Enum members | Number color + italic |
+| Control flow keywords | Brighter shade + italic |
+| Static modifiers | Italic on all: property, variable, function, method |
+| Variable.readonly | Italic |
+| Events | Explicit type color entry |
 
-| Aspect | Base (minimal) | + (moderate) | ++ (maximum) |
-|--------|----------------|--------------|--------------|
-| Type colors | 1 color for all types | class ≠ interface | class ≠ struct ≠ interface ≠ enum ≠ typeParameter (5 distinct) |
-| Property vs variable | Same color (foreground) | Properties get a unique color | Properties get a unique color |
-| Parameter vs variable | Same color (foreground) | Same color (foreground) | Parameters get a unique color |
-| Enum members | Same as constants | Same as enum type | Number color + italic |
-| Control flow keywords | Same as keywords | Brighter shade + italic | Brighter shade + italic |
-| Static modifiers | No italic | Italic on properties and methods | Italic on all: property, variable, function, method |
-| Variable.readonly | No italic | No italic | Italic |
-| Events | Same as type color | Same as type color | Explicit type color entry |
-| Ideal audience | Users who prefer simplicity | C# devs wanting key distinctions | C# devs wanting maximum information density |
+### Full `semanticTokenColors` Pattern
 
-### Base (Minimal) — Scope Reduction Guide
-
-When creating a **base** theme from a ++ theme, make these changes to `semanticTokenColors`:
-
-```jsonc
-"semanticTokenColors": {
-    // Types — single color for all
-    "type": "{CLASS_COLOR}",
-    "class": "{CLASS_COLOR}",
-    "struct": "{CLASS_COLOR}",          // ← same as class (was unique in ++)
-    "interface": "{CLASS_COLOR}",       // ← same as class (was unique in ++)
-    "enum": "{CLASS_COLOR}",            // ← same as class (was unique in ++)
-    "typeParameter": "{CLASS_COLOR}",   // ← same as class (was unique in ++)
-    "namespace": "{NAMESPACE_COLOR}",
-    // Functions
-    "function": "{FUNCTION_COLOR}",
-    "method": "{FUNCTION_COLOR}",
-    "function.declaration": "{FUNCTION_COLOR}",
-    "method.declaration": "{FUNCTION_COLOR}",
-    // Properties — same as foreground (no distinction)
-    "property": "{FOREGROUND}",         // ← same as variables (was unique in ++)
-    // Variables — all the same
-    "variable": "{FOREGROUND}",
-    "parameter": "{FOREGROUND}",        // ← same as variables (was unique in ++)
-    // Enum Members — same as constants, no italic
-    "enumMember": "{NUMBER_COLOR}",     // ← no italic, no enum color
-    // Events — same as type
-    "event": "{CLASS_COLOR}",
-    // Keywords — no control flow distinction
-    "keyword": "{KEYWORD_COLOR}",
-    // ← REMOVE keyword.controlFlow (no distinction)
-    "operator": "{OPERATOR_COLOR}",
-    "newOperator": "{KEYWORD_COLOR}",
-    // Strings / Numbers
-    "string": "{STRING_COLOR}",
-    "number": "{NUMBER_COLOR}",
-    // Other
-    "regexp": "{REGEXP_COLOR}",
-    "decorator": "{DECORATOR_COLOR}",
-    "comment": "{COMMENT_COLOR}"
-    // ← REMOVE all .static entries (no italic modifiers)
-    // ← REMOVE variable.readonly (no italic)
-    // ← REMOVE stringLiteral, numberLiteral, customLiteral (unnecessary aliases)
-    // ← REMOVE macro, label (keep simple)
-}
-```
-
-Also in `tokenColors`:
-- **Remove** the separate `keyword.control.conditional` / `keyword.control.flow` / `keyword.control.loop` / `keyword.control.trycatch` rule (merge into main keyword rule)
-- **Change** all type scopes (`entity.name.type.class`, `.struct`, `.interface`, `.enum`) to use the same single color
-
-### + (Moderate) — Scope Reduction Guide
-
-When creating a **+** theme from a ++ theme, make these changes:
-
-```jsonc
-"semanticTokenColors": {
-    // Types — class ≠ interface, but struct/enum share class color
-    "type": "{CLASS_COLOR}",
-    "class": "{CLASS_COLOR}",
-    "struct": "{CLASS_COLOR}",          // ← same as class (was unique in ++)
-    "interface": "{INTERFACE_COLOR}",   // ← keeps distinct color from ++
-    "enum": "{CLASS_COLOR}",            // ← same as class (was unique in ++)
-    "typeParameter": "{CLASS_COLOR}",   // ← same as class (was unique in ++)
-    "namespace": "{NAMESPACE_COLOR}",
-    // Functions
-    "function": "{FUNCTION_COLOR}",
-    "method": "{FUNCTION_COLOR}",
-    "function.declaration": "{FUNCTION_COLOR}",
-    "method.declaration": "{FUNCTION_COLOR}",
-    // Properties — distinct from variables (keeps ++ behavior)
-    "property": "{PROPERTY_COLOR}",
-    "property.static": {
-        "foreground": "{PROPERTY_COLOR}",
-        "fontStyle": "italic"           // ← static italic retained for properties
-    },
-    // Variables — parameters same as variables (unlike ++)
-    "variable": "{FOREGROUND}",
-    "parameter": "{FOREGROUND}",        // ← same as variables (was unique in ++)
-    // ← REMOVE variable.readonly (no italic)
-    // ← REMOVE variable.static (no italic)
-    // Enum Members — same as enum type, no italic
-    "enumMember": "{CLASS_COLOR}",      // ← no italic, uses class/type color
-    // Events — same as type
-    "event": "{CLASS_COLOR}",
-    // Keywords — control flow gets distinction (keeps ++ behavior)
-    "keyword": "{KEYWORD_COLOR}",
-    "keyword.controlFlow": {
-        "foreground": "{CONTROL_FLOW_COLOR}",
-        "fontStyle": "italic"
-    },
-    "operator": "{OPERATOR_COLOR}",
-    "newOperator": "{KEYWORD_COLOR}",
-    // Strings / Numbers
-    "string": "{STRING_COLOR}",
-    "number": "{NUMBER_COLOR}",
-    // Other
-    "regexp": "{REGEXP_COLOR}",
-    "decorator": "{DECORATOR_COLOR}",
-    "comment": "{COMMENT_COLOR}",
-    // Static — only properties and methods get italic
-    "function.static": {
-        "foreground": "{FUNCTION_COLOR}",
-        "fontStyle": "italic"
-    },
-    "method.static": {
-        "foreground": "{FUNCTION_COLOR}",
-        "fontStyle": "italic"
-    }
-    // ← REMOVE stringLiteral, numberLiteral, customLiteral
-    // ← REMOVE macro, label
-}
-```
-
-Also in `tokenColors`:
-- **Keep** the separate control flow keyword rule (italic + brighter shade)
-- **Change** type scopes: `entity.name.type.struct` and `.enum` share the class color; `.interface` stays distinct
-
-### ++ (Maximum) — Full Specification
-
-The ++ tier is what all current Apex themes implement. The full `semanticTokenColors` pattern:
+Every Apex theme implements this full pattern:
 
 ```jsonc
 "semanticTokenColors": {
@@ -607,39 +486,12 @@ The ++ tier is what all current Apex themes implement. The full `semanticTokenCo
 }
 ```
 
-### Quick Reference: What Changes Between Tiers
-
-| Token | Base | + | ++ |
-|-------|------|---|-----|
-| `struct` | = class | = class | **unique color** |
-| `interface` | = class | **unique color** | **unique color** |
-| `enum` | = class | = class | **unique color** |
-| `typeParameter` | = class | = class | **unique color** |
-| `property` | = foreground | **unique color** | **unique color** |
-| `parameter` | = foreground | = foreground | **unique color** |
-| `enumMember` | = number | = class | **number color + italic** |
-| `keyword.controlFlow` | = keyword | **brighter + italic** | **brighter + italic** |
-| `variable.readonly` | normal | normal | **italic** |
-| `variable.static` | normal | normal | **italic** |
-| `property.static` | normal | **italic** | **italic** |
-| `function.static` | normal | **italic** | **italic** |
-| `method.static` | normal | **italic** | **italic** |
-| `stringLiteral` etc. | omitted | omitted | **included** |
-| `macro`, `label` | omitted | omitted | **included** |
-
-### File Naming by Tier
-| Tier | Label suffix | File suffix | Example |
-|------|-------------|-------------|---------|
-| Base | (none) | `-color-theme.json` | `apex-ember-color-theme.json` |
-| + | `+` | `-p-color-theme.json` | `apex-ember-p-color-theme.json` |
-| ++ | `++` | `-pp-color-theme.json` | `apex-ember-pp-color-theme.json` |
-
-### Design Principles Across All Tiers
-Regardless of C# depth tier, every Apex theme must:
-1. Follow the variant's color palette (backgrounds, foreground, accent, comment color stay the same across tiers)
+### Design Principles
+Every Apex theme must:
+1. Follow the variant's color palette (backgrounds, foreground, accent, comment color)
 2. Maintain the variant's color temperature (warm/cool/neutral/vibrant/achromatic)
-3. Use the same workbench `colors` section — tier only affects `tokenColors` and `semanticTokenColors`
-4. Keep `semanticHighlighting: true` in all tiers (even base uses some semantic tokens)
+3. Implement the full ++ `semanticTokenColors` pattern above
+4. Keep `semanticHighlighting: true`
 
 ## Conventions & Rules
 
