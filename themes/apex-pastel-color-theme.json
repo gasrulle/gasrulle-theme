@@ -568,7 +568,7 @@
                 "entity.name.type.type-parameter"
             ],
             "settings": {
-                "foreground": "#B1B5C4"
+                "foreground": "#B6B3C3"
             }
         },
         // ── Variables / Parameters ───────────────────────────────
@@ -1142,6 +1142,46 @@
                 "foreground": "#CCE2A9"
             }
         },
+        // ── Language Layer: Rust, Go, Java (TextMate) ──
+        {
+            "scope": [
+                "entity.name.type.lifetime.rust",
+                "punctuation.definition.lifetime.rust",
+                "storage.modifier.lifetime.rust"
+            ],
+            "settings": {
+                "foreground": "#B6B3C3",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.placeholder.go",
+                "meta.interpolation.rust",
+                "punctuation.definition.interpolation.rust",
+                "punctuation.section.embedded.rust"
+            ],
+            "settings": {
+                "foreground": "#FDDBB5"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.key.java"
+            ],
+            "settings": {
+                "foreground": "#CCE2A9"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.enum.java"
+            ],
+            "settings": {
+                "foreground": "#FDDBB5",
+                "fontStyle": "italic"
+            }
+        },
         // ── Invalid ─────────────────────────────────────────────
         {
             "scope": [
@@ -1175,7 +1215,7 @@
         "struct": "#A1D3BB",
         "interface": "#E4ABD4",
         "enum": "#CCC4F5",
-        "typeParameter": "#B1B5C4",
+        "typeParameter": "#B6B3C3",
         // ── Namespace — muted, navigational not semantic ──
         "namespace": "#A79696",
         // ── Functions / Methods — pastel lilac (LOW luminance band) ──
@@ -1312,6 +1352,57 @@
             "foreground": "#BCADE9",
             "fontStyle": "italic"
         },
-        "module": "#A79696"
+        "module": "#A79696",
+        // ── Language Layer: Rust (rust-analyzer), Go (gopls), Java (redhat.java) ──
+        "lifetime": {
+            "foreground": "#B6B3C3",
+            "fontStyle": "italic"
+        },
+        "selfKeyword": {
+            "foreground": "#FDDBB5",
+            "fontStyle": "italic"
+        },
+        "selfTypeKeyword": "#D7B77D",
+        "builtinType": "#6FC2D2",
+        "boolean:rust": {
+            "foreground": "#FDDBB5",
+            "fontStyle": "italic"
+        },
+        "const:rust": {
+            "foreground": "#CBC8CA",
+            "fontStyle": "italic"
+        },
+        "static:rust": {
+            "foreground": "#CBC8CA",
+            "fontStyle": "italic"
+        },
+        "attribute:rust": "#CCE2A9",
+        "macro:rust": "#BCADE9",
+        "macroBang": "#BCADE9",
+        "formatSpecifier": "#FDDBB5",
+        "escapeSequence": "#FDDBB5",
+        "union": "#A1D3BB",
+        "*.mutable": {
+            "fontStyle": "underline"
+        },
+        "type.struct:go": "#A1D3BB",
+        "type.interface:go": "#E4ABD4",
+        "type.defaultLibrary:go": "#6FC2D2",
+        "type.defaultLibrary.interface:go": "#6FC2D2",
+        "parameter.receiver:go": {
+            "foreground": "#FDDBB5",
+            "fontStyle": "italic"
+        },
+        "string.format:go": "#FDDBB5",
+        "variable.defaultLibrary:go": {
+            "foreground": "#FDDBB5",
+            "fontStyle": "italic"
+        },
+        "variable.readonly.defaultLibrary:go": {
+            "foreground": "#FDDBB5",
+            "fontStyle": "italic"
+        },
+        "annotation:java": "#CCE2A9",
+        "annotationMember:java": "#CCE2A9"
     }
 }

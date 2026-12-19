@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- **Apex Language Layer, phase 2: Rust, Go and Java**. Rust (rust-analyzer): lifetimes in the type-parameter color (italic), `self` like `this`, `Self` as a type, built-in types (`u32`, `str`) in the keyword color, `true`/`false` as constants, `const`/`static` italic, attributes in the decorator color, macros in the function color, format specifiers and escapes in the escape color, `union` as a struct, and `mut` bindings underlined (rust-analyzer's convention). Go (gopls): struct and interface types in their own colors, built-in types in the keyword color, receivers like `self`, `%v` verbs in the escape color, `true`/`false`/`nil`/`iota` as constants. Java: annotations in the decorator color, annotation arguments in the parameter color, enum constants italic. Matching TextMate rules for when the language server is off. No new palette colors.
+- **Apex Language Layer tests**: the whole Language Layer mapping (phase 1 and 2) now lives in `design/apex/rules.json` → `languageLayer`. `npm test` fails an Apex theme that lacks an entry or colors it differently from its role, and checks six new side-by-side pairs (type parameter/keyword, function/string, number/class, control flow/number, decorator/keyword, decorator/class). `npm run sync` adds missing Language Layer entries to a theme file.
 - **Rider Dark** and **Rider Light**: Rider's own default color schemes, ported from the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) (Rider 2025.3). Syntax from `RiderDark.xml` / `RiderLight.xml`, including Rider's C# keys (structs, enums and delegates in their own color, type parameters, namespaces, events, extension methods), and window colors from the Rider Night / Rider Day New UI themes.
 - **Rider Islands Dark**: Rider's default scheme for the Islands UI (`RiderIslandsDark.xml`, Rider Dark on `#191A1C`) with the window colors of IntelliJ's Islands Dark theme (`ManyIslandsDark.theme.json`).
 - Fidelity audit: `JetBrains/rider-theme-pack` and `intellij-community` branch `253` pinned as sources; the audit resolves UI themes whose `parentTheme` names a theme id (`ExperimentalDark`), source files split across two repositories, and scheme values written with a `#`.
@@ -12,6 +14,7 @@
 - README: recommended font settings for the Apex themes.
 
 ### Changed
+- **Apex Neon**: control flow `#F8A5D4` → `#FEA6CC` and **Apex Pastel**: type parameters `#B1B5C4` → `#B6B3C3`, small shifts (ΔEok 1.6 and 0.8) so `return true` and Rust `&'a mut` pass the new side-by-side checks.
 - **Breaking: the Apex themes drop the "++" suffix**. Every Apex theme has the maximum C# depth now, so the suffix no longer told them apart from anything. If you use one of them, VS Code falls back to its default theme after the update; pick the new name under **Preferences: Color Theme**.
   - Gasrulle - Apex Ember++ → **Gasrulle - Apex Ember**
   - Gasrulle - Apex Frost++ → **Gasrulle - Apex Frost**

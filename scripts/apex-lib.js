@@ -184,8 +184,43 @@ function flatten(t) {
     return out;
 }
 
+// ── Language Layer (rules.json → languageLayer) ──────────────────────────────
+/** Hex a Language Layer role resolves to: a syntax or comment token, or "attribute" (= parameter). null = style-only entry. */
+function roleColor(t, role) {
+    if (role === null) return null;
+    if (role === "attribute") return norm(t.syntax.parameter);
+    if (role in t.syntax) return norm(t.syntax[role]);
+    if (role in t.comments) return norm(t.comments[role]);
+    throw new Error(`languageLayer: unknown role "${role}"`);
+}
+/** The rule VS Code applies for an exact scope: the last tokenColors rule that lists it. */
+function textmateRule(theme, scope) {
+    let hit = null;
+    for (const r of theme.tokenColors) if ([].concat(r.scope || []).includes(scope)) hit = r;
+    return hit;
+}
+/** Language Layer entries the theme lacks or colors differently from the tokens. */
+function languageLayerIssues(theme, t, LL) {
+    const issues = [];
+    for (const [key, role] of Object.entries(LL.semantic)) {
+        const want = roleColor(t, role), v = theme.semanticTokenColors[key];
+        if (v === undefined) { issues.push({ kind: "semantic", key, role, missing: true }); continue; }
+        const have = typeof v === "string" ? v : v.foreground;
+        if (want && (!have || norm(have) !== want)) issues.push({ kind: "semantic", key, role, have: have && norm(have), want });
+    }
+    for (const entry of LL.textmate) {
+        const want = roleColor(t, entry.role);
+        for (const scope of entry.scopes) {
+            const r = textmateRule(theme, scope);
+            if (!r) issues.push({ kind: "textmate", key: scope, role: entry.role, entry, missing: true });
+            else if (norm(r.settings.foreground || "#") !== want) issues.push({ kind: "textmate", key: scope, role: entry.role, have: r.settings.foreground && norm(r.settings.foreground), want });
+        }
+    }
+    return issues;
+}
+
 module.exports = {
     ROOT, DESIGN_DIR, norm, hexToRgb, wcag, apca, oklab, oklch, deltaE, cvdDeltaE, hueDiff, CVD, simulate,
     parseJsonc, readJsonc, loadRules, rulesFor, blend, loadTokenFiles, extractTokens, flatten,
-    SYNTAX_KEYS, COMMENT_KEYS, CORE, SECONDARY,
+    SYNTAX_KEYS, COMMENT_KEYS, CORE, SECONDARY, roleColor, textmateRule, languageLayerIssues,
 };

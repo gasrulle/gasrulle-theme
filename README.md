@@ -95,7 +95,7 @@ An original "golden standard" dark theme synthesized from the best elements of t
 
 All six use **maximum C# semantic depth** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
-Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#.
+Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#. Rust, Go and Java are covered too: Rust lifetimes, `self`, built-in types, macros, format specifiers and underlined `mut` bindings; Go struct and interface types, receivers, built-ins and `%v` verbs; Java annotations and their arguments.
 
 Every Apex palette is checked automatically against the **Apex Design Standard**: perceptual (APCA) text contrast with a ceiling against glare, a saturation ceiling for dark backgrounds, minimum perceptual color distance between token types, separation from plain text under red-green color-blindness simulation, and readable text on selections. Details are in [CLAUDE.md](CLAUDE.md#apex-design-system).
 
@@ -253,7 +253,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Foreground | `#D5D6DE` | 80 | Near-white |
 | Variables | `#D5D6DE` | 80 | Same as foreground |
 | Keywords | `#FF93C6` | 61 | Hot pink (signature) |
-| Control Flow | `#F8A5D4` | 66 | Lighter pink, italic |
+| Control Flow | `#FEA6CC` | 67 | Lighter pink, italic |
 | Strings | `#CEF09F` | 89 | Pale yellow-green |
 | Functions | `#59DE7A` | 70 | Neon green |
 | Numbers | `#D3A0FF` | 61 | Vivid purple; also enum members, italic |
@@ -321,7 +321,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Structs | `#A1D3BB` | 71 | Pastel jade |
 | Interfaces | `#E4ABD4` | 65 | Pastel orchid |
 | Enums | `#CCC4F5` | 72 | Pastel periwinkle |
-| Type Parameters | `#B1B5C4` | 61 | Pastel slate |
+| Type Parameters | `#B6B3C3` | 60 | Pastel slate |
 | Tags | `#EAA3A3` | 61 | Pastel coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
 | Attributes | `#CCE2A9` | 82 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
 | Comments | `#898587` | 36 | Near-achromatic warm gray |

@@ -1129,6 +1129,46 @@
                 "foreground": "#C0B683"
             }
         },
+        // ── Language Layer: Rust, Go, Java (TextMate) ──
+        {
+            "scope": [
+                "entity.name.type.lifetime.rust",
+                "punctuation.definition.lifetime.rust",
+                "storage.modifier.lifetime.rust"
+            ],
+            "settings": {
+                "foreground": "#9AF4F3",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.placeholder.go",
+                "meta.interpolation.rust",
+                "punctuation.definition.interpolation.rust",
+                "punctuation.section.embedded.rust"
+            ],
+            "settings": {
+                "foreground": "#F3A951"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.key.java"
+            ],
+            "settings": {
+                "foreground": "#C0B683"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.enum.java"
+            ],
+            "settings": {
+                "foreground": "#F3A951",
+                "fontStyle": "italic"
+            }
+        },
         // ── Invalid ─────────────────────────────────────────────
         {
             "scope": [
@@ -1289,6 +1329,57 @@
             "foreground": "#6CDAFF",
             "fontStyle": "italic"
         },
-        "module": "#9097C6"
+        "module": "#9097C6",
+        // ── Language Layer: Rust (rust-analyzer), Go (gopls), Java (redhat.java) ──
+        "lifetime": {
+            "foreground": "#9AF4F3",
+            "fontStyle": "italic"
+        },
+        "selfKeyword": {
+            "foreground": "#F3A951",
+            "fontStyle": "italic"
+        },
+        "selfTypeKeyword": "#00C7CC",
+        "builtinType": "#A1B5E5",
+        "boolean:rust": {
+            "foreground": "#F3A951",
+            "fontStyle": "italic"
+        },
+        "const:rust": {
+            "foreground": "#DADEEC",
+            "fontStyle": "italic"
+        },
+        "static:rust": {
+            "foreground": "#DADEEC",
+            "fontStyle": "italic"
+        },
+        "attribute:rust": "#C0B683",
+        "macro:rust": "#6CDAFF",
+        "macroBang": "#6CDAFF",
+        "formatSpecifier": "#F3A951",
+        "escapeSequence": "#F3A951",
+        "union": "#80CB93",
+        "*.mutable": {
+            "fontStyle": "underline"
+        },
+        "type.struct:go": "#80CB93",
+        "type.interface:go": "#DB9EF8",
+        "type.defaultLibrary:go": "#A1B5E5",
+        "type.defaultLibrary.interface:go": "#A1B5E5",
+        "parameter.receiver:go": {
+            "foreground": "#F3A951",
+            "fontStyle": "italic"
+        },
+        "string.format:go": "#F3A951",
+        "variable.defaultLibrary:go": {
+            "foreground": "#F3A951",
+            "fontStyle": "italic"
+        },
+        "variable.readonly.defaultLibrary:go": {
+            "foreground": "#F3A951",
+            "fontStyle": "italic"
+        },
+        "annotation:java": "#C0B683",
+        "annotationMember:java": "#C0B683"
     }
 }

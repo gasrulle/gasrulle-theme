@@ -210,8 +210,185 @@
             "editor.findMatchBorder": 45
         }
     },
+    "languageLayer": {
+        "$comment": "Language Layer: language-specific semantic tokens and TextMate scopes, each mapped to an existing palette role (a syntax token, a comment token, or \"attribute\" = the parameter color). npm test fails a theme that lacks an entry or colors it differently; npm run sync adds missing entries. Font styles for these keys live in fontStyle. Sources: CLAUDE.md > Language Layer.",
+        "semantic": {
+            "variable.defaultLibrary": "class",
+            "variable.readonly.defaultLibrary": "class",
+            "component": "class",
+            "selfParameter": "number",
+            "clsParameter": "number",
+            "magicFunction": "function",
+            "module": "namespace",
+            "lifetime": "typeParameter",
+            "selfKeyword": "number",
+            "selfTypeKeyword": "class",
+            "builtinType": "keyword",
+            "boolean:rust": "number",
+            "const:rust": "variable",
+            "static:rust": "variable",
+            "attribute:rust": "decorator",
+            "macro:rust": "function",
+            "macroBang": "function",
+            "formatSpecifier": "number",
+            "escapeSequence": "number",
+            "union": "struct",
+            "*.mutable": null,
+            "type.struct:go": "struct",
+            "type.interface:go": "interface",
+            "type.defaultLibrary:go": "keyword",
+            "type.defaultLibrary.interface:go": "keyword",
+            "parameter.receiver:go": "number",
+            "string.format:go": "number",
+            "variable.defaultLibrary:go": "number",
+            "variable.readonly.defaultLibrary:go": "number",
+            "annotation:java": "decorator",
+            "annotationMember:java": "parameter"
+        },
+        "$semantic": "null = style only (no color): *.mutable is underlined, rust-analyzer's own convention for mutable bindings.",
+        "textmate": [
+            {
+                "scopes": [
+                    "entity.name.tag",
+                    "punctuation.definition.tag"
+                ],
+                "role": "tag"
+            },
+            {
+                "scopes": [
+                    "entity.name.tag.css"
+                ],
+                "role": "tag"
+            },
+            {
+                "scopes": [
+                    "entity.other.attribute-name"
+                ],
+                "role": "attribute"
+            },
+            {
+                "scopes": [
+                    "entity.other.attribute-name.class.css",
+                    "entity.other.attribute-name.id.css"
+                ],
+                "role": "attribute"
+            },
+            {
+                "scopes": [
+                    "support.class.component"
+                ],
+                "role": "class"
+            },
+            {
+                "scopes": [
+                    "constant.character.entity",
+                    "punctuation.definition.entity"
+                ],
+                "role": "number"
+            },
+            {
+                "scopes": [
+                    "meta.tag.metadata.doctype entity.name.tag",
+                    "meta.tag.metadata.doctype entity.other.attribute-name",
+                    "meta.tag.metadata.doctype punctuation.definition.tag"
+                ],
+                "role": "operator"
+            },
+            {
+                "scopes": [
+                    "punctuation.attribute-shorthand.bind.html.vue",
+                    "punctuation.attribute-shorthand.event.html.vue",
+                    "punctuation.attribute-shorthand.slot.html.vue",
+                    "punctuation.definition.interpolation.begin.html.vue",
+                    "punctuation.definition.interpolation.end.html.vue"
+                ],
+                "role": "keyword"
+            },
+            {
+                "scopes": [
+                    "entity.other.attribute-name.pseudo-class.css",
+                    "entity.other.attribute-name.pseudo-element.css"
+                ],
+                "role": "keyword"
+            },
+            {
+                "scopes": [
+                    "entity.name.tag.nesting.css",
+                    "entity.name.tag.reference.scss"
+                ],
+                "role": "keyword"
+            },
+            {
+                "scopes": [
+                    "entity.other.keyframe-offset.css",
+                    "entity.other.keyframe-offset.percentage.css"
+                ],
+                "role": "number"
+            },
+            {
+                "scopes": [
+                    "punctuation.definition.variable.less",
+                    "variable.interpolation.scss",
+                    "variable.other.readwrite.less",
+                    "variable.scss"
+                ],
+                "role": "property"
+            },
+            {
+                "scopes": [
+                    "constant.character.format.placeholder.other.python",
+                    "storage.type.format.python"
+                ],
+                "role": "number"
+            },
+            {
+                "scopes": [
+                    "string.quoted.docstring.multi.python",
+                    "string.quoted.docstring.raw.multi.python",
+                    "string.quoted.docstring.raw.single.python",
+                    "string.quoted.docstring.single.python"
+                ],
+                "role": "docBody"
+            },
+            {
+                "scopes": [
+                    "variable.parameter.function-call.python"
+                ],
+                "role": "parameter"
+            },
+            {
+                "scopes": [
+                    "entity.name.type.lifetime.rust",
+                    "punctuation.definition.lifetime.rust",
+                    "storage.modifier.lifetime.rust"
+                ],
+                "role": "typeParameter"
+            },
+            {
+                "scopes": [
+                    "constant.other.placeholder.go",
+                    "meta.interpolation.rust",
+                    "punctuation.definition.interpolation.rust",
+                    "punctuation.section.embedded.rust"
+                ],
+                "role": "number"
+            },
+            {
+                "scopes": [
+                    "constant.other.key.java"
+                ],
+                "role": "parameter"
+            },
+            {
+                "scopes": [
+                    "constant.other.enum.java"
+                ],
+                "role": "number"
+            }
+        ]
+    },
     "fontStyle": {
-        "$comment": "Every bold or italic an Apex theme may use; anything else fails. Italic marks a modifier or prose (control flow, static, C# readonly, enum members, constants, self/cls, dunder methods, CSS pseudo-classes, comments, docs), never a whole token category of code. Bold only on declarations in low-chroma themes. An empty string is an explicit upright override. textmate entries are keyed by the rule's first scope.",
+        "$comment": "Every bold or italic an Apex theme may use; anything else fails. Italic marks a modifier or prose (control flow, static, C# readonly, enum members, constants, self/cls/receivers, Rust lifetimes, consts and statics, dunder methods, CSS pseudo-classes, comments, docs), never a whole token category of code. Bold only on declarations in low-chroma themes. Underline only on Rust mutable bindings (*.mutable), rust-analyzer's own convention. An empty string is an explicit upright override. textmate entries are keyed by the rule's first scope.",
         "semantic": {
             "property.static": "italic",
             "variable.readonly": "",
@@ -227,7 +404,16 @@
             "variable.readonly.defaultLibrary": "",
             "selfParameter": "italic",
             "clsParameter": "italic",
-            "magicFunction": "italic"
+            "magicFunction": "italic",
+            "lifetime": "italic",
+            "selfKeyword": "italic",
+            "boolean:rust": "italic",
+            "const:rust": "italic",
+            "static:rust": "italic",
+            "*.mutable": "underline",
+            "parameter.receiver:go": "italic",
+            "variable.defaultLibrary:go": "italic",
+            "variable.readonly.defaultLibrary:go": "italic"
         },
         "semanticLowChroma": {
             "function.declaration": "bold",
@@ -247,7 +433,9 @@
             "variable.parameter.function.language.special.self.python": "italic",
             "entity.other.attribute-name.pseudo-class.css": "italic",
             "string.quoted.docstring.multi.python": "italic",
-            "invalid.deprecated": "strikethrough"
+            "invalid.deprecated": "strikethrough",
+            "entity.name.type.lifetime.rust": "italic",
+            "constant.other.enum.java": "italic"
         }
     },
     "profiles": {

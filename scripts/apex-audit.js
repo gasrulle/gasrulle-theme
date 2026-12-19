@@ -8,7 +8,7 @@
  *                 for a light theme): APCA text contrast and halation ceiling, OKLCH chroma ceiling,
  *                 OKLab distinctness, color-vision-deficiency separation, selection, overlays
  *                 (diff, find, highlights, merge, also stacked over the selection), brackets,
- *                 surfaces, font styles, C# depth spec.
+ *                 surfaces, font styles, C# depth spec, Language Layer coverage.
  *
  * Usage:  node scripts/apex-audit.js [token-file ...]
  * Exit code 1 when anything fails. Development tooling only; not shipped in the VSIX.
@@ -29,6 +29,14 @@ const ADJACENT = [
     // string or keyword-value (number color: `display: block`), Python `self.name` / `self.run()`
     // (self uses the number color), escapes and f-string placeholders (number color) inside strings.
     ["property", "string"], ["property", "number"], ["number", "string"], ["number", "function"],
+    // Constants (number color) after control flow: `return true`, `return nil`, `return None`.
+    ["controlFlow", "number"],
+    // Language Layer phase 2. Rust: lifetimes (type parameter color) after `&` and before `mut`/types
+    // (`&'a mut T`), `println!("…")` (macro = function color, then a string), `self.name` (number color).
+    // Go: receivers (number color) before their type (`func (s *Server)`). Java: annotations
+    // (decorator color) before keywords and types (`@Override public`, `@NotNull String`).
+    ["typeParameter", "keyword"], ["function", "string"], ["number", "class"],
+    ["decorator", "keyword"], ["decorator", "class"],
 ];
 // Highlighted roles that must stand apart from plain identifier text (variable),
 // also for readers with red-green color vision deficiency.
@@ -185,6 +193,7 @@ function auditTokens(t, theme, baseRules) {
         if (theme.semanticHighlighting !== true) fail("semanticHighlighting must be true");
         if ("comment" in theme.semanticTokenColors) fail('semanticTokenColors must not contain a flat "comment" entry');
         fails.push(...auditFontStyles(theme, rules.fontStyle, lowChroma));
+        fails.push(...auditLanguageLayer(theme, t, rules.languageLayer));
         fails.push(...auditOverlays(theme, rules, t));
     }
     return fails;
@@ -210,6 +219,17 @@ function auditFontStyles(theme, F, lowChroma) {
         if (F.textmate[k] !== tmHave[k])
             fails.push(`tokenColors "${k}": fontStyle ${JSON.stringify(tmHave[k] ?? null)}, spec says ${JSON.stringify(F.textmate[k] ?? null)}`);
     return fails;
+}
+
+/*
+ * Language Layer: every language-specific semantic token and TextMate scope in rules.json →
+ * languageLayer is present and carries its role's color (npm run sync adds missing entries).
+ */
+function auditLanguageLayer(theme, t, LL) {
+    if (!LL) return [];
+    return L.languageLayerIssues(theme, t, LL).map((i) => i.missing
+        ? `Language Layer: ${i.kind === "semantic" ? "semanticTokenColors" : "tokenColors scope"} "${i.key}" is missing (role ${i.role}; run npm run sync)`
+        : `Language Layer: ${i.kind === "semantic" ? "semanticTokenColors" : "tokenColors scope"} "${i.key}" is ${i.have ?? "uncolored"}, role ${i.role} is ${i.want}`);
 }
 
 /*
@@ -311,4 +331,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { auditTokens, auditFontStyles, auditOverlays, checkFidelity, ADJACENT, VS_PLAIN, DISTINCT };
+module.exports = { auditTokens, auditFontStyles, auditLanguageLayer, auditOverlays, checkFidelity, ADJACENT, VS_PLAIN, DISTINCT };

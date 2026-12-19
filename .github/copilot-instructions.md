@@ -69,7 +69,7 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 2. **Design the palette**: For new Apex variants, copy the closest token file in `design/apex/` to `design/apex/{variant}.json`, point its `theme` at the new theme file, and design the palette there following **Creating a New Apex Palette**. For ported themes, extract colors from official sources and add a fidelity config in `design/ported/` (see **Ported Theme Fidelity**).
 3. **Apply colors**: For Apex themes run `npm run sync`, which replaces the cloned theme's colors with the new tokens everywhere in the file. For ported themes replace the hex values by hand. Do not remove or reorder existing scopes — only change color values.
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
-5. **Apply the C# depth specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**).
+5. **Apply the C# depth specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**; `npm run sync` adds any that are missing).
 6. **Validate**: Run `npm test` (Apex themes must pass every rule, ported themes must match their sources) and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
 7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`.github/copilot-instructions.md`), and `CLAUDE.md` with the new theme's file listing. For Apex themes add an `<!-- apex-palette:{variant} -->` / `<!-- /apex-palette:{variant} -->` marker pair where the palette table goes and run `npm run docs`.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
@@ -353,7 +353,7 @@ Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chr
 | Foreground | `#D5D6DE` | 80 | Near-white |
 | Variables | `#D5D6DE` | 80 | Same as foreground |
 | Keywords | `#FF93C6` | 61 | Hot pink (signature) |
-| Control Flow | `#F8A5D4` | 66 | Lighter pink, italic |
+| Control Flow | `#FEA6CC` | 67 | Lighter pink, italic |
 | Strings | `#CEF09F` | 89 | Pale yellow-green |
 | Functions | `#59DE7A` | 70 | Neon green |
 | Numbers | `#D3A0FF` | 61 | Vivid purple; also enum members, italic |
@@ -423,7 +423,7 @@ Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma
 | Structs | `#A1D3BB` | 71 | Pastel jade |
 | Interfaces | `#E4ABD4` | 65 | Pastel orchid |
 | Enums | `#CCC4F5` | 72 | Pastel periwinkle |
-| Type Parameters | `#B1B5C4` | 61 | Pastel slate |
+| Type Parameters | `#B6B3C3` | 60 | Pastel slate |
 | Tags | `#EAA3A3` | 61 | Pastel coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
 | Attributes | `#CCE2A9` | 82 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
 | Comments | `#898587` | 36 | Near-achromatic warm gray |
@@ -611,7 +611,7 @@ Every Apex theme must:
 
 The C# depth spec covers C#. Most of it already carries over to other languages, because TypeScript/JavaScript, Python (Pylance), Java, Go, Rust and Vue emit the same standard semantic token types (class, interface, enum, parameter, property, variable, function, method). The Language Layer adds what those language servers emit beyond the standard set, and TextMate rules for languages that have no semantic tokens (HTML, CSS/SCSS/Less, JSX markup, Vue templates).
 
-Every color in the layer **reuses an existing palette role**. The only roles added for it are **Tags** and **Attributes**, documented in each Apex palette table.
+Every color in the layer **reuses an existing palette role**. The only roles added for it are **Tags** and **Attributes**, documented in each Apex palette table. Phase 2 adds no new roles.
 
 ### Phase 1 coverage: JS/TS, React, Vue, HTML, CSS/SCSS/Less, Python
 
@@ -660,8 +660,55 @@ Every color in the layer **reuses an existing palette role**. The only roles add
 - **Tags** are a core role: APCA Lc 60–90, ΔEok ≥ 8 from every core role, ≥ 10 from attributes, keywords and classes (adjacent in `<div class=…>`, `return <div>`, `<Component>` next to `<div>`), and ≥ 12 / CVD ≥ 5 from plain text. Sharing the regexp color is allowed (they never sit side by side).
 - **Other Language Layer neighbors** are held to the side-by-side ΔEok (≥ 10, Pastel ≥ 8): property ↔ string (JSON `"key": "value"`, JS object keys, CSS `content: "…"`), property ↔ number (CSS values such as `display: block` use the number color, Python `self.name`), number ↔ string (escapes and f-string placeholders inside strings), number ↔ function (`self.run()`).
 
+### Source of truth and tests
+The full mapping, phase 1 and phase 2, lives in `design/apex/rules.json` → `languageLayer`: each semantic key and each TextMate scope names the palette role it uses (`"attribute"` = the parameter color, `null` = style only). `npm test` fails an Apex theme that lacks an entry or colors it differently from its role, and checks the font style of every entry against `rules.json` → `fontStyle`. `npm run sync` adds any missing entry to a theme file, colored from its tokens, so a new Apex theme gets the whole layer in one step. Because every entry reuses a role, the role's own rules (contrast, chroma, distinctness, color vision) already cover the color; the language-specific neighbors are added to the side-by-side pairs in `scripts/apex-audit.js`.
+
+### Phase 2 coverage: Rust, Go, Java
+
+Token names come from each language server's own manifest or source: rust-analyzer `editors/code/package.json` (`semanticTokenTypes`, `semanticTokenModifiers`, `semanticTokenScopes`), gopls `gopls/doc/features/passive.md` and `gopls/internal/protocol/semtok/semtok.go`, and the Java extension's `package.json`. TextMate scopes come from the Rust, Go and Java grammars that ship with VS Code. Entries that only matter in one language carry a `:rust`, `:go` or `:java` selector so other language servers are not affected.
+
+**`semanticTokenColors`**:
+
+| Key | Role | Why |
+|-----|------|-----|
+| `lifetime` | Type parameters, italic | `'a` is a generic parameter. rust-analyzer gives it no fallback. |
+| `selfKeyword` | Numbers, italic | Same as `this`/`self` in every other language. Its fallback, `keyword`, would make it keyword-colored. |
+| `selfTypeKeyword` | Classes | `Self` is a type. |
+| `builtinType` | Keywords | `u32`, `str`, `bool` look like C#'s `int`/`string` and match the TextMate primitive rule. Its fallback, `type`, would make them class-colored. |
+| `boolean:rust` | Numbers, italic | `true`/`false` match `constant.language` in every language. Its fallback is `keyword`. |
+| `const:rust`, `static:rust` | Variables, italic | Like C# `const` (readonly) and `static`. |
+| `attribute:rust` | Decorators | `#[derive(…)]`, `#[test]`. Built-in attributes and derives inherit it. |
+| `macro:rust`, `macroBang` | Functions | `println!(…)` is called like a function. The `!` keeps the name's color instead of the punctuation color. |
+| `formatSpecifier`, `escapeSequence` | Numbers | `{}`/`{:?}` and `\n` use the escape color, like Python f-string placeholders. |
+| `union` | Structs | A union is a struct-like type. |
+| `*.mutable` | (style only) underline | rust-analyzer's own convention for `mut` bindings. |
+| `type.struct:go`, `type.interface:go` | Structs, Interfaces | gopls marks each type name with the kind of its underlying type, so Go gets the C# depth type colors. |
+| `type.defaultLibrary:go`, `type.defaultLibrary.interface:go` | Keywords | `int`, `string`, `error`. The second key breaks the tie for `error`. |
+| `parameter.receiver:go` | Numbers, italic | The receiver `s` in `func (s *Server)` is Go's `self`. |
+| `string.format:go` | Numbers | `%v`, `%d` verbs in format strings. |
+| `variable.defaultLibrary:go`, `variable.readonly.defaultLibrary:go` | Numbers, italic | `true`, `false`, `nil`, `iota` are constants. Without these keys the phase 1 built-in rule would make them class-colored. |
+| `annotation:java` | Decorators | `@Override`. Its fallback, `type`, would make it class-colored. |
+| `annotationMember:java` | Parameters | `value` in `@Mapping(value = "/x")` is a named argument, like Python keyword arguments. |
+
+Java `modifier`, `record` and `recordComponent` fall back to keyword, class and parameter, which is already right.
+
+**TextMate `tokenColors`** (shown before semantic tokens load, and when a language server is off):
+
+| Construct | Scopes | Role |
+|-----------|--------|------|
+| Rust lifetimes | `entity.name.type.lifetime.rust`, `punctuation.definition.lifetime.rust`, `storage.modifier.lifetime.rust` | Type parameters, italic |
+| Format placeholders | `constant.other.placeholder.go`, `meta.interpolation.rust`, `punctuation.definition.interpolation.rust`, `punctuation.section.embedded.rust` | Numbers |
+| Java annotation arguments | `constant.other.key.java` | Parameters |
+| Java enum constants | `constant.other.enum.java` | Numbers, italic |
+
+Rust attributes (`meta.attribute`), macros (`entity.name.function.macro.rust`), primitives (`storage.type`), `self` and booleans are already covered by the general rules.
+
+**New side-by-side pairs** (ΔEok ≥ 10, Pastel ≥ 8): type parameter ↔ keyword (`&'a mut T`), function ↔ string (`println!("…")`), number ↔ class (`func (s *Server)`), control flow ↔ number (`return true`, `return nil`), decorator ↔ keyword (`@Override public`), decorator ↔ class (`@NotNull String`). Two palettes moved slightly to meet them: Neon control flow `#F8A5D4` → `#FEA6CC` (ΔEok 1.6) and Pastel type parameters `#B1B5C4` → `#B6B3C3` (ΔEok 0.8).
+
+Note: gopls sends semantic tokens only when `"gopls": { "ui.semanticTokens": true }` is set. Without that setting, Go uses the TextMate rules.
+
 ### Later phases (not yet implemented)
-- **Phase 2**: rust-analyzer (`lifetime`, `selfKeyword`, `builtinType`, `formatSpecifier`, `macro`, `*.mutable`), Go and Java extras, Dockerfile and SQL TextMate scopes.
+- **Dockerfile and SQL** TextMate scopes.
 - **Phase 3**: JetBrains ports, using only keys from the official scheme files (`expUI_darkScheme.xml` `HTML_*`, `CSS.*`, `JS.*`, `XML_*`, `MARKDOWN_*`, and `python/python-syntax/resources/colorSchemes/Python*.xml`). Visual Studio ports get nothing unless an official source turns up.
 
 
@@ -780,7 +827,7 @@ APCA ties contrast to size and weight. Its lookup table (`fontMatrixAscend` in a
 What follows for Apex:
 - **Weight**: at a 14px editor font and weight 400, APCA asks for more contrast than dark mode can give before halation. Code is read token by token, not as fluent prose, so tokens use APCA's content level (Lc 60) and plain text 65–85. The user's font settings still matter: weight 500 or a 15–16px font buys about one APCA level, and thin weights (300 and below) need 1.5–2× the size at the same contrast. The README recommends weight 400–500 and no "Light" font variants.
 - **Bold** is a marker, not a readability fix. Paterson & Tinker (1940, 200 readers) found no reading-speed difference between bold and regular; Sheedy et al. (2005) measured a modest 1–10% legibility gain. Apex uses bold only on Markdown bold/headings and, in low-chroma themes, on function and method declarations (landmarks where hue alone cannot separate them).
-- **Italic** reads slower than roman in Tinker & Paterson's studies, who advise it for emphasis on short runs, not long passages. Fonts without an italic face get a synthesized slant from VS Code, which distorts letter shapes. Apex keeps italic as a modifier on short tokens (control flow, static, C# readonly, enum members, constants, `self`/`cls`, dunder methods, CSS pseudo-classes) and on comments and docs, where it marks prose that is skimmed rather than read as code. Comments are the one place italics run long; that is a deliberate trade, and the README recommends a font with a true italic (Cascadia Code, JetBrains Mono, Fira Code has none).
+- **Italic** reads slower than roman in Tinker & Paterson's studies, who advise it for emphasis on short runs, not long passages. Fonts without an italic face get a synthesized slant from VS Code, which distorts letter shapes. Apex keeps italic as a modifier on short tokens (control flow, static, C# readonly, enum members, constants, `self`/`cls`/Go receivers, Rust lifetimes, consts and statics, dunder methods, CSS pseudo-classes). The one underline is rust-analyzer's own marker for mutable bindings (`*.mutable`) and on comments and docs, where it marks prose that is skimmed rather than read as code. Comments are the one place italics run long; that is a deliberate trade, and the README recommends a font with a true italic (Cascadia Code, JetBrains Mono, Fira Code has none).
 - `rules.json` → `fontStyle` lists every bold and italic an Apex theme may use (semantic tokens by key, TextMate rules by first scope). A new one fails the audit until it is added there on purpose.
 
 #### Light themes

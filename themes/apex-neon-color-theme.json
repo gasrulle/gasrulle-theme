@@ -267,7 +267,7 @@
         "terminal.ansiBrightGreen": "#77F8A6",
         "terminal.ansiBrightYellow": "#f5fca0",
         "terminal.ansiBrightBlue": "#C2AED4",
-        "terminal.ansiBrightMagenta": "#F8A5D4",
+        "terminal.ansiBrightMagenta": "#FEA6CC",
         "terminal.ansiBrightCyan": "#9DF4F4",
         "terminal.ansiBrightWhite": "#ffffff",
         "terminal.selectionBackground": "#40416B",
@@ -420,7 +420,7 @@
                 "keyword.control.trycatch"
             ],
             "settings": {
-                "foreground": "#F8A5D4",
+                "foreground": "#FEA6CC",
                 "fontStyle": "italic"
             }
         },
@@ -1128,6 +1128,46 @@
                 "foreground": "#FCC978"
             }
         },
+        // ── Language Layer: Rust, Go, Java (TextMate) ──
+        {
+            "scope": [
+                "entity.name.type.lifetime.rust",
+                "punctuation.definition.lifetime.rust",
+                "storage.modifier.lifetime.rust"
+            ],
+            "settings": {
+                "foreground": "#9DF4F4",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.placeholder.go",
+                "meta.interpolation.rust",
+                "punctuation.definition.interpolation.rust",
+                "punctuation.section.embedded.rust"
+            ],
+            "settings": {
+                "foreground": "#D3A0FF"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.key.java"
+            ],
+            "settings": {
+                "foreground": "#FCC978"
+            }
+        },
+        {
+            "scope": [
+                "constant.other.enum.java"
+            ],
+            "settings": {
+                "foreground": "#D3A0FF",
+                "fontStyle": "italic"
+            }
+        },
         // ── Invalid ─────────────────────────────────────────────
         {
             "scope": [
@@ -1197,12 +1237,12 @@
         // ── Keywords — hot pink ──
         "keyword": "#FF93C6",
         "keyword.controlFlow": {
-            "foreground": "#F8A5D4",
+            "foreground": "#FEA6CC",
             "fontStyle": "italic"
         },
         // ── C# custom: Roslyn emits controlKeyword as a separate token type ──
         "controlKeyword": {
-            "foreground": "#F8A5D4",
+            "foreground": "#FEA6CC",
             "fontStyle": "italic"
         },
         // ── Operators ──
@@ -1288,6 +1328,57 @@
             "foreground": "#59DE7A",
             "fontStyle": "italic"
         },
-        "module": "#9096CD"
+        "module": "#9096CD",
+        // ── Language Layer: Rust (rust-analyzer), Go (gopls), Java (redhat.java) ──
+        "lifetime": {
+            "foreground": "#9DF4F4",
+            "fontStyle": "italic"
+        },
+        "selfKeyword": {
+            "foreground": "#D3A0FF",
+            "fontStyle": "italic"
+        },
+        "selfTypeKeyword": "#69CDE1",
+        "builtinType": "#FF93C6",
+        "boolean:rust": {
+            "foreground": "#D3A0FF",
+            "fontStyle": "italic"
+        },
+        "const:rust": {
+            "foreground": "#D5D6DE",
+            "fontStyle": "italic"
+        },
+        "static:rust": {
+            "foreground": "#D5D6DE",
+            "fontStyle": "italic"
+        },
+        "attribute:rust": "#FCC978",
+        "macro:rust": "#59DE7A",
+        "macroBang": "#59DE7A",
+        "formatSpecifier": "#D3A0FF",
+        "escapeSequence": "#D3A0FF",
+        "union": "#77F8A6",
+        "*.mutable": {
+            "fontStyle": "underline"
+        },
+        "type.struct:go": "#77F8A6",
+        "type.interface:go": "#C2AED4",
+        "type.defaultLibrary:go": "#FF93C6",
+        "type.defaultLibrary.interface:go": "#FF93C6",
+        "parameter.receiver:go": {
+            "foreground": "#D3A0FF",
+            "fontStyle": "italic"
+        },
+        "string.format:go": "#D3A0FF",
+        "variable.defaultLibrary:go": {
+            "foreground": "#D3A0FF",
+            "fontStyle": "italic"
+        },
+        "variable.readonly.defaultLibrary:go": {
+            "foreground": "#D3A0FF",
+            "fontStyle": "italic"
+        },
+        "annotation:java": "#FCC978",
+        "annotationMember:java": "#FCC978"
     }
 }
