@@ -8,7 +8,7 @@
     "surfaces": {
         "editor": "#1A1D30",
         "sidebar": "#22243A",
-        "selection": "#334E9E",
+        "selection": "#2A4186",
         "selectionForeground": "#DADEEC"
     },
     "ui": {

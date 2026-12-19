@@ -8,7 +8,7 @@
     "surfaces": {
         "editor": "#1B1E25",
         "sidebar": "#22252E",
-        "selection": "#445277",
+        "selection": "#384464",
         "selectionForeground": "#D1D8E5"
     },
     "ui": {
@@ -22,8 +22,8 @@
         "controlFlow": "#E3A9F7",
         "string": "#A3C480",
         "function": "#4FBFFF",
-        "number": "#DCAD6D",
-        "property": "#FF9A87",
+        "number": "#E2AA65",
+        "property": "#FF979D",
         "parameter": "#F5CA80",
         "class": "#8ABFBB",
         "struct": "#43CC88",
@@ -35,7 +35,7 @@
         "operator": "#939AA8",
         "punctuation": "#939AA8",
         "decorator": "#F5CA80",
-        "regexp": "#FF9A87"
+        "regexp": "#FF979D"
     },
     "comments": {
         "comment": "#7E8695",

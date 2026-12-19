@@ -13,10 +13,11 @@
         "editor.selectionBackground": "#424242",
         "editor.selectionHighlightBackground": "#6FC2D230",
         "editor.inactiveSelectionBackground": "#42424266",
-        "editor.wordHighlightBackground": "#6FC2D248",
-        "editor.wordHighlightStrongBackground": "#6FC2D248",
-        "editor.findMatchBackground": "#97C09460",
-        "editor.findMatchHighlightBackground": "#97C09440",
+        "editor.wordHighlightBackground": "#6FC2D23C",
+        "editor.wordHighlightStrongBackground": "#6FC2D23C",
+        "editor.findMatchBackground": "#97C0943D",
+        "editor.findMatchBorder": "#97C094",
+        "editor.findMatchHighlightBackground": "#97C0942E",
         "editor.findRangeHighlightBackground": "#22222266",
         "editor.hoverHighlightBackground": "#6FC2D220",
         "editor.rangeHighlightBackground": "#161616CC",
@@ -181,16 +182,18 @@
         "peekViewTitleDescription.foreground": "#898587",
         "peekViewTitleLabel.foreground": "#CBC8CA",
         // ── Merge Conflicts ─────────────────────────────────────
-        "merge.currentHeaderBackground": "#97C09466",
-        "merge.currentContentBackground": "#97C09450",
-        "merge.incomingHeaderBackground": "#6FC2D266",
-        "merge.incomingContentBackground": "#6FC2D250",
+        "merge.currentHeaderBackground": "#97C09450",
+        "merge.currentContentBackground": "#97C0943D",
+        "merge.incomingHeaderBackground": "#BCADE948",
+        "merge.incomingContentBackground": "#BCADE922",
         "merge.border": "#1F1F1F",
         "editorOverviewRuler.currentContentForeground": "#97C094",
         "editorOverviewRuler.incomingContentForeground": "#6FC2D2",
         // ── Diff Editor ─────────────────────────────────────────
-        "diffEditor.insertedTextBackground": "#97C09428",
-        "diffEditor.removedTextBackground": "#EAA3A328",
+        "diffEditor.insertedTextBackground": "#97C0941C",
+        "diffEditor.removedLineBackground": "#B715322C",
+        "diffEditor.insertedLineBackground": "#97C09424",
+        "diffEditor.removedTextBackground": "#B7153230",
         "diffEditor.diagonalFill": "#303030",
         // ── Breadcrumbs ─────────────────────────────────────────
         "breadcrumb.foreground": "#898587",
@@ -217,12 +220,12 @@
         "chat.requestBubbleBackground": "#3D393BCC",
         "chat.requestBubbleHoverBackground": "#474245D9",
         "chat.checkpointSeparator": "#494446",
-        "chat.slashCommandForeground": "#FFDBC2",
-        "chat.avatarForeground": "#FFDBC2",
-        "chat.editedFileForeground": "#FFDBC2",
+        "chat.slashCommandForeground": "#FDDBB5",
+        "chat.avatarForeground": "#FDDBB5",
+        "chat.editedFileForeground": "#FDDBB5",
         "chat.linesAddedForeground": "#97C094CC",
         "chat.linesRemovedForeground": "#EAA3A3CC",
-        "chat.thinkingShimmer": "#FFDBC255",
+        "chat.thinkingShimmer": "#FDDBB555",
         // ── Widgets (Find, Suggestions, Hover) ──────────────────
         "editorWidget.background": "#272727",
         "editorWidget.border": "#303030",
@@ -317,9 +320,9 @@
         "textLink.foreground": "#6FC2D2",
         "textLink.activeForeground": "#A0CDD2",
         "textBlockQuote.background": "#272727",
-        "textBlockQuote.border": "#FFDBC2",
+        "textBlockQuote.border": "#FDDBB5",
         "textCodeBlock.background": "#303030",
-        "textPreformat.foreground": "#FFDBC2",
+        "textPreformat.foreground": "#FDDBB5",
         "textSeparator.foreground": "#564F52",
         "list.deemphasizedForeground": "#AAA1A4",
         // ── Inlay Hints ──────────────────────────────────────────
@@ -336,7 +339,7 @@
         "editorStickyScrollHover.background": "#242424",
         "editor.foldBackground": "#22222230",
         "editorGutter.foldingControlForeground": "#898587",
-        "editorOverviewRuler.findMatchForeground": "#FFDBC280",
+        "editorOverviewRuler.findMatchForeground": "#FDDBB580",
         "progressBar.background": "#6FC2D2",
         "editorLightBulb.foreground": "#D8C890",
         "editorLightBulbAutoFix.foreground": "#6FC2D2",
@@ -482,7 +485,7 @@
                 "string.template punctuation.definition.template-expression"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // ── Numbers ─────────────────────────────────────────────
@@ -497,7 +500,7 @@
                 "constant.numeric.octal"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // ── Constants ───────────────────────────────────────────
@@ -514,7 +517,7 @@
                 "variable.language.this"
             ],
             "settings": {
-                "foreground": "#FFDBC2",
+                "foreground": "#FDDBB5",
                 "fontStyle": "italic"
             }
         },
@@ -602,7 +605,7 @@
                 "variable.other.enummember"
             ],
             "settings": {
-                "foreground": "#FFDBC2",
+                "foreground": "#FDDBB5",
                 "fontStyle": "italic"
             }
         },
@@ -706,7 +709,7 @@
                 "support.constant.property-value.css"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         {
@@ -722,7 +725,7 @@
                 "keyword.other.unit.css"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         {
@@ -768,7 +771,7 @@
                 "markup.bold"
             ],
             "settings": {
-                "foreground": "#FFDBC2",
+                "foreground": "#FDDBB5",
                 "fontStyle": "bold"
             }
         },
@@ -874,7 +877,7 @@
                 "punctuation.definition.group.regexp"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // ── C# Specific ─────────────────────────────────────────
@@ -911,7 +914,7 @@
                 "meta.preprocessor.numeric"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         {
@@ -954,7 +957,7 @@
                 "variable.parameter.function.language.special.self.python"
             ],
             "settings": {
-                "foreground": "#FFDBC2",
+                "foreground": "#FDDBB5",
                 "fontStyle": "italic"
             }
         },
@@ -1037,7 +1040,7 @@
                 "punctuation.definition.entity"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // HTML: doctype recedes to the operator color
@@ -1092,7 +1095,7 @@
                 "entity.other.keyframe-offset.percentage.css"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // SCSS/Less: variables match CSS custom properties (property color)
@@ -1114,7 +1117,7 @@
                 "storage.type.format.python"
             ],
             "settings": {
-                "foreground": "#FFDBC2"
+                "foreground": "#FDDBB5"
             }
         },
         // Python: docstrings use the doc comment color, italic
@@ -1210,7 +1213,7 @@
         "parameter": "#CCE2A9",
         // ── Enum Members — salmon italic (constant-like) ──
         "enumMember": {
-            "foreground": "#FFDBC2",
+            "foreground": "#FDDBB5",
             "fontStyle": "italic"
         },
         // ── Events — amber, distinct from properties ──
@@ -1238,12 +1241,12 @@
         "stringVerbatim": "#97C094",
         // ── C# custom: escape characters — keyword color ──
         "stringEscapeCharacter": "#6FC2D2",
-        "number": "#FFDBC2",
-        "numberLiteral": "#FFDBC2",
+        "number": "#FDDBB5",
+        "numberLiteral": "#FDDBB5",
         // ── Other ──
         "regexp": "#EAA3A3",
         "decorator": "#CCE2A9",
-        "customLiteral": "#FFDBC2",
+        "customLiteral": "#FDDBB5",
         "macro": "#CCE2A9",
         "label": "#A89CA0",
         // ── C# custom: preprocessor ──
@@ -1298,11 +1301,11 @@
         "component": "#D7B77D",
         // Python (Pylance): self/cls match this/self, dunder methods italic, modules as namespaces
         "selfParameter": {
-            "foreground": "#FFDBC2",
+            "foreground": "#FDDBB5",
             "fontStyle": "italic"
         },
         "clsParameter": {
-            "foreground": "#FFDBC2",
+            "foreground": "#FDDBB5",
             "fontStyle": "italic"
         },
         "magicFunction": {

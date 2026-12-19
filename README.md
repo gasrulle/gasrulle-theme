@@ -129,6 +129,12 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 - Properties in bright salmon, warm and clearly visible
 - Pure gray comments — achromatic scaffolding for measured syntax
 
+### Tested for readability
+Every Apex theme is checked by an automated test suite before release: contrast of every code color (APCA, the contrast method planned for WCAG 3), color differences between tokens that sit side by side, separation for red-green color-blind readers, and every highlight VS Code draws under your code. That includes the awkward cases: selecting text inside a git diff or a search result still keeps your code and comments readable, and added and removed diff lines stay apart for color-blind readers too.
+
+### Recommended font settings
+The Apex themes are tuned for a 14–16px editor font at regular or medium weight (`"editor.fontWeight": "400"` or `"500"`). Thin and "Light" font weights need noticeably more contrast to read comfortably, so avoid them. Comments, doc comments and a few modifiers (control flow, static members) are italic: a font with a real italic face, such as Cascadia Code or JetBrains Mono, reads better than one VS Code has to slant itself.
+
 ## Color Palette Comparison
 
 ### Ported Themes
@@ -156,7 +162,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 |------|-----|---------|-------|
 | Editor BG | `#1B1C2E` | — | Warm purple-tinted dark |
 | Sidebar BG | `#222238` | — | Raised warm surface |
-| Selection | `#524892` | — | Muted violet, hue-matched to the background |
+| Selection | `#453C7C` | — | Muted violet, hue-matched to the background |
 | Foreground | `#D6DDEF` | 84 | Cool off-white, the brightest text so plain identifiers stand apart from tokens |
 | Variables | `#D6DDEF` | 84 | Same as foreground (Night Owl: data = white) |
 | Keywords | `#D69EFF` | 60 | Catppuccin mauve (signature) |
@@ -185,7 +191,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 |------|-----|---------|-------|
 | Editor BG | `#1A1D30` | — | Cool blue-tinted dark |
 | Sidebar BG | `#22243A` | — | Raised frost surface |
-| Selection | `#334E9E` | — | Deep azure, hue-matched to the background |
+| Selection | `#2A4186` | — | Deep azure, hue-matched to the background |
 | Foreground | `#BABECE` | 66 | Cool silver (UI and plain text) |
 | Variables | `#DADEEC` | 85 | Frosted near-white, brighter than foreground |
 | Keywords | `#A1B5E5` | 61 | Frosted azure (signature) |
@@ -214,15 +220,15 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 |------|-----|---------|-------|
 | Editor BG | `#1B1E25` | — | Neutral dark gray |
 | Sidebar BG | `#22252E` | — | Raised neutral surface |
-| Selection | `#445277` | — | Slate blue |
+| Selection | `#384464` | — | Slate blue |
 | Foreground | `#D1D8E5` | 81 | Neutral near-white |
 | Variables | `#D1D8E5` | 81 | Same as foreground |
 | Keywords | `#E598FA` | 61 | One Dark purple, lifted for contrast (signature) |
 | Control Flow | `#E3A9F7` | 66 | Lighter purple, italic |
 | Strings | `#A3C480` | 63 | One Dark green |
 | Functions | `#4FBFFF` | 61 | One Dark blue |
-| Numbers | `#DCAD6D` | 61 | One Dark orange; also enum members, italic |
-| Properties | `#FF9A87` | 61 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
+| Numbers | `#E2AA65` | 60 | One Dark orange; also enum members, italic |
+| Properties | `#FF979D` | 60 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
 | Parameters | `#F5CA80` | 76 | Golden yellow |
 | Classes | `#8ABFBB` | 61 | Muted cyan-teal |
 | Structs | `#43CC88` | 61 | Jade green |
@@ -243,7 +249,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 |------|-----|---------|-------|
 | Editor BG | `#1B1B34` | — | Deep neon-dark |
 | Sidebar BG | `#23234B` | — | Raised dark purple |
-| Selection | `#4C4E7F` | — | Indigo |
+| Selection | `#40416B` | — | Indigo |
 | Foreground | `#D5D6DE` | 80 | Near-white |
 | Variables | `#D5D6DE` | 80 | Same as foreground |
 | Keywords | `#FF93C6` | 61 | Hot pink (signature) |
@@ -279,7 +285,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Control Flow | `#FAA7BF` | 66 | Lighter rose, italic |
 | Strings | `#B1EB88` | 83 | Spring green |
 | Functions | `#67CDFB` | 68 | Steel blue |
-| Numbers | `#E4BD73` | 68 | Warm sand-gold; also enum members, italic |
+| Numbers | `#E1C46C` | 70 | Warm sand-gold; also enum members, italic |
 | Properties | `#FF9C6A` | 61 | Salmon-coral |
 | Parameters | `#A6C68C` | 64 | Eucalyptus sage (shared with decorators) |
 | Classes | `#5EF4FE` | 86 | Bright turquoise |
@@ -308,7 +314,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Control Flow | `#8DE4F2` | 80 | Lighter teal, italic |
 | Strings | `#97C094` | 61 | Pastel sage |
 | Functions | `#BCADE9` | 61 | Pastel lilac |
-| Numbers | `#FFDBC2` | 87 | Pastel peach; also enum members, italic |
+| Numbers | `#FDDBB5` | 86 | Pastel peach; also enum members, italic |
 | Properties | `#FFD5EC` | 86 | Pastel rose |
 | Parameters | `#CCE2A9` | 82 | Pastel chartreuse |
 | Classes | `#D7B77D` | 64 | Pastel amber |

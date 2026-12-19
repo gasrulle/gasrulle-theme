@@ -4,9 +4,11 @@
  *
  * For every token file in design/apex/:
  *   1. Fidelity — the theme file implements exactly the tokens (run `npm run sync` to fix).
- *   2. Rules    — the tokens meet design/apex/rules.json: APCA text contrast and halation
- *                 ceiling, OKLCH chroma ceiling, OKLab distinctness, color-vision-deficiency
- *                 separation, selection visibility/readability, brackets, surfaces, ++ spec.
+ *   2. Rules    — the tokens meet design/apex/rules.json (the dark rules, or rules.profiles.light
+ *                 for a light theme): APCA text contrast and halation ceiling, OKLCH chroma ceiling,
+ *                 OKLab distinctness, color-vision-deficiency separation, selection, overlays
+ *                 (diff, find, highlights, merge, also stacked over the selection), brackets,
+ *                 surfaces, font styles, ++ spec.
  *
  * Usage:  node scripts/apex-audit.js [token-file ...]
  * Exit code 1 when anything fails. Development tooling only; not shipped in the VSIX.
@@ -23,6 +25,10 @@ const ADJACENT = [
     ["function", "property"], ["enum", "number"], ["interface", "class"], ["typeParameter", "class"],
     ["controlFlow", "function"], ["parameter", "string"], ["tag", "parameter"], ["tag", "keyword"],
     ["tag", "class"],
+    // Language Layer neighbors: JSON/JS keys and CSS property names (property) next to their
+    // string or keyword-value (number color: `display: block`), Python `self.name` / `self.run()`
+    // (self uses the number color), escapes and f-string placeholders (number color) inside strings.
+    ["property", "string"], ["property", "number"], ["number", "string"], ["number", "function"],
 ];
 // Highlighted roles that must stand apart from plain identifier text (variable),
 // also for readers with red-green color vision deficiency.
@@ -53,9 +59,11 @@ const UI_SECONDARY_PAIRS = [
 const SELECTION_FG = ["list.activeSelectionForeground", "list.focusForeground", "quickInputList.focusForeground",
     "peekViewResult.selectionForeground", "editorSuggestWidget.selectedForeground"];
 
-function auditTokens(t, theme, rules) {
+function auditTokens(t, theme, baseRules) {
     const fails = [];
     const fail = (msg) => fails.push(msg);
+    const type = t.type || (theme && theme.type) || "dark", light = type === "light";
+    const rules = L.rulesFor(baseRules, type);
     const S = t.syntax, C = t.comments, bg = t.surfaces.editor, sel = t.surfaces.selection;
     const A = rules.apca;
     const lc = (hex, on = bg) => L.apca(hex, on);
@@ -107,7 +115,10 @@ function auditTokens(t, theme, rules) {
     }
     const [kL, , kH] = L.oklch(S.keyword), [cfL, , cfH] = L.oklch(S.controlFlow);
     if (L.hueDiff(kH, cfH) > rules.controlFlow.maxHueShift) fail(`controlFlow: hue ${L.hueDiff(kH, cfH).toFixed(0)}° away from keyword (max ${rules.controlFlow.maxHueShift}°)`);
-    if (cfL - kL < rules.controlFlow.minLightnessGain - 0.0005) fail(`controlFlow: not lighter than keyword (ΔL ${(cfL - kL).toFixed(3)})`);
+    // Control flow carries more contrast than keywords: lighter on a dark theme, darker on a light one.
+    const cfGain = light ? kL - cfL : cfL - kL;
+    if (cfGain < rules.controlFlow.minLightnessGain - 0.0005)
+        fail(`controlFlow: not ${light ? "darker" : "lighter"} than keyword (ΔL ${cfGain.toFixed(3)}, want ≥ ${rules.controlFlow.minLightnessGain})`);
 
     // 4. Selection
     const R = rules.selection, sb = t.surfaces.sidebar;
@@ -117,8 +128,9 @@ function auditTokens(t, theme, rules) {
     for (const k of L.CORE) range(`${k} on selection`, S[k], [R.coreText, null], sel, "selection");
     range("foreground on selection", S.foreground, [R.foreground, null], sel, "selection");
     range("variable on selection", S.variable, [R.foreground, null], sel, "selection");
-    if (L.oklch(t.surfaces.selectionForeground)[0] < Math.max(L.oklch(S.foreground)[0], L.oklch(S.variable)[0]) - 0.0005)
-        fail(`selectionForeground ${t.surfaces.selectionForeground}: must be at least as light as foreground and variable`);
+    const sfL = L.oklch(t.surfaces.selectionForeground)[0], textL = [S.foreground, S.variable].map((h) => L.oklch(h)[0]);
+    if (light ? sfL > Math.min(...textL) + 0.0005 : sfL < Math.max(...textL) - 0.0005)
+        fail(`selectionForeground ${t.surfaces.selectionForeground}: must be at least as ${light ? "dark" : "light"} as foreground and variable`);
     range("selectionForeground", t.surfaces.selectionForeground, [R.selectionForeground, null], sel, "selection");
     range("comment on selection", C.comment, [R.comment, null], sel, "selection");
     range("docBody on selection", C.docBody, [R.docBody, null], sel, "selection");
@@ -141,7 +153,13 @@ function auditTokens(t, theme, rules) {
 
     // 7. Surfaces
     const lum = (h) => L.oklch(h)[0];
-    if (!(lum(t.surfaces.editor) < lum(t.surfaces.sidebar))) fail(`surfaces: sidebar ${t.surfaces.sidebar} must be lighter than editor ${t.surfaces.editor}`);
+    // Dark themes raise the sidebar above the editor; light themes set it a step darker
+    // (Light Modern, GitHub Light, Catppuccin Latte, One Light, Tokyo Night Day all do).
+    if (light ? !(lum(t.surfaces.sidebar) < lum(t.surfaces.editor)) : !(lum(t.surfaces.editor) < lum(t.surfaces.sidebar)))
+        fail(`surfaces: sidebar ${t.surfaces.sidebar} must be ${light ? "darker" : "lighter"} than editor ${t.surfaces.editor}`);
+    const eL = rules.surfaces && rules.surfaces.editorLightness;
+    if (eL && (lum(bg) < eL[0] - 0.0005 || lum(bg) > eL[1] + 0.0005))
+        fail(`surfaces: editor ${bg} has OKLCH L ${lum(bg).toFixed(3)} (want ${eL.join("–")})`);
     if (t.achromaticSurfaces)
         for (const k of ["editor", "sidebar", "selection"]) {
             const [r, g, b] = L.hexToRgb(t.surfaces[k]);
@@ -166,11 +184,92 @@ function auditTokens(t, theme, rules) {
         for (const [fg, bgk] of UI_SECONDARY_PAIRS) ui(fg, bgk, A.uiSecondaryText);
         if (theme.semanticHighlighting !== true) fail("semanticHighlighting must be true");
         if ("comment" in theme.semanticTokenColors) fail('semanticTokenColors must not contain a flat "comment" entry');
-        if (lowChroma)
-            for (const k of ["function.declaration", "method.declaration"]) {
-                const v = theme.semanticTokenColors[k];
-                if (!v || typeof v === "string" || !/bold/.test(v.fontStyle || "")) fail(`${k} must be bold in a low-chroma theme`);
-            }
+        fails.push(...auditFontStyles(theme, rules.fontStyle, lowChroma));
+        fails.push(...auditOverlays(theme, rules, t));
+    }
+    return fails;
+}
+
+/*
+ * Font styles: every bold or italic in the theme is one the spec names (rules.fontStyle),
+ * so emphasis stays a deliberate signal. Bold declarations are required in low-chroma themes.
+ */
+function auditFontStyles(theme, F, lowChroma) {
+    const fails = [];
+    const want = { ...F.semantic, ...(lowChroma ? F.semanticLowChroma : {}) };
+    const have = {};
+    for (const [k, v] of Object.entries(theme.semanticTokenColors))
+        if (v && typeof v === "object" && "fontStyle" in v) have[k] = v.fontStyle;
+    for (const k of new Set([...Object.keys(want), ...Object.keys(have)]))
+        if (want[k] !== have[k])
+            fails.push(`semanticTokenColors "${k}": fontStyle ${JSON.stringify(have[k] ?? null)}, spec says ${JSON.stringify(want[k] ?? null)}`);
+    const tmHave = {};
+    for (const r of theme.tokenColors)
+        if (r.settings && "fontStyle" in r.settings) tmHave[[].concat(r.scope || [])[0]] = r.settings.fontStyle;
+    for (const k of new Set([...Object.keys(F.textmate), ...Object.keys(tmHave)]))
+        if (F.textmate[k] !== tmHave[k])
+            fails.push(`tokenColors "${k}": fontStyle ${JSON.stringify(tmHave[k] ?? null)}, spec says ${JSON.stringify(F.textmate[k] ?? null)}`);
+    return fails;
+}
+
+/*
+ * Overlays: highlights VS Code paints under the code. Each one is composited onto what sits
+ * beneath it (VS Code draws: editor → current line → selection → decorations), then checked:
+ * visible against what is beneath, code on it still readable (the selection text rules), and
+ * the selection still visible through every decoration drawn over it.
+ */
+function auditOverlays(theme, rules, t) {
+    const fails = [];
+    const fail = (m) => fails.push(m);
+    const c = theme.colors, O = rules.overlays, R = rules.selection;
+    const bg = t.surfaces.editor, sel = t.surfaces.selection;
+    const texts = (T) => [...L.CORE.map((k) => [k, t.syntax[k], T.coreText]),
+        ["foreground", t.syntax.foreground, T.foreground], ["variable", t.syntax.variable, T.foreground],
+        ["comment", t.comments.comment, T.comment], ["docBody", t.comments.docBody, T.docBody],
+        ["docKeyword", t.comments.docKeyword, T.docKeyword]];
+    // One overlay: the selection text rules. A decoration stacked on the selection: one APCA step lower.
+    const readable = (surface, where, T = R) => {
+        for (const [n, h, min] of texts(T)) {
+            const v = L.apca(h, surface);
+            if (v < min - 0.05) fail(`${n} ${h} on ${where}: APCA Lc ${v.toFixed(1)} (want ≥ ${min})`);
+        }
+    };
+    const comp = { "editor.selectionBackground": sel };
+    const stackOn = (key, under) => {
+        const spec = O.keys[key];
+        return spec.on ? L.blend(c[key], L.blend(c[spec.on], under)) : L.blend(c[key], under);
+    };
+    for (const [key, spec] of Object.entries(O.keys)) {
+        const v = c[key];
+        if (!v || (spec.on && !c[spec.on])) { fail(`missing overlay color ${v ? spec.on : key}`); continue; }
+        if (spec.alpha !== false && !/^#[0-9a-fA-F]{8}$/.test(v)) fail(`${key} ${v}: needs an #RRGGBBAA alpha so it does not hide the selection and decorations under it`);
+        const base = spec.base ? L.norm(c[spec.base]) : bg;
+        const under = spec.on ? L.blend(c[spec.on], base) : base;
+        const s = (comp[key] = L.blend(v, under));
+        const d = L.deltaE(s, under);
+        if (d < spec.visible - 0.05) fail(`${key} ${v}: ΔEok ${d.toFixed(1)} from ${spec.on || spec.base || "the editor"} (want ≥ ${spec.visible})`);
+        if (spec.max && d > spec.max + 0.05) fail(`${key} ${v}: ΔEok ${d.toFixed(1)} from the editor (want ≤ ${spec.max}, it is on every cursor line)`);
+        readable(s, key);
+        // Decorations are drawn over the selection: selected code must stay visibly selected and readable.
+        if (spec.overSelection) {
+            const onSel = stackOn(key, sel), off = stackOn(key, bg), ds = L.deltaE(onSel, off);
+            if (ds < O.selectionThrough - 0.05) fail(`selection under ${key}: ΔEok ${ds.toFixed(1)} between selected and unselected (want ≥ ${O.selectionThrough})`);
+            readable(onSel, `selection + ${key}`, O.stackedText);
+        }
+    }
+    for (const [key, min] of Object.entries(O.borders || {})) {
+        if (!c[key]) { fail(`missing ${key}`); continue; }
+        const v = L.apca(L.blend(c[key], bg), bg);
+        if (v < min - 0.05) fail(`${key} ${c[key]}: APCA Lc ${v.toFixed(1)} on the editor (want ≥ ${min})`);
+    }
+    for (const [weak, strong] of O.weaker)
+        if (comp[weak] && comp[strong] && L.deltaE(comp[weak], bg) >= L.deltaE(comp[strong], bg))
+            fail(`${weak} must be fainter than ${strong} (ΔEok ${L.deltaE(comp[weak], bg).toFixed(1)} vs ${L.deltaE(comp[strong], bg).toFixed(1)})`);
+    for (const [a, b] of O.pairs.keys) {
+        if (!comp[a] || !comp[b]) continue;
+        const d = L.deltaE(comp[a], comp[b]), cv = L.cvdDeltaE(comp[a], comp[b]);
+        if (d < O.pairs.deltaE - 0.05) fail(`${a} / ${b}: ΔEok ${d.toFixed(1)} (want ≥ ${O.pairs.deltaE})`);
+        if (cv < O.pairs.cvd - 0.05) fail(`${a} / ${b}: CVD ΔEok ${cv.toFixed(1)} (want ≥ ${O.pairs.cvd}, red-green readers must tell them apart)`);
     }
     return fails;
 }
@@ -212,4 +311,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { auditTokens, checkFidelity, ADJACENT, VS_PLAIN, DISTINCT };
+module.exports = { auditTokens, auditFontStyles, auditOverlays, checkFidelity, ADJACENT, VS_PLAIN, DISTINCT };

@@ -26,16 +26,19 @@ Run `npm test` (Node.js only, no install). It covers, for every Apex theme:
 - **OKLCH chroma ceiling**, **OKLab ΔE distinctness** between roles and adjacent tokens, **color-vision-deficiency separation** from plain text, keyword↔property CVD separation, control-flow shade
 - **Selection**: visibility vs editor and sidebar, syntax/comments/foreground readability on the selection, all 15 selection keys in sync
 - **Brackets**: distance from every syntax color and from keywords at levels 1–3
-- Bold declarations in low-chroma themes, attributes = parameter color, `semanticHighlighting`, no flat `comment` semantic entry
+- **Overlays**: find matches, word and selection highlights, diff lines and changed words, merge blocks, bracket match, hover, inactive selection and current line — visible, code readable on them, and stacked on the selection; added vs removed and merge current vs incoming apart also for color-blind readers; current find match border
+- **Font styles**: every bold and italic is one listed in `rules.json` → `fontStyle` (bold declarations required in low-chroma themes)
+- Light themes (`"type": "light"`) are audited with `rules.json` → `profiles.light`
+- Attributes = parameter color, `semanticHighlighting`, no flat `comment` semantic entry
 - Generated palette tables in README.md / CLAUDE.md / copilot-instructions.md are current
 
 Report every line it prints under FAIL, verbatim. Do not recompute these metrics by hand and do not use the retired WCAG/HSL-hue rules.
 
-### 9. Overlay Alpha Validation
-Verify overlay/highlight colors use bright base + correct alpha from the documented alpha guidelines table. Flag any overlay using a dark/muted base color close to the editor background.
+### 9. Overlay Base Colors
+The audit checks overlay visibility and readability. By hand, check that each overlay's base is a palette color (bright on dark themes, mid-tone on light ones; diff removed lines use a deep red on purpose) and that overlays not listed in `rules.json` → `overlays` (minimap, peek results, terminal find) follow the alpha guidelines table.
 
 ### 10. Surface Hierarchy
-Verify lightness ordering: Editor BG < Sidebar BG < Input BG (the audit only checks editor < sidebar).
+Verify lightness ordering: Editor BG < Sidebar BG < Input BG on dark themes (the audit only checks editor vs sidebar; light themes put the sidebar a step darker than the editor).
 For achromatic themes (Carbon, Pastel): verify R=G=B on all background surfaces beyond editor/sidebar/selection.
 For tinted themes: verify all backgrounds share the same hue family.
 

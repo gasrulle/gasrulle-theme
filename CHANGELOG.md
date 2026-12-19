@@ -6,9 +6,16 @@
 - **Rider Dark** and **Rider Light**: Rider's own default color schemes, ported from the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) (Rider 2025.3). Syntax from `RiderDark.xml` / `RiderLight.xml`, including Rider's C# keys (structs, enums and delegates in their own color, type parameters, namespaces, events, extension methods), and window colors from the Rider Night / Rider Day New UI themes.
 - **Rider Islands Dark**: Rider's default scheme for the Islands UI (`RiderIslandsDark.xml`, Rider Dark on `#191A1C`) with the window colors of IntelliJ's Islands Dark theme (`ManyIslandsDark.theme.json`).
 - Fidelity audit: `JetBrains/rider-theme-pack` and `intellij-community` branch `253` pinned as sources; the audit resolves UI themes whose `parentTheme` names a theme id (`ExperimentalDark`), source files split across two repositories, and scheme values written with a `#`.
+- **Apex overlay tests**: the audit now checks every highlight VS Code paints under code (find matches, word and selection highlights, git diff lines and changed characters, merge conflicts, bracket match, hover, inactive selection, current line). Each must be visible, keep code readable, and keep both true when stacked on a selection (VS Code draws these highlights over the selection). Added vs removed diff lines and merge current vs incoming must stay apart for red-green color-blind readers.
+- **Apex font style rules**: every bold and italic an Apex theme uses is listed in the design rules and checked, based on reading research on italics and bold and APCA's font weight table.
+- **Apex light theme rules**: a ready light-theme profile (text contrast without the dark-mode ceiling, chroma, selection, sidebar and background lightness), calibrated on eight popular light themes, for when the first light Apex theme arrives.
+- README: recommended font settings for the Apex themes.
 
 ### Changed
 - IntelliJ theme comments no longer call JetBrains defaults "Rider" behavior.
+- **Apex: highlights fixed for selected text**. Selecting text inside a search result, word highlight, git diff or merge conflict could make comments disappear (contrast Lc 0 in Carbon++). Highlight strengths were rebalanced in all six themes, the current search match now has a border, and git diffs get their own added/removed line colors with a deep red for removed lines so added and removed stay apart for color-blind readers.
+- **Apex Ember++, Frost++, Neon++, Steel++**: selection a step darker (`#524892` → `#453C7C`, `#334E9E` → `#2A4186`, `#4C4E7F` → `#40416B`, `#445277` → `#384464`) so highlights drawn on top of it stay readable.
+- **Apex Carbon++** numbers `#E4BD73` → `#E1C46C`, **Pastel++** numbers `#FFDBC2` → `#FDDBB5`, **Steel++** numbers `#DCAD6D` → `#E2AA65` and properties `#FF9A87` → `#FF979D`: CSS values (`display: block`), JSON values, Python `self.name` and string escapes now stand apart from the colors next to them.
 
 ## [0.12.0] - 2026-12-19
 

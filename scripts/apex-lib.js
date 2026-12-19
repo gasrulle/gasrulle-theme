@@ -100,6 +100,25 @@ function parseJsonc(src) {
 }
 const readJsonc = (file) => parseJsonc(fs.readFileSync(file, "utf8"));
 const loadRules = () => readJsonc(path.join(DESIGN_DIR, "rules.json"));
+/**
+ * Rules for one theme type. rules.profiles.{type} (e.g. "light") overrides the base
+ * (dark) rules key by key, one level deep: a profile names only what differs.
+ */
+function rulesFor(rules, type) {
+    const profile = (rules.profiles || {})[type] || {};
+    const out = { ...rules };
+    for (const [k, v] of Object.entries(profile))
+        out[k] = v && typeof v === "object" && !Array.isArray(v) && !k.startsWith("$") ? { ...rules[k], ...v } : v;
+    return out;
+}
+/** Composite a #RRGGBB or #RRGGBBAA overlay onto an opaque background; returns #RRGGBB. */
+function blend(overlay, bg) {
+    let s = overlay.replace("#", "");
+    if (s.length <= 4) s = s.split("").map((ch) => ch + ch).join("");
+    if (s.length < 8) return norm("#" + s);
+    const a = parseInt(s.slice(6, 8), 16) / 255, f = hexToRgb("#" + s), b = hexToRgb(bg);
+    return "#" + f.map((v, i) => Math.round(v * a + b[i] * (1 - a)).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
 /** All token files: design/apex/*.json except rules.json, sorted by name. */
 function loadTokenFiles() {
     return fs.readdirSync(DESIGN_DIR)
@@ -167,6 +186,6 @@ function flatten(t) {
 
 module.exports = {
     ROOT, DESIGN_DIR, norm, hexToRgb, wcag, apca, oklab, oklch, deltaE, cvdDeltaE, hueDiff, CVD, simulate,
-    parseJsonc, readJsonc, loadRules, loadTokenFiles, extractTokens, flatten,
+    parseJsonc, readJsonc, loadRules, rulesFor, blend, loadTokenFiles, extractTokens, flatten,
     SYNTAX_KEYS, COMMENT_KEYS, CORE, SECONDARY,
 };

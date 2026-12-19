@@ -62,10 +62,10 @@
         "cvdKeywordProperty": 4
     },
     "selection": {
-        "$comment": "vsEditor / vsSidebar are WCAG ratios (surface vs surface). The rest are APCA |Lc| of text on the selection color.",
+        "$comment": "vsEditor / vsSidebar are WCAG ratios (surface vs surface); vsEditor tops out at 1.9 so highlights stacked on the selection keep comments readable. The rest are APCA |Lc| of text on the selection color.",
         "vsEditor": [
             1.6,
-            2.2
+            1.9
         ],
         "vsSidebar": 1.4,
         "coreText": 40,
@@ -81,9 +81,214 @@
         "vsKeywordTop3": 12
     },
     "controlFlow": {
-        "$comment": "Control flow is a brighter shade of keyword: same hue family, lighter.",
+        "$comment": "Control flow is a stronger shade of keyword: same hue family, more contrast (lighter on dark themes, darker on light themes).",
         "maxHueShift": 15,
         "minLightnessGain": 0.02
+    },
+    "overlays": {
+        "$comment": "Highlights painted under code, composited onto what is beneath them (VS Code order: editor, current line, selection, decorations). visible: min OKLab ΔE x100 from what is beneath. Code on every composite must meet the selection text rules (selection.coreText, .foreground, .comment, .docBody, .docKeyword). overSelection: decoration also checked stacked on the selection; selectionThrough: min ΔE between selected and unselected code under it. weaker: [fainter, stronger] by ΔE from the editor. pairs: overlays that must be told apart, also after CVD simulation. borders: outline keys and their min APCA Lc on the editor; the current find match is told apart from the other matches by its border, since a fill strong enough to do it would make code under it unreadable.",
+        "keys": {
+            "editor.lineHighlightBackground": {
+                "visible": 2,
+                "max": 8,
+                "alpha": false
+            },
+            "editor.inactiveSelectionBackground": {
+                "visible": 5
+            },
+            "editor.selectionHighlightBackground": {
+                "visible": 8
+            },
+            "editor.wordHighlightBackground": {
+                "visible": 12,
+                "overSelection": true
+            },
+            "editor.wordHighlightStrongBackground": {
+                "visible": 12,
+                "overSelection": true
+            },
+            "editor.findMatchBackground": {
+                "visible": 12,
+                "overSelection": true
+            },
+            "editor.findMatchHighlightBackground": {
+                "visible": 10,
+                "overSelection": true
+            },
+            "editor.hoverHighlightBackground": {
+                "visible": 4
+            },
+            "editorBracketMatch.background": {
+                "visible": 8
+            },
+            "diffEditor.insertedLineBackground": {
+                "visible": 5,
+                "overSelection": true
+            },
+            "diffEditor.removedLineBackground": {
+                "visible": 5,
+                "overSelection": true
+            },
+            "diffEditor.insertedTextBackground": {
+                "visible": 5,
+                "on": "diffEditor.insertedLineBackground",
+                "overSelection": true
+            },
+            "diffEditor.removedTextBackground": {
+                "visible": 5,
+                "on": "diffEditor.removedLineBackground",
+                "overSelection": true
+            },
+            "merge.currentContentBackground": {
+                "visible": 8,
+                "overSelection": true
+            },
+            "merge.incomingContentBackground": {
+                "visible": 8,
+                "overSelection": true
+            },
+            "merge.currentHeaderBackground": {
+                "visible": 12
+            },
+            "merge.incomingHeaderBackground": {
+                "visible": 12
+            },
+            "peekViewEditor.matchHighlightBackground": {
+                "visible": 10,
+                "base": "peekViewEditor.background"
+            }
+        },
+        "selectionThrough": 8,
+        "weaker": [
+            [
+                "editor.inactiveSelectionBackground",
+                "editor.selectionBackground"
+            ],
+            [
+                "editor.findMatchHighlightBackground",
+                "editor.findMatchBackground"
+            ],
+            [
+                "editor.selectionHighlightBackground",
+                "editor.selectionBackground"
+            ],
+            [
+                "merge.currentContentBackground",
+                "merge.currentHeaderBackground"
+            ],
+            [
+                "merge.incomingContentBackground",
+                "merge.incomingHeaderBackground"
+            ]
+        ],
+        "pairs": {
+            "keys": [
+                [
+                    "diffEditor.insertedLineBackground",
+                    "diffEditor.removedLineBackground"
+                ],
+                [
+                    "diffEditor.insertedTextBackground",
+                    "diffEditor.removedTextBackground"
+                ],
+                [
+                    "merge.currentContentBackground",
+                    "merge.incomingContentBackground"
+                ]
+            ],
+            "deltaE": 6,
+            "cvd": 3
+        },
+        "stackedText": {
+            "coreText": 35,
+            "foreground": 40,
+            "comment": 15,
+            "docBody": 12,
+            "docKeyword": 15
+        },
+        "borders": {
+            "editor.findMatchBorder": 45
+        }
+    },
+    "fontStyle": {
+        "$comment": "Every bold or italic an Apex theme may use; anything else fails. Italic marks a modifier or prose (control flow, static, C# readonly, enum members, constants, self/cls, dunder methods, CSS pseudo-classes, comments, docs), never a whole token category of code. Bold only on declarations in low-chroma themes. An empty string is an explicit upright override. textmate entries are keyed by the rule's first scope.",
+        "semantic": {
+            "property.static": "italic",
+            "variable.readonly": "",
+            "variable.readonly:csharp": "italic",
+            "variable.static": "italic",
+            "enumMember": "italic",
+            "keyword.controlFlow": "italic",
+            "controlKeyword": "italic",
+            "xmlDocCommentText": "italic",
+            "xmlDocCommentCDataSection": "italic",
+            "function.static": "italic",
+            "method.static": "italic",
+            "variable.readonly.defaultLibrary": "",
+            "selfParameter": "italic",
+            "clsParameter": "italic",
+            "magicFunction": "italic"
+        },
+        "semanticLowChroma": {
+            "function.declaration": "bold",
+            "method.declaration": "bold"
+        },
+        "textmate": {
+            "comment": "italic",
+            "comment.block.documentation": "italic",
+            "keyword.control.conditional": "italic",
+            "constant.language": "italic",
+            "variable.other.constant": "italic",
+            "markup.heading": "bold",
+            "markup.bold": "bold",
+            "markup.italic": "italic",
+            "markup.underline": "underline",
+            "markup.quote": "italic",
+            "variable.parameter.function.language.special.self.python": "italic",
+            "entity.other.attribute-name.pseudo-class.css": "italic",
+            "string.quoted.docstring.multi.python": "italic",
+            "invalid.deprecated": "strikethrough"
+        }
+    },
+    "profiles": {
+        "light": {
+            "$comment": "Overrides for light Apex themes (theme type \"light\"). APCA Lc is polarity-aware, so the text levels stay; only the dark-mode halation ceilings go. Calibrated on Light+, Light Modern, GitHub Light, Catppuccin Latte, One Light, Tokyo Night Day, Solarized Light and Quiet Light.",
+            "apca": {
+                "foreground": [
+                    75,
+                    100
+                ],
+                "core": [
+                    60,
+                    100
+                ],
+                "secondary": [
+                    45,
+                    100
+                ],
+                "activeLineNumber": [
+                    45,
+                    100
+                ]
+            },
+            "chroma": {
+                "$comment": "Material's desaturation advice is for dark surfaces; colors dark enough for Lc 60 on a light background sit at OKLCH L 0.45-0.6, where 0.16 looks muddy. Popular light themes reach 0.16-0.31.",
+                "default": 0.2
+            },
+            "selection": {
+                "vsEditor": [
+                    1.5,
+                    1.8
+                ],
+                "vsSidebar": 1.3
+            },
+            "surfaces": {
+                "editorLightness": [
+                    0.93,
+                    0.99
+                ]
+            }
+        }
     },
     "extraSyntaxColors": [
         "#808080"

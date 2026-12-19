@@ -259,7 +259,7 @@ Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), T
 |------|-----|---------|-------|
 | Editor BG | `#1B1C2E` | — | Warm purple-tinted dark |
 | Sidebar BG | `#222238` | — | Raised warm surface |
-| Selection | `#524892` | — | Muted violet, hue-matched to the background |
+| Selection | `#453C7C` | — | Muted violet, hue-matched to the background |
 | Foreground | `#D6DDEF` | 84 | Cool off-white, the brightest text so plain identifiers stand apart from tokens |
 | Variables | `#D6DDEF` | 84 | Same as foreground (Night Owl: data = white) |
 | Keywords | `#D69EFF` | 60 | Catppuccin mauve (signature) |
@@ -289,7 +289,7 @@ Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted bac
 |------|-----|---------|-------|
 | Editor BG | `#1A1D30` | — | Cool blue-tinted dark |
 | Sidebar BG | `#22243A` | — | Raised frost surface |
-| Selection | `#334E9E` | — | Deep azure, hue-matched to the background |
+| Selection | `#2A4186` | — | Deep azure, hue-matched to the background |
 | Foreground | `#BABECE` | 66 | Cool silver (UI and plain text) |
 | Variables | `#DADEEC` | 85 | Frosted near-white, brighter than foreground |
 | Keywords | `#A1B5E5` | 61 | Frosted azure (signature) |
@@ -319,15 +319,15 @@ Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature b
 |------|-----|---------|-------|
 | Editor BG | `#1B1E25` | — | Neutral dark gray |
 | Sidebar BG | `#22252E` | — | Raised neutral surface |
-| Selection | `#445277` | — | Slate blue |
+| Selection | `#384464` | — | Slate blue |
 | Foreground | `#D1D8E5` | 81 | Neutral near-white |
 | Variables | `#D1D8E5` | 81 | Same as foreground |
 | Keywords | `#E598FA` | 61 | One Dark purple, lifted for contrast (signature) |
 | Control Flow | `#E3A9F7` | 66 | Lighter purple, italic |
 | Strings | `#A3C480` | 63 | One Dark green |
 | Functions | `#4FBFFF` | 61 | One Dark blue |
-| Numbers | `#DCAD6D` | 61 | One Dark orange; also enum members, italic |
-| Properties | `#FF9A87` | 61 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
+| Numbers | `#E2AA65` | 60 | One Dark orange; also enum members, italic |
+| Properties | `#FF979D` | 60 | Salmon-rose (One Dark red, lifted for contrast; shared with regexp) |
 | Parameters | `#F5CA80` | 76 | Golden yellow |
 | Classes | `#8ABFBB` | 61 | Muted cyan-teal |
 | Structs | `#43CC88` | 61 | Jade green |
@@ -349,7 +349,7 @@ Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chr
 |------|-----|---------|-------|
 | Editor BG | `#1B1B34` | — | Deep neon-dark |
 | Sidebar BG | `#23234B` | — | Raised dark purple |
-| Selection | `#4C4E7F` | — | Indigo |
+| Selection | `#40416B` | — | Indigo |
 | Foreground | `#D5D6DE` | 80 | Near-white |
 | Variables | `#D5D6DE` | 80 | Same as foreground |
 | Keywords | `#FF93C6` | 61 | Hot pink (signature) |
@@ -386,7 +386,7 @@ Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the whee
 | Control Flow | `#FAA7BF` | 66 | Lighter rose, italic |
 | Strings | `#B1EB88` | 83 | Spring green |
 | Functions | `#67CDFB` | 68 | Steel blue |
-| Numbers | `#E4BD73` | 68 | Warm sand-gold; also enum members, italic |
+| Numbers | `#E1C46C` | 70 | Warm sand-gold; also enum members, italic |
 | Properties | `#FF9C6A` | 61 | Salmon-coral |
 | Parameters | `#A6C68C` | 64 | Eucalyptus sage (shared with decorators) |
 | Classes | `#5EF4FE` | 86 | Bright turquoise |
@@ -416,7 +416,7 @@ Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma
 | Control Flow | `#8DE4F2` | 80 | Lighter teal, italic |
 | Strings | `#97C094` | 61 | Pastel sage |
 | Functions | `#BCADE9` | 61 | Pastel lilac |
-| Numbers | `#FFDBC2` | 87 | Pastel peach; also enum members, italic |
+| Numbers | `#FDDBB5` | 86 | Pastel peach; also enum members, italic |
 | Properties | `#FFD5EC` | 86 | Pastel rose |
 | Parameters | `#CCE2A9` | 82 | Pastel chartreuse |
 | Classes | `#D7B77D` | 64 | Pastel amber |
@@ -455,12 +455,14 @@ All backgrounds should share the same color temperature. Build from darkest to l
 | Sidebar / Activity Bar | +2–4 lightness steps | Subtle distinction |
 | Panel / Terminal BG | Same as sidebar or editor | Depends on preference |
 | Input / Dropdown BG | +1–3 above sidebar | Interactive surfaces |
-| Selection | Opaque, hue-matched to the background | 1.6–2.2:1 vs editor BG — see **Apex Design Standard** |
+| Selection | Opaque, hue-matched to the background | 1.6–1.9:1 vs editor BG — see **Apex Design Standard** |
 | Hover / highlights | Bright accent/keyword color + alpha overlay | Use `#RRGGBBAA` — see **Overlay & Highlight Color Rules** below |
 
 **Achromatic rule**: If the variant has no color cast, all background channels must satisfy R=G=B (pure gray).
 
 **Color-tinted rule**: Add a subtle hue shift to all backgrounds matching the temperature (e.g., Ember adds warm purple `#1B1C2E`, Frost adds cool blue `#1A1C2A`).
+
+**Light variants**: set `"type": "light"` in the theme file. The stack inverts: an off-white editor (OKLCH L 0.93–0.99), a sidebar one step *darker*, and a selection darker than the editor (1.5–1.8:1). See **Light themes** under the Apex Design Standard.
 
 ### Step 3: Derive the Core Syntax Palette
 Assign colors to these roles, ensuring they are visually distinct from each other and readable against the editor BG:
@@ -656,6 +658,7 @@ Every color in the layer **reuses an existing palette role**. The only roles add
 ### Tag and Attribute rules
 - **Attributes** use the theme's Parameter color (attributes and JSX props are inputs to an element). The audit checks this.
 - **Tags** are a core role: APCA Lc 60–90, ΔEok ≥ 8 from every core role, ≥ 10 from attributes, keywords and classes (adjacent in `<div class=…>`, `return <div>`, `<Component>` next to `<div>`), and ≥ 12 / CVD ≥ 5 from plain text. Sharing the regexp color is allowed (they never sit side by side).
+- **Other Language Layer neighbors** are held to the side-by-side ΔEok (≥ 10, Pastel ≥ 8): property ↔ string (JSON `"key": "value"`, JS object keys, CSS `content: "…"`), property ↔ number (CSS values such as `display: block` use the number color, Python `self.name`), number ↔ string (escapes and f-string placeholders inside strings), number ↔ function (`self.run()`).
 
 ### Later phases (not yet implemented)
 - **Phase 2**: rust-analyzer (`lifetime`, `selfKeyword`, `builtinType`, `formatSpecifier`, `macro`, `*.mutable`), Go and Java extras, Dockerfile and SQL TextMate scopes.
@@ -719,7 +722,7 @@ Text glyphs are tiny marks, and perceived color difference shrinks as mark size 
 | Check | Standard | Low-chroma (Pastel) |
 |-------|---------|--------------------|
 | Every two core roles (++ spec: every type category distinct) | ≥ 8 | ≥ 6 |
-| Tokens that sit side by side (keyword↔property, keyword↔function, class↔function, tag↔attribute, parameter↔string, …; full list in `scripts/apex-audit.js`) | ≥ 10 | ≥ 8 |
+| Tokens that sit side by side (keyword↔property, keyword↔function, class↔function, tag↔attribute, parameter↔string, property↔string, property↔number, number↔string, …; full list in `scripts/apex-audit.js`) | ≥ 10 | ≥ 8 |
 | Enum ↔ keyword | ≥ 12 | ≥ 12 |
 | Highlighted token ↔ plain identifier (variable) | ≥ 12 | ≥ 9 |
 
@@ -731,25 +734,76 @@ About 1 in 12 men has a red-green deficiency. After simulating deuteranopia and 
 - **keyword ↔ property ≥ 4** — the C# auto-property case (`public static int TotalUsers { get; private set; }`), where a property is surrounded by keywords.
 
 #### Control flow
-Same hue family as keywords (≤ 15° OKLCH hue apart) and lighter (ΔL ≥ 0.02). Always italic.
+Same hue family as keywords (≤ 15° OKLCH hue apart) and more contrast (ΔL ≥ 0.02: lighter on a dark theme, darker on a light one). Always italic.
 
 #### Selection
 | Check | Target | Reasoning |
 |-------|--------|-----------|
-| Selection vs editor BG (WCAG) | 1.6–2.2:1 | Popular themes use 1.2–2.0 (Dark+ 1.96). Below ~1.4 selection was reported nearly invisible (Carbon at 1.36); above ~2.2 selected text loses contrast. |
+| Selection vs editor BG (WCAG) | 1.6–1.9:1 | Popular themes use 1.2–2.0 (Dark+ 1.96). Below ~1.4 selection was reported nearly invisible (Carbon at 1.36). The top is 1.9, not 2.2: find matches, word highlights and diff colors are drawn *over* the selection, and a brighter selection leaves them no room before comments vanish (see **Overlays**). |
 | Selection vs sidebar BG (WCAG) | ≥ 1.4:1 | List selection must read as a highlight. |
 | Core syntax on selection (APCA) | ≥ 40 | Selected code stays readable. The old bright selections left Ember/Frost/Neon comments at 1.06:1 (invisible) when selected. |
 | Foreground / variables on selection | ≥ 45 | |
-| Selection foreground on selection | ≥ 55, and at least as light as foreground and variables | List text on a selected row. |
+| Selection foreground on selection | ≥ 55, and at least as light as foreground and variables (as dark, on a light theme) | List text on a selected row. |
 | Comments / doc comments / doc keywords on selection | ≥ 20 / 15 / 22 | Comments must not vanish when selected (achromatic themes are most at risk). |
 
 All 10 selection background keys (8 opaque + 2 inactive at `66` alpha) and all 5 selection foreground keys must match the tokens — see **Selection color consistency**.
+
+#### Overlays (highlights under the code)
+VS Code paints the editor in this order (`src/vs/editor/browser/view.ts`): background → current-line highlight → **selection** → decorations (find matches, word and selection highlights, diff lines and changed words, merge conflict blocks, bracket match). Decorations sit *on top of* the selection, so selected text inside a diff or a find match shows both colors mixed. That stacked case is where things broke: before these checks, a comment inside a selected find match measured Lc 0 (invisible) in Carbon++, and Steel++'s added and removed diff lines were indistinguishable for red-green color-blind readers (CVD ΔE 0.1).
+
+The audit composites every overlay onto what is beneath it and checks:
+
+| Check | Target |
+|-------|--------|
+| Visible against what is beneath (OKLab ΔE) | current line 2–8, hover 4, inactive selection 5, diff lines and changed words 5, selection highlight, bracket match and merge content 8, other find matches 10, current find match and peek match 10–12, word highlights and merge headers 12 |
+| Code on the overlay (APCA) | the selection text rules: core ≥ 40, text ≥ 45, comments ≥ 20, doc body ≥ 15, doc keywords ≥ 22 |
+| Decoration stacked on the selection | selected still ΔE ≥ 8 from unselected; code one APCA step lower than on a single overlay: core ≥ 35, text ≥ 40, comments ≥ 15, doc body ≥ 12, doc keywords ≥ 15 |
+| Added ↔ removed (diff lines and changed words), merge current ↔ incoming | ΔE ≥ 6, and ≥ 3 after color-blindness simulation |
+| Ordering | inactive selection fainter than the selection, other find matches fainter than the current one, merge content fainter than its header |
+| Current find match | `editor.findMatchBorder` at APCA Lc ≥ 45: a fill strong enough to set the current match apart would make the code under it unreadable, so the border does it |
+| Alpha | every overlay except the current-line highlight is `#RRGGBBAA`, so the selection and other decorations show through |
+
+Why these numbers: on a dark theme every bit of lightness an overlay adds is taken from the text on it, and the stacked case adds two layers. The single-overlay floors are the selection floors; the stacked floors drop one APCA step because the state is momentary, but stay at or above Lc 12–15, APCA's point of invisibility. Popular themes do not meet this: Dark+'s current find match leaves comments at Lc 11–22, Tokyo Night's at 12, GitHub Dark's at 11.
+
+Diff colors: red and green overlays at 10–20% alpha differ mostly in hue, which red-green color blindness removes. Apex removed lines use a deep red base that tints without lightening, inserted lines a bright green that lightens, so the lightness gap survives. The thresholds are in `rules.json` → `overlays`.
+
+#### Font weight and style
+APCA ties contrast to size and weight. Its lookup table (`fontMatrixAscend` in apca-w3 0.1.9, reference font Helvetica/Barlow) gives the smallest font size in px for fluent reading at each level:
+
+| Lc | weight 300 | 400 | 500 | 700 |
+|----|-----------|-----|-----|-----|
+| 45 | 72 | 42 | 32 | 24 |
+| 60 | 42 | 24 | 21 | 16 |
+| 75 | 24 | 18 | 16 | 14 |
+| 90 | 21 | 16 | 15.5 | 14 |
+
+What follows for Apex:
+- **Weight**: at a 14px editor font and weight 400, APCA asks for more contrast than dark mode can give before halation. Code is read token by token, not as fluent prose, so tokens use APCA's content level (Lc 60) and plain text 65–85. The user's font settings still matter: weight 500 or a 15–16px font buys about one APCA level, and thin weights (300 and below) need 1.5–2× the size at the same contrast. The README recommends weight 400–500 and no "Light" font variants.
+- **Bold** is a marker, not a readability fix. Paterson & Tinker (1940, 200 readers) found no reading-speed difference between bold and regular; Sheedy et al. (2005) measured a modest 1–10% legibility gain. Apex uses bold only on Markdown bold/headings and, in low-chroma themes, on function and method declarations (landmarks where hue alone cannot separate them).
+- **Italic** reads slower than roman in Tinker & Paterson's studies, who advise it for emphasis on short runs, not long passages. Fonts without an italic face get a synthesized slant from VS Code, which distorts letter shapes. Apex keeps italic as a modifier on short tokens (control flow, static, C# readonly, enum members, constants, `self`/`cls`, dunder methods, CSS pseudo-classes) and on comments and docs, where it marks prose that is skimmed rather than read as code. Comments are the one place italics run long; that is a deliberate trade, and the README recommends a font with a true italic (Cascadia Code, JetBrains Mono, Fira Code has none).
+- `rules.json` → `fontStyle` lists every bold and italic an Apex theme may use (semantic tokens by key, TextMate rules by first scope). A new one fails the audit until it is added there on purpose.
+
+#### Light themes
+No Apex theme is light yet; the rules are ready for one. A theme file with `"type": "light"` is audited with `rules.json` → `profiles.light`, which overrides only what polarity changes. APCA Lc and OKLab ΔE are polarity-neutral by design, so the text minimums, comment levels, distinctness, color-blindness and overlay rules stay the same.
+
+| Rule | Dark | Light | Reasoning |
+|------|------|-------|-----------|
+| Foreground / variables | Lc 65–85 | Lc 75–100 | Halation is a dark-mode effect, so the ceiling goes; APCA's body-text minimum is 75. Measured: Catppuccin Latte 79, Tokyo Night Day 81, One Light 93, Light Modern 96, GitHub Light 101, Light+ 106. |
+| Core / secondary / active line number ceiling | 90 / 90 / 85 | 100 | Same reason. |
+| Chroma ceiling | 0.16 | 0.20 | Material's desaturation advice is for dark surfaces. Colors dark enough for Lc 60 on a light background sit at OKLCH L 0.45–0.6, where 0.16 looks muddy. Measured maxima: Tokyo Night Day 0.16, GitHub Light 0.19, One Light 0.21, Latte 0.25, Light+ 0.31. |
+| Selection vs editor (WCAG) | 1.6–1.9 | 1.5–1.8 | The same CIELAB lightness step (ΔL* ≈ 16–21); WCAG ratios compress near white. Light+ uses 1.52, Latte 1.38, GitHub Light 1.23. |
+| Selection vs sidebar | ≥ 1.4 | ≥ 1.3 | Same step. |
+| Sidebar | lighter than editor | darker than editor | Light Modern, GitHub Light, Latte, One Light, Tokyo Night Day and Solarized Light all do this. |
+| Editor background | — | OKLCH L 0.93–0.99 | Off-white keeps the Apex softness; pure white is the glare end. Latte 0.958, Solarized 0.974, One Light 0.985, Tokyo Night Day 0.929. |
+| Control flow, selection foreground | lighter | darker | "More contrast" in both modes. |
+
+Overlays on a light theme darken instead of lighten, so the **Overlay & Highlight Color Rules** base advice flips: use a mid-tone saturated base (it must darken the background visibly), not a bright one.
 
 #### Brackets
 Bracket pair colors override token colors on brackets. Each of the six levels must be **ΔE ≥ 6** from every syntax color, levels 1–3 **ΔE ≥ 12** from keywords (C# accessor blocks `{ get; set; }` sit between keywords), and meet the secondary contrast range.
 
 #### Surfaces
-Sidebar lighter than editor. Achromatic themes (`achromaticSurfaces: true`) keep editor, sidebar and selection at R=G=B.
+Sidebar lighter than editor (darker on a light theme). Achromatic themes (`achromaticSurfaces: true`) keep editor, sidebar and selection at R=G=B.
 
 #### Calibration
 Thresholds were checked against Dark+, One Dark Pro, Tokyo Night, Catppuccin Mocha, Dracula and GitHub Dark: the selection range and foreground levels sit inside what those themes use, most of their token-vs-text pairs clear the plain-identifier ΔE bar, and the floors are set where APCA's guidance and the size-dependent color-difference research put them.
@@ -761,6 +815,11 @@ Thresholds were checked against Dark+, One Dark Pro, Tokyo Night, Catppuccin Moc
 - OKLab / OKLCH perceptual color space: https://bottosson.github.io/posts/oklab/
 - Szafir 2017, color difference vs mark size: https://cmci.colorado.edu/visualab/VisColors/
 - Machado, Oliveira & Fernandes 2009, CVD simulation: https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+- APCA font lookup table (weight and size per Lc): `fontMatrixAscend` in the apca-w3 npm package, https://github.com/Myndex/apca-w3
+- Tinker, *Legibility of Print* (1963), summarizing Tinker & Paterson on italics: https://en.wikipedia.org/wiki/Miles_Tinker
+- Paterson & Tinker 1940 (bold vs regular reading speed) and Sheedy et al. 2005 (bold legibility), as reviewed in a 2018 study of bold print for readers with central vision loss: https://pmc.ncbi.nlm.nih.gov/articles/PMC6287928
+- VS Code editor layer order (current line, selection, decorations): https://github.com/microsoft/vscode/blob/main/src/vs/editor/browser/view.ts
+- Light theme calibration: Light+, Light Modern, Solarized Light and Quiet Light from microsoft/vscode, Catppuccin Latte (@catppuccin/vscode), GitHub Light (github-vscode-theme), One Light, Tokyo Night Day.
 
 ## Change Protocol (Apex)
 
@@ -1166,30 +1225,35 @@ Overlay/highlight colors are semi-transparent backgrounds layered on top of the 
 
 > **Always use a bright, saturated color as the base** (accent, keyword, string color from the palette) with reduced alpha — **never** use a dark/muted color close to the editor background as the base.
 
-A dark base at any alpha is nearly invisible against a dark editor background. A bright base at low alpha produces a clearly visible tinted highlight.
+A dark base at any alpha is nearly invisible against a dark editor background. A bright base at low alpha produces a clearly visible tinted highlight. Two exceptions: the diff *removed* overlays use a deep red that tints without lightening (so added and removed stay apart for red-green color-blind readers), and light themes use mid-tone bases.
+
+`npm test` decides: it checks every overlay for visibility, for readable code on it, and stacked on the selection (see **Overlays** under the Apex Design Standard). The alphas below are where the six themes landed; pick the alpha the audit accepts.
 
 #### Alpha guidelines by category
 
 | Category | Base color | Alpha range | Notes |
 |----------|-----------|------------|-------|
-| `editor.selectionBackground` | Opaque selection | No alpha | 1.6–2.2:1 vs editor BG, hue-matched (Apex Design Standard) |
+| `editor.selectionBackground` | Opaque selection | No alpha | 1.6–1.9:1 vs editor BG, hue-matched (Apex Design Standard) |
 | `editor.selectionHighlightBackground` | Accent | `30` | Same-word occurrences |
-| `editor.wordHighlightBackground` | Accent | `48` | Read-access highlights |
-| `editor.wordHighlightStrongBackground` | Keyword | `48` | Write-access highlights |
-| `editor.findMatchBackground` | String (green) | `60` | Active find match |
-| `editor.findMatchHighlightBackground` | String (green) | `40` | Other find matches |
+| `editor.wordHighlightBackground` | Accent | `35`–`3E` | Read-access highlights |
+| `editor.wordHighlightStrongBackground` | Keyword | `35`–`42` | Write-access highlights |
+| `editor.findMatchBackground` | String (green) | `2C`–`3D` | Active find match |
+| `editor.findMatchBorder` | String (green) | Opaque | Sets the active match apart from the others |
+| `editor.findMatchHighlightBackground` | String (green) | `24`–`2E` | Other find matches |
 | `editor.hoverHighlightBackground` | Accent | `20` | Hover glow |
 | `editorBracketMatch.background` | Accent or keyword | `30` | Bracket pair |
-| `peekViewEditor.matchHighlightBackground` | String | `50` | Peek match |
+| `peekViewEditor.matchHighlightBackground` | String | `4A`–`50` | Peek match |
 | `peekViewResult.matchHighlightBackground` | String | `50` | Peek result match |
 | `minimap.findMatchHighlight` | String | `80` | Minimap markers (smaller = needs more opacity) |
 | `minimap.selectionHighlight` | Accent | `BB` | Minimap selection |
-| `diffEditor.insertedTextBackground` | Green/added | `28` | Diff added |
-| `diffEditor.removedTextBackground` | Red/error | `28` | Diff removed |
-| `merge.currentContentBackground` | Green | `30` | Merge current |
-| `merge.incomingContentBackground` | Blue/accent | `30` | Merge incoming |
-| `merge.currentHeaderBackground` | Green | `44` | Merge current header |
-| `merge.incomingHeaderBackground` | Blue/accent | `44` | Merge incoming header |
+| `diffEditor.insertedLineBackground` | String (green) | `14`–`24` | Added line |
+| `diffEditor.insertedTextBackground` | String (green) | `14`–`1C` | Added characters, on top of the line color |
+| `diffEditor.removedLineBackground` | Deep red (`#B71532`-ish) | `2A`–`3E` | Removed line |
+| `diffEditor.removedTextBackground` | Deep red | `30`–`32` | Removed characters, on top of the line color |
+| `merge.currentContentBackground` | Green | `1D`–`3D` | Merge current |
+| `merge.incomingContentBackground` | Accent, or another palette hue where the accent sits too close to the green | `22`–`3E` | Merge incoming |
+| `merge.currentHeaderBackground` | Green | `3A`–`50` | Merge current header (stronger than content) |
+| `merge.incomingHeaderBackground` | Same base as incoming content | `48`–`56` | Merge incoming header |
 
 #### Selection color consistency
 
@@ -1257,5 +1321,5 @@ vsce package
 This produces a `.vsix` file for distribution.
 
 ### Testing
-- `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule, generated docs up to date) and ported theme fidelity audit (every ported theme matches its pinned official sources). Needs only Node.js and network access on the first run; no `npm install`.
+- `npm test` — Apex design-system audit (token fidelity, every Apex Design Standard rule including overlays stacked on the selection, font styles and the light profile, generated docs up to date) and ported theme fidelity audit (every ported theme matches its pinned official sources). Needs only Node.js and network access on the first run; no `npm install`.
 - Press `F5` in VS Code to launch the Extension Development Host, then select the theme under **File > Preferences > Color Theme**.
