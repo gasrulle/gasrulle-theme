@@ -2,6 +2,10 @@
 
 **Your IDE's colors, in VS Code.** Eighteen color themes in one pack: faithful ports of JetBrains Rider, IntelliJ IDEA and Visual Studio, plus **Apex**, an original family built for long sessions and deep C# highlighting.
 
+[![Version](https://vsmarketplacebadges.dev/version/gasrulle.gasrulle-theme.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.gasrulle-theme) [![Installs](https://vsmarketplacebadges.dev/installs/gasrulle.gasrulle-theme.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.gasrulle-theme) [![Rating](https://vsmarketplacebadges.dev/rating-star/gasrulle.gasrulle-theme.svg)](https://marketplace.visualstudio.com/items?itemName=gasrulle.gasrulle-theme)
+
+[![Open VSX Version](https://img.shields.io/open-vsx/v/Gasrulle/gasrulle-theme?label=Open%20VSX)](https://open-vsx.org/extension/Gasrulle/gasrulle-theme) [![Open VSX Downloads](https://img.shields.io/open-vsx/dt/Gasrulle/gasrulle-theme)](https://open-vsx.org/extension/Gasrulle/gasrulle-theme) [![Open VSX Rating](https://img.shields.io/open-vsx/stars/Gasrulle/gasrulle-theme)](https://open-vsx.org/extension/Gasrulle/gasrulle-theme)
+
 ![Gasrulle Theme preview](https://raw.githubusercontent.com/gasrulle/gasrulle-theme/main/theme-hero.gif)
 
 ## Why Gasrulle Theme

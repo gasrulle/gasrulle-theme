@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-12-19
+
+### Changed
+- A new preview on the store page shows all 18 themes in their 1.0 colors, recorded in VS Code with full C# highlighting.
+- The store page shows the version, installs and rating on both the Visual Studio Marketplace and Open VSX.
+- No color changes. This is the first version published to Open VSX automatically, alongside the Visual Studio Marketplace.
+
 ## [1.0.0] - 2026-12-19
 
 The biggest update so far: a new flagship pair with the first Apex light theme, real Rider themes, a readability overhaul of every Apex theme, colors for web, Python, Rust, Go and Java code, and availability on Open VSX.

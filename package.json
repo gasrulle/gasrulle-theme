@@ -2,7 +2,7 @@
     "name": "gasrulle-theme",
     "displayName": "Gasrulle Theme",
     "description": "18 color themes: faithful ports of JetBrains Rider, IntelliJ IDEA and Visual Studio, plus the original Apex family, dark and light, built for readability and deep C# highlighting.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "publisher": "Gasrulle",
     "license": "Apache-2.0",
     "scripts": {
@@ -145,8 +145,12 @@
         ]
     },
     "devDependencies": {
+        "@vscode/test-electron": "^4.0.0",
         "@vscode/vsce": "^4.1.1",
+        "gifenc": "^1.0.3",
         "jsonc-parser": "^3.3.1",
-        "ovsx": "^1.5.0"
+        "ovsx": "^1.5.0",
+        "playwright-core": "^1.66.1",
+        "pngjs": "^7.0.0"
     }
 }

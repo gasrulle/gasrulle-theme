@@ -62,6 +62,8 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 - `scripts/registry-status.mjs` — reports whether `package.json`'s version is already on the Marketplace and on Open VSX
 - `.github/workflows/ci.yml` — PR check: validate, package the VSIX, and report what merging will publish
 - `.github/workflows/publish.yml` — publishes to the Visual Studio Marketplace and Open VSX (see **Publishing** below)
+- `.github/workflows/preview.yml` — records `theme-hero.gif` (the README's animated preview) on CI and commits it to the branch it ran on: Actions → Preview GIF → Run workflow on a branch, never `main`. It also runs when a push to a branch changes `scripts/preview/`
+- `scripts/preview/` — the preview recorder, modeled on the nuiget repo's hero GIF: `record.mjs` downloads VS Code stable, installs Microsoft's C# extension and the packaged themes into a throwaway profile, opens `workspace/` (`Demo.cs` and its project) with `settings.json`, waits for Roslyn's semantic tokens, and captures each theme from the Color Theme picker in its `ORDER` (which must list every registered theme); `render-gif.mjs` composes the frames (one palette per frame, budget 8 MB / 45 s). Re-record it when a palette changes
 - `.vscodeignore` — keeps everything but `package.json`, `README.md`, `CHANGELOG.md`, `LICENSE`, `resources/icon.png` and `themes/*.json` out of the VSIX
 - `README.md` — The store page on the Marketplace and Open VSX: user-facing copy that sells the pack, not developer docs
 - `CHANGELOG.md` — Release notes shown on the store: written for users, one entry per published version
