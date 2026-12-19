@@ -55,7 +55,7 @@ function table(t) {
 }
 
 function render(src, tables) {
-    return src.replace(/(<!-- apex-palette:([a-z]+) -->)[\s\S]*?(<!-- \/apex-palette:\2 -->)/g, (m, open, v, close) => {
+    return src.replace(/(<!-- apex-palette:([a-z-]+) -->)[\s\S]*?(<!-- \/apex-palette:\2 -->)/g, (m, open, v, close) => {
         if (!tables[v]) throw new Error(`no token file design/apex/${v}.json for marker apex-palette:${v}`);
         return `${open}\n${tables[v]}\n${close}`;
     });

@@ -457,6 +457,15 @@
                 "activeLineNumber": [
                     45,
                     100
+                ],
+                "$comment": "Comments may reach Lc 58 (just under the core floor of 60, so they still sit behind code) and doc keywords 62: there is no halation to cap on a light background, and the dark cap of 48 leaves light comments at the faint gray users complain about. Measured: One Light 47, Solarized Light 47, Catppuccin Latte 59, IntelliJ Light (New UI) 61, GitHub Light 72, Light+ 75.",
+                "comment": [
+                    35,
+                    58
+                ],
+                "docKeyword": [
+                    38,
+                    62
                 ]
             },
             "chroma": {

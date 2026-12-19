@@ -1,0 +1,76 @@
+{
+    "name": "Apex Prime Dark",
+    "description": "The flagship. Built from user reviews, professional theme systems and readability research: near-neutral graphite with calm, matched contrast, copper keywords against blue functions, readable comments, and a matched light sibling.",
+    "theme": "themes/apex-prime-dark-color-theme.json",
+    "temperature": "neutral",
+    "achromaticSurfaces": false,
+    "chromaMax": 0.16,
+    "surfaces": {
+        "editor": "#191B1F",
+        "sidebar": "#202227",
+        "selection": "#31415E",
+        "selectionForeground": "#D8D9DD"
+    },
+    "ui": {
+        "lineNumber": "#7D8088",
+        "activeLineNumber": "#ADB1B9"
+    },
+    "syntax": {
+        "foreground": "#D8D9DD",
+        "variable": "#D8D9DD",
+        "keyword": "#EEA763",
+        "controlFlow": "#FEB983",
+        "string": "#9BD588",
+        "function": "#85CBFF",
+        "number": "#58F0FE",
+        "property": "#F29DDB",
+        "parameter": "#EED072",
+        "class": "#B7A9FF",
+        "struct": "#8EF3B4",
+        "interface": "#6AD3C4",
+        "enum": "#FFBCC4",
+        "typeParameter": "#D8E9B4",
+        "tag": "#FF99A2",
+        "namespace": "#9EA5B2",
+        "operator": "#9EA5B2",
+        "punctuation": "#9EA5B2",
+        "decorator": "#EED072",
+        "regexp": "#FF99A2"
+    },
+    "comments": {
+        "comment": "#8B96A5",
+        "docBody": "#828C98",
+        "docKeyword": "#B19A81"
+    },
+    "brackets": [
+        "#96B55D",
+        "#4FBF96",
+        "#34B9DC",
+        "#D1A195",
+        "#A8B491",
+        "#E2C1FE"
+    ],
+    "notes": {
+        "foreground": "Near-neutral text, the reference every highlight stands out from",
+        "variable": "Same as foreground",
+        "keyword": "Copper (signature): calm for the most frequent token, opposite blue functions so the pair survives red-green color blindness",
+        "controlFlow": "Stronger copper, italic",
+        "string": "Green, the near-universal string convention",
+        "function": "Clear blue",
+        "number": "Aqua (JetBrains New UI convention)",
+        "property": "Orchid",
+        "parameter": "Gold (shared with decorators)",
+        "class": "Violet",
+        "struct": "Mint",
+        "interface": "Teal",
+        "enum": "Blush",
+        "typeParameter": "Citron, apart from classes by hue and lightness",
+        "tag": "Coral-red (shared with regexp)",
+        "editor": "Near-neutral graphite (OKLCH L 0.22), between JetBrains Islands and VS Code Dark Modern",
+        "sidebar": "Frame one step up from the editor (the Islands model)",
+        "selection": "Muted azure; comments stay readable when selected (Lc 35)",
+        "comment": "Cool gray, set above the family floor so comments read without squinting",
+        "docBody": "Dimmer cool gray, italic",
+        "docKeyword": "Warm sand"
+    }
+}

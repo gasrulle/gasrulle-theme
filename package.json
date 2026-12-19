@@ -122,6 +122,16 @@
                 "label": "Gasrulle - Apex Pastel",
                 "uiTheme": "vs-dark",
                 "path": "./themes/apex-pastel-color-theme.json"
+            },
+            {
+                "label": "Gasrulle - Apex Prime Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/apex-prime-dark-color-theme.json"
+            },
+            {
+                "label": "Gasrulle - Apex Prime Light",
+                "uiTheme": "vs",
+                "path": "./themes/apex-prime-light-color-theme.json"
             }
         ]
     }

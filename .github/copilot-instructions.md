@@ -25,6 +25,8 @@ This is a **VS Code theme pack extension** containing a growing collection of co
 - **Apex Neon** — Original vibrant high-energy dark theme, Dracula inspired, max C# depth (`themes/apex-neon-color-theme.json`)
 - **Apex Carbon** — Original achromatic dark theme, pure gray backgrounds, measured syntax, max C# depth (`themes/apex-carbon-color-theme.json`)
 - **Apex Pastel** — Original soft pastel dark theme, achromatic BG, teal keywords, max C# depth (`themes/apex-pastel-color-theme.json`)
+- **Apex Prime Dark** — Original flagship dark theme built from user reviews, professional theme systems and readability research: near-neutral graphite, copper keywords against blue functions, readable comments, max C# depth (`themes/apex-prime-dark-color-theme.json`)
+- **Apex Prime Light** — Original flagship light theme, Prime Dark's role hues solved for a faint cool off-white background, max C# depth (`themes/apex-prime-light-color-theme.json`)
 
 ### Planned
 - Visual Studio Light
@@ -50,7 +52,9 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `apex-neon-color-theme.json` — Original Apex Neon (vibrant high-energy, Dracula inspired)
   - `apex-carbon-color-theme.json` — Original Apex Carbon (achromatic dark, measured syntax)
   - `apex-pastel-color-theme.json` — Original Apex Pastel (soft pastel, achromatic background)
-- `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`)
+  - `apex-prime-dark-color-theme.json` — Original Apex Prime Dark (flagship, near-neutral graphite)
+  - `apex-prime-light-color-theme.json` — Original Apex Prime Light (flagship light sibling)
+- `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`, `prime-dark.json`, `prime-light.json`)
 - `design/ported/` — Ported theme fidelity configs: `sources.json` (official source repositories pinned to a commit) and one config per ported theme mapping its colors to source keys
 - `scripts/` — Development tooling, not shipped in the VSIX: `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
 - `.github/workflows/apex-design.yml` — CI: runs `npm test` on pull requests
@@ -430,9 +434,68 @@ Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma
 | Doc Comments | `#7D7B7C` | 31 | Dimmer gray, italic |
 | Doc Keywords | `#8C8C8C` | 39 | Neutral gray |
 <!-- /apex-palette:pastel -->
+#### Apex Prime Dark (Original — Flagship)
+The flagship, designed from three kinds of evidence: user reviews and issue trackers of the popular themes (comments too dim, near-black with glaring text, one hue dominating, palettes changed after release), professional theme systems (JetBrains Islands, VS Code Dark Modern, GitHub Primer, Flexoki, Radix, Linear) and readability research (APCA, polarity studies, color vision deficiency). Near-neutral graphite editor (OKLCH L 0.22) with the frame one step up, calm keyword contrast, comments and line numbers set above the family floor, and a copper keyword / blue function signature that stays apart for red-green color-blind readers (CVD ΔE 20). Highlights differ by hue: blue selection, teal read access, copper write access, green find. Tokens: `design/apex/prime-dark.json`.
+
+<!-- apex-palette:prime-dark -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#191B1F` | — | Near-neutral graphite (OKLCH L 0.22), between JetBrains Islands and VS Code Dark Modern |
+| Sidebar BG | `#202227` | — | Frame one step up from the editor (the Islands model) |
+| Selection | `#31415E` | — | Muted azure; comments stay readable when selected (Lc 35) |
+| Foreground | `#D8D9DD` | 82 | Near-neutral text, the reference every highlight stands out from |
+| Variables | `#D8D9DD` | 82 | Same as foreground |
+| Keywords | `#EEA763` | 62 | Copper (signature): calm for the most frequent token, opposite blue functions so the pair survives red-green color blindness |
+| Control Flow | `#FEB983` | 72 | Stronger copper, italic |
+| Strings | `#9BD588` | 71 | Green, the near-universal string convention |
+| Functions | `#85CBFF` | 69 | Clear blue |
+| Numbers | `#58F0FE` | 84 | Aqua (JetBrains New UI convention); also enum members, italic |
+| Properties | `#F29DDB` | 63 | Orchid |
+| Parameters | `#EED072` | 78 | Gold (shared with decorators) |
+| Classes | `#B7A9FF` | 60 | Violet |
+| Structs | `#8EF3B4` | 85 | Mint |
+| Interfaces | `#6AD3C4` | 68 | Teal |
+| Enums | `#FFBCC4` | 75 | Blush |
+| Type Parameters | `#D8E9B4` | 88 | Citron, apart from classes by hue and lightness |
+| Tags | `#FF99A2` | 62 | Coral-red (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#EED072` | 78 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#8B96A5` | 44 | Cool gray, set above the family floor so comments read without squinting |
+| Doc Comments | `#828C98` | 39 | Dimmer cool gray, italic |
+| Doc Keywords | `#B19A81` | 48 | Warm sand |
+<!-- /apex-palette:prime-dark -->
+#### Apex Prime Light (Original — Flagship, light)
+Prime Dark's light sibling: the same role and hue for every token, with lightness and chroma solved separately for a faint cool off-white editor (OKLCH L 0.975), as Solarized, Flexoki and Catppuccin do for their pairs, never by inverting. Core colors sit at Lc 66–86 so a highlight stacked on the selection keeps code readable, yellow and cyan roles become ochre, olive and deep teal, and highlights use bright highlighter bases (green find, cyan read, amber write) that add color without darkening the text. Tokens: `design/apex/prime-light.json`.
+
+<!-- apex-palette:prime-light -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#F5F7FA` | — | Faint cool off-white (OKLCH L 0.975): no pure-white glare, no cream cast |
+| Sidebar BG | `#EDEFF4` | — | Frame one step darker than the editor |
+| Selection | `#B8CBE3` | — | Soft azure |
+| Foreground | `#2F3238` | 94 | Near-neutral charcoal, the reference every highlight stands out from |
+| Variables | `#2F3238` | 94 | Same as foreground |
+| Keywords | `#A75A00` | 70 | Burnt copper (signature), the same role and hue as the dark variant |
+| Control Flow | `#974A00` | 76 | Deeper copper, italic |
+| Strings | `#146902` | 78 | Forest green |
+| Functions | `#006DAA` | 72 | Deep blue |
+| Numbers | `#025760` | 83 | Deep teal (aqua's light counterpart); also enum members, italic |
+| Properties | `#AA4993` | 70 | Deep orchid |
+| Parameters | `#5F4B00` | 84 | Dark ochre: gold cannot be read on a light background (shared with decorators) |
+| Classes | `#745EC1` | 70 | Violet |
+| Structs | `#03542E` | 86 | Deep forest |
+| Interfaces | `#00766C` | 72 | Deep teal |
+| Enums | `#873042` | 83 | Wine (blush's light counterpart) |
+| Type Parameters | `#5B7311` | 72 | Olive (citron's light counterpart) |
+| Tags | `#BB4355` | 70 | Crimson-coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#5F4B00` | 84 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#858E99` | 56 | Cool gray, readable (Lc 56) yet below every code color |
+| Doc Comments | `#8D95A0` | 52 | Lighter cool gray, italic |
+| Doc Keywords | `#9A8065` | 60 | Warm sand |
+<!-- /apex-palette:prime-light -->
 
 ### Apex Theme Family Naming
-- **Variants**: Ember (warm), Frost (cool), Steel (neutral), Neon (vibrant), Carbon (achromatic), Pastel (soft, achromatic background)
+- **Variants**: Ember (warm), Frost (cool), Steel (neutral), Neon (vibrant), Carbon (achromatic), Pastel (soft, achromatic background), Prime (flagship, a dark and light pair)
+- **Dark/light pairs**: a variant that ships both modes adds `Dark` / `Light` to the name: label `Gasrulle - Apex Prime Dark`, file `apex-prime-dark-color-theme.json`, token file `design/apex/prime-dark.json`
 - **C# depth**: All Apex themes use the maximum C# semantic depth. There are no lighter tiers, so the names carry no depth suffix (the former `+`/`++` tiers are gone).
 - **Labels**: `Gasrulle - Apex {Variant}`
 - **File names**: `apex-{variant}-color-theme.json`
@@ -831,7 +894,7 @@ What follows for Apex:
 - `rules.json` → `fontStyle` lists every bold and italic an Apex theme may use (semantic tokens by key, TextMate rules by first scope). A new one fails the audit until it is added there on purpose.
 
 #### Light themes
-No Apex theme is light yet; the rules are ready for one. A theme file with `"type": "light"` is audited with `rules.json` → `profiles.light`, which overrides only what polarity changes. APCA Lc and OKLab ΔE are polarity-neutral by design, so the text minimums, comment levels, distinctness, color-blindness and overlay rules stay the same.
+Apex Prime Light is the first light Apex theme. A theme file with `"type": "light"` is audited with `rules.json` → `profiles.light`, which overrides only what polarity changes. APCA Lc and OKLab ΔE are polarity-neutral by design, so the text minimums, comment levels, distinctness, color-blindness and overlay rules stay the same.
 
 | Rule | Dark | Light | Reasoning |
 |------|------|-------|-----------|
@@ -843,8 +906,12 @@ No Apex theme is light yet; the rules are ready for one. A theme file with `"typ
 | Sidebar | lighter than editor | darker than editor | Light Modern, GitHub Light, Latte, One Light, Tokyo Night Day and Solarized Light all do this. |
 | Editor background | — | OKLCH L 0.93–0.99 | Off-white keeps the Apex softness; pure white is the glare end. Latte 0.958, Solarized 0.974, One Light 0.985, Tokyo Night Day 0.929. |
 | Control flow, selection foreground | lighter | darker | "More contrast" in both modes. |
+| Comments / doc keywords | Lc 35–48 / 38–55 | Lc 35–58 / 38–62 | The dark cap keeps comments clear of halation, which light backgrounds do not have; on light it left comments at the faint gray users complain about (Nord-style "I have to squint" issues). 58 stays below the core floor of 60, so comments still sit behind code. Measured: One Light 47, Solarized Light 47, Catppuccin Latte 59, IntelliJ Light (New UI) 61, GitHub Light 72, Light+ 75. |
 
-Overlays on a light theme darken instead of lighten, so the **Overlay & Highlight Color Rules** base advice flips: use a mid-tone saturated base (it must darken the background visibly), not a bright one.
+Overlays on a light theme are harder than on a dark one: the selection already darkens code, and a highlight stacked on it darkens it again. What worked for Apex Prime Light:
+- **Core colors at Lc ~66–70 or more**, not the floor of 60: the light selection takes about 26 Lc off every color, leaving room for one more layer.
+- **Bright, saturated highlighter bases** at OKLCH L ≈ 0.8–0.9 (green find, cyan read access, amber write access, pink-red removed text): they add color without darkening the text much. Violet and mid blue have too little chroma at that lightness to be visible, and darker mid-tone bases leave code under them unreadable when stacked on the selection.
+- **Alpha around `50`–`6C`**: above about 50% the selection no longer shows through the highlight (`selectionThrough`).
 
 #### Brackets
 Bracket pair colors override token colors on brackets. Each of the six levels must be **ΔE ≥ 6** from every syntax color, levels 1–3 **ΔE ≥ 12** from keywords (C# accessor blocks `{ get; set; }` sit between keywords), and meet the secondary contrast range.

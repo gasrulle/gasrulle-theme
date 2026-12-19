@@ -1,0 +1,75 @@
+{
+    "name": "Apex Prime Light",
+    "description": "The flagship's light sibling. The same role hues as Prime Dark, each solved for a light background: deeper, more saturated colors on a faint cool off-white, readable comments, and highlights that keep code legible.",
+    "theme": "themes/apex-prime-light-color-theme.json",
+    "temperature": "neutral",
+    "achromaticSurfaces": false,
+    "surfaces": {
+        "editor": "#F5F7FA",
+        "sidebar": "#EDEFF4",
+        "selection": "#B8CBE3",
+        "selectionForeground": "#2F3238"
+    },
+    "ui": {
+        "lineNumber": "#A5A9B1",
+        "activeLineNumber": "#52555C"
+    },
+    "syntax": {
+        "foreground": "#2F3238",
+        "variable": "#2F3238",
+        "keyword": "#A75A00",
+        "controlFlow": "#974A00",
+        "string": "#146902",
+        "function": "#006DAA",
+        "number": "#025760",
+        "property": "#AA4993",
+        "parameter": "#5F4B00",
+        "class": "#745EC1",
+        "struct": "#03542E",
+        "interface": "#00766C",
+        "enum": "#873042",
+        "typeParameter": "#5B7311",
+        "tag": "#BB4355",
+        "namespace": "#747A87",
+        "operator": "#747A87",
+        "punctuation": "#747A87",
+        "decorator": "#5F4B00",
+        "regexp": "#BB4355"
+    },
+    "comments": {
+        "comment": "#858E99",
+        "docBody": "#8D95A0",
+        "docKeyword": "#9A8065"
+    },
+    "brackets": [
+        "#8A9B52",
+        "#24AB7E",
+        "#359BD9",
+        "#D28376",
+        "#9B9648",
+        "#AB81EF"
+    ],
+    "notes": {
+        "foreground": "Near-neutral charcoal, the reference every highlight stands out from",
+        "variable": "Same as foreground",
+        "keyword": "Burnt copper (signature), the same role and hue as the dark variant",
+        "controlFlow": "Deeper copper, italic",
+        "string": "Forest green",
+        "function": "Deep blue",
+        "number": "Deep teal (aqua's light counterpart)",
+        "property": "Deep orchid",
+        "parameter": "Dark ochre: gold cannot be read on a light background (shared with decorators)",
+        "class": "Violet",
+        "struct": "Deep forest",
+        "interface": "Deep teal",
+        "enum": "Wine (blush's light counterpart)",
+        "typeParameter": "Olive (citron's light counterpart)",
+        "tag": "Crimson-coral (shared with regexp)",
+        "editor": "Faint cool off-white (OKLCH L 0.975): no pure-white glare, no cream cast",
+        "sidebar": "Frame one step darker than the editor",
+        "selection": "Soft azure",
+        "comment": "Cool gray, readable (Lc 56) yet below every code color",
+        "docBody": "Lighter cool gray, italic",
+        "docKeyword": "Warm sand"
+    }
+}

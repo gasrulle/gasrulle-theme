@@ -65,6 +65,18 @@ Shell colors sourced from VS 2026 Fluent Design System tokens documented in the 
 
 ---
 
+### Apex Prime Dark and Apex Prime Light *(the flagship)*
+The best of the Apex family in one dark and light pair. Apex Prime was designed from the evidence rather than from taste: what thousands of developers praise and complain about in the most popular themes, how professional teams build their IDE themes (JetBrains Islands, VS Code Dark Modern, GitHub Primer, Flexoki, Linear), and what readability research shows about contrast, dark and light mode, and color blindness.
+
+What that adds up to:
+- **Calm, not loud.** A near-neutral graphite editor, not near-black, with soft white text. No neon, no glare, no single color shouting across the screen.
+- **A signature that works for everyone.** Copper keywords against clear blue functions. The pair stays apart even for red-green color-blind readers, where the usual purple keywords and blue functions can blur together.
+- **Comments you can actually read.** Comments, doc comments and line numbers sit clearly above the faint gray many themes use, while still staying behind your code.
+- **Highlights you can tell apart.** Selection is blue, reads of a symbol teal, writes orange and search results green, and code stays readable when they overlap, even inside a selected diff or search match.
+- **Inline suggestions don't look like comments.** AI ghost text is lavender and upright, comments are gray and italic.
+- **A real light theme, not an inverted dark one.** Prime Light keeps every role in the same hue family, with deeper, richer colors tuned for a soft off-white background: no pure-white glare, no washed-out yellows or cyans, and readable comments.
+- Full C# depth and the whole Apex language layer (TypeScript, React, Vue, HTML, CSS, Python, Rust, Go, Java) in both modes.
+
 ### Apex Ember
 An original "golden standard" dark theme synthesized from the best elements of the most popular community themes. Designed with warm pastels, accessibility research, and maximum C# semantic differentiation.
 
@@ -83,7 +95,7 @@ An original "golden standard" dark theme synthesized from the best elements of t
 - Static members get italic styling across all categories
 - Enum members use italic to distinguish from the enum type
 
-**Apex Theme Family** — six variants, each with maximum C# semantic depth:
+**Apex Theme Family** — seven variants, each with maximum C# semantic depth:
 | Variant | Color Temperature | Inspiration | Key Accent |
 |---------|------------------|-------------|------------|
 | **Ember** | Warm pastels | Catppuccin + Night Owl warmth | warm blue |
@@ -92,8 +104,9 @@ An original "golden standard" dark theme synthesized from the best elements of t
 | **Neon** | Vibrant & bold | Dracula high energy | vivid purple |
 | **Carbon** | Achromatic dark | Pure gray, measured saturation | steel blue |
 | **Pastel** | Soft pastel | Achromatic BG, chalky pastels | teal |
+| **Prime** (Dark + Light) | Near-neutral graphite / off-white | Research-built flagship | copper and blue |
 
-All six use **maximum C# semantic depth** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
+All of them use **maximum C# semantic depth** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
 Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#. Rust, Go and Java are covered too: Rust lifetimes, `self`, built-in types, macros, format specifiers and underlined `mut` bindings; Go struct and interface types, receivers, built-ins and `%v` verbs; Java annotations and their arguments.
 
@@ -328,6 +341,64 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Comments | `#7D7B7C` | 31 | Dimmer gray, italic |
 | Doc Keywords | `#8C8C8C` | 39 | Neutral gray |
 <!-- /apex-palette:pastel -->
+
+### Apex Prime Dark (Flagship)
+
+<!-- apex-palette:prime-dark -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#191B1F` | — | Near-neutral graphite (OKLCH L 0.22), between JetBrains Islands and VS Code Dark Modern |
+| Sidebar BG | `#202227` | — | Frame one step up from the editor (the Islands model) |
+| Selection | `#31415E` | — | Muted azure; comments stay readable when selected (Lc 35) |
+| Foreground | `#D8D9DD` | 82 | Near-neutral text, the reference every highlight stands out from |
+| Variables | `#D8D9DD` | 82 | Same as foreground |
+| Keywords | `#EEA763` | 62 | Copper (signature): calm for the most frequent token, opposite blue functions so the pair survives red-green color blindness |
+| Control Flow | `#FEB983` | 72 | Stronger copper, italic |
+| Strings | `#9BD588` | 71 | Green, the near-universal string convention |
+| Functions | `#85CBFF` | 69 | Clear blue |
+| Numbers | `#58F0FE` | 84 | Aqua (JetBrains New UI convention); also enum members, italic |
+| Properties | `#F29DDB` | 63 | Orchid |
+| Parameters | `#EED072` | 78 | Gold (shared with decorators) |
+| Classes | `#B7A9FF` | 60 | Violet |
+| Structs | `#8EF3B4` | 85 | Mint |
+| Interfaces | `#6AD3C4` | 68 | Teal |
+| Enums | `#FFBCC4` | 75 | Blush |
+| Type Parameters | `#D8E9B4` | 88 | Citron, apart from classes by hue and lightness |
+| Tags | `#FF99A2` | 62 | Coral-red (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#EED072` | 78 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#8B96A5` | 44 | Cool gray, set above the family floor so comments read without squinting |
+| Doc Comments | `#828C98` | 39 | Dimmer cool gray, italic |
+| Doc Keywords | `#B19A81` | 48 | Warm sand |
+<!-- /apex-palette:prime-dark -->
+
+### Apex Prime Light (Flagship)
+
+<!-- apex-palette:prime-light -->
+| Role | Hex | APCA Lc | Notes |
+|------|-----|---------|-------|
+| Editor BG | `#F5F7FA` | — | Faint cool off-white (OKLCH L 0.975): no pure-white glare, no cream cast |
+| Sidebar BG | `#EDEFF4` | — | Frame one step darker than the editor |
+| Selection | `#B8CBE3` | — | Soft azure |
+| Foreground | `#2F3238` | 94 | Near-neutral charcoal, the reference every highlight stands out from |
+| Variables | `#2F3238` | 94 | Same as foreground |
+| Keywords | `#A75A00` | 70 | Burnt copper (signature), the same role and hue as the dark variant |
+| Control Flow | `#974A00` | 76 | Deeper copper, italic |
+| Strings | `#146902` | 78 | Forest green |
+| Functions | `#006DAA` | 72 | Deep blue |
+| Numbers | `#025760` | 83 | Deep teal (aqua's light counterpart); also enum members, italic |
+| Properties | `#AA4993` | 70 | Deep orchid |
+| Parameters | `#5F4B00` | 84 | Dark ochre: gold cannot be read on a light background (shared with decorators) |
+| Classes | `#745EC1` | 70 | Violet |
+| Structs | `#03542E` | 86 | Deep forest |
+| Interfaces | `#00766C` | 72 | Deep teal |
+| Enums | `#873042` | 83 | Wine (blush's light counterpart) |
+| Type Parameters | `#5B7311` | 72 | Olive (citron's light counterpart) |
+| Tags | `#BB4355` | 70 | Crimson-coral (shared with regexp); HTML/JSX/Vue/XML tags, CSS element selectors |
+| Attributes | `#5F4B00` | 84 | Parameter color: markup attributes, JSX props, CSS class/id selectors |
+| Comments | `#858E99` | 56 | Cool gray, readable (Lc 56) yet below every code color |
+| Doc Comments | `#8D95A0` | 52 | Lighter cool gray, italic |
+| Doc Keywords | `#9A8065` | 60 | Warm sand |
+<!-- /apex-palette:prime-light -->
 
 ## Credits
 
