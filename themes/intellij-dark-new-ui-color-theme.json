@@ -914,14 +914,14 @@
         // ── C# custom: Roslyn emits controlKeyword as a separate token type ──
         "controlKeyword": "#CF8E6D",
         "string": "#6AAB73",
-        // ── C# custom: verbatim strings (same as regular strings in Rider) ──
+        // ── C# custom: verbatim strings (same as regular strings in JetBrains IDEs) ──
         "stringVerbatim": "#6AAB73",
         // ── C# custom: escape characters — keyword color (JetBrains DEFAULT_VALID_STRING_ESCAPE) ──
         "stringEscapeCharacter": "#CF8E6D",
         "number": "#2AACB8",
         "regexp": "#6AAB73",
         "operator": "#BCBEC4",
-        // ── C# custom: overloaded operators (same as operator in Rider) ──
+        // ── C# custom: overloaded operators (same as operator in JetBrains IDEs) ──
         "operatorOverloaded": "#BCBEC4",
         "decorator": "#B3AE60",
         "event": "#C77DBB",

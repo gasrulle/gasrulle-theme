@@ -31,6 +31,7 @@ function normHex(v) {
 }
 /** JetBrains scheme values are hex integers without "#" and may drop leading zeros ("ff" is #0000FF). */
 function jetbrainsHex(v) {
+    if (typeof v === "string") v = v.replace(/^#/, ""); // Rider's schemes write some values with "#"
     if (typeof v !== "string" || !/^[0-9a-fA-F]{1,8}$/.test(v)) return null;
     return normHex(v.length > 6 ? v.padStart(8, "0") : v.padStart(6, "0"));
 }
@@ -201,7 +202,10 @@ function jetbrainsTheme(def, read) {
         byName[t.name] = t;
     }
     const chain = [];
-    for (let n = def.theme; n && byName[n] && !chain.includes(byName[n]); n = byName[n].parentTheme) chain.push(byName[n]);
+    // parentTheme may name a theme by its provider id ("ExperimentalDark") instead of its name ("Dark");
+    // "themeIds" in the source maps such ids to theme names.
+    const find = (n) => byName[n] || byName[(def.themeIds || {})[n]];
+    for (let n = def.theme; n && find(n) && !chain.includes(find(n)); n = find(n).parentTheme) chain.push(find(n));
     if (!chain.length) throw new Error(`UI theme "${def.theme}" not found in ${def.files.join(", ")}`);
     const named = Object.assign({}, ...chain.slice().reverse().map((t) => t.colors || {}));
     const value = (v) => {
@@ -345,7 +349,12 @@ function openSources(config, sources) {
         const list = (v) => (typeof v === "string" ? (sources.shared || {})[v] : v);
         const def = { ...raw, files: list(raw.files), fallbackFiles: list(raw.fallbackFiles) };
         if (raw.type !== "documented" && !Array.isArray(def.files)) throw new Error(`${config.name}: source "${alias}" has no file list`);
-        const read = (file) => sourceFile(sources.repos, def.repo, file);
+        // A file may name another pinned repository as "repoId::path", for sources split across repositories
+        // (Rider's schemes in rider-theme-pack inherit from IntelliJ's in intellij-community).
+        const read = (file) => {
+            const m = /^([\w-]+)::(.+)$/.exec(file);
+            return m ? sourceFile(sources.repos, m[1], m[2]) : sourceFile(sources.repos, def.repo, file);
+        };
         out[alias] = { ...fn(def, read), def };
     }
     return out;

@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Rider Dark** and **Rider Light**: Rider's own default color schemes, ported from the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) (Rider 2025.3). Syntax from `RiderDark.xml` / `RiderLight.xml`, including Rider's C# keys (structs, enums and delegates in their own color, type parameters, namespaces, events, extension methods), and window colors from the Rider Night / Rider Day New UI themes.
+- Fidelity audit: `JetBrains/rider-theme-pack` and `intellij-community` branch `253` pinned as sources; the audit resolves UI themes whose `parentTheme` names a theme id (`ExperimentalDark`), source files split across two repositories, and scheme values written with a `#`.
+
+### Changed
+- IntelliJ theme comments no longer call JetBrains defaults "Rider" behavior.
+
 ## [0.12.0] - 2026-12-19
 
 ### Changed

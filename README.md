@@ -22,6 +22,14 @@ The classic JetBrains IntelliJ light theme, featuring a warm gray panel (`#F2F2F
 
 Colors sourced from `intellijlaf.theme.json` (workbench) and `DefaultColorSchemesManager.xml` Default scheme (syntax) from the [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0).
 
+### Rider Dark
+Rider's own default dark color scheme, the one Rider shows out of the box, with its Rider Night window colors: neutral grays (`#262626` editor), blue keywords (`#6C95EB`), tan strings (`#C9A26D`), pink numbers (`#ED94C0`), green methods (`#39CC9B`), teal fields and properties (`#66C3CC`), purple classes and interfaces (`#C191FF`), lighter purple structs, enums and delegates (`#E1BFFF`) and italic green comments (`#85C46C`).
+
+### Rider Light
+Rider's own default light color scheme with its Rider Day window colors: blue keywords (`#0F54D6`), brown strings (`#8C6C41`), green methods (`#00855F`), teal fields (`#0093A1`), purple classes (`#6B2FBA`) and italic green comments (`#248700`).
+
+Both Rider themes are sourced from `RiderDark.xml` / `RiderLight.xml` and `RiderNight.theme.json` / `RiderDay.theme.json` in the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) repository (Apache 2.0), as bundled with Rider 2025.3. The IntelliJ themes above are IntelliJ IDEA's defaults; these two are what Rider itself uses.
+
 ### Visual Studio Dark 2019
 A faithful port of the Visual Studio IDE Dark theme, with key differences from VS Code's built-in Dark+:
 - **Type differentiation**: Structs (`#86C691`), interfaces/enums (`#B8D7A3`), and classes (`#4EC9B0`) each have distinct colors
@@ -122,19 +130,19 @@ The only theme in the family with truly achromatic backgrounds (R=G=B). Pure gra
 
 ### Ported Themes
 
-| Element        | New UI Dark   | Darcula       |
-|----------------|---------------|---------------|
-| Editor BG      | `#1E1F22`     | `#2B2B2B`     |
-| Sidebar BG     | `#2B2D30`     | `#3C3F41`     |
-| Foreground     | `#BCBEC4`     | `#A9B7C6`     |
-| Keywords       | `#CF8E6D`     | `#CC7832`     |
-| Strings        | `#6AAB73`     | `#6A8759`     |
-| Functions      | `#56A8F5`     | `#FFC66D`     |
-| Numbers        | `#2AACB8`     | `#6897BB`     |
-| Properties     | `#C77DBB`     | `#9876AA`     |
-| Comments       | `#7A7E85`     | `#808080`     |
-| Annotations    | `#B3AE60`     | `#BBB529`     |
-| Accent         | `#3574F0`     | `#4A88C7`     |
+| Element        | IntelliJ Dark (New UI) | IntelliJ Darcula | Rider Dark |
+|----------------|---------------|---------------|---------------|
+| Editor BG      | `#1E1F22`     | `#2B2B2B`     | `#262626`     |
+| Sidebar BG     | `#2B2D30`     | `#3C3F41`     | `#2B2B2B`     |
+| Foreground     | `#BCBEC4`     | `#A9B7C6`     | `#D0D0D0`     |
+| Keywords       | `#CF8E6D`     | `#CC7832`     | `#6C95EB`     |
+| Strings        | `#6AAB73`     | `#6A8759`     | `#C9A26D`     |
+| Functions      | `#56A8F5`     | `#FFC66D`     | `#39CC9B`     |
+| Numbers        | `#2AACB8`     | `#6897BB`     | `#ED94C0`     |
+| Properties     | `#C77DBB`     | `#9876AA`     | `#66C3CC`     |
+| Comments       | `#7A7E85`     | `#808080`     | `#85C46C`     |
+| Annotations    | `#B3AE60`     | `#BBB529`     | `#C191FF`     |
+| Accent         | `#3574F0`     | `#4A88C7`     | `#3574F0`     |
 
 Apex palette tables are generated from the design tokens in [`design/apex/`](design/apex/). APCA Lc is the measured text contrast on the editor background.
 
@@ -315,6 +323,8 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 ## Credits
 
 JetBrains theme colors sourced from the official [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0 License).
+
+Rider theme colors sourced from the official [JetBrains Rider UI Theme Pack](https://github.com/JetBrains/rider-theme-pack) repository (Apache 2.0 License).
 
 Visual Studio Dark 2019 theme colors sourced from the [Roslyn VisualStudio2019.xml](https://github.com/dotnet/roslyn/blob/main/src/VisualStudio/Core/Def/ColorSchemes/VisualStudio2019.xml) color scheme (MIT License).
 

@@ -5,7 +5,7 @@
 ## Project Overview
 This is a **VS Code theme pack extension** containing a growing collection of color themes:
 
-- **Ported themes** — faithful recreations of IDE themes from JetBrains IntelliJ, Visual Studio, and others
+- **Ported themes** — faithful recreations of IDE themes from JetBrains IntelliJ, JetBrains Rider, Visual Studio, and others
 - **Original themes** — unique color schemes designed from scratch
 
 ### Currently Implemented
@@ -13,6 +13,8 @@ This is a **VS Code theme pack extension** containing a growing collection of co
 - **IntelliJ Darcula** — The classic JetBrains Darcula theme (`themes/intellij-darcula-color-theme.json`)
 - **IntelliJ Light (New UI)** — The modern JetBrains 2023+ New UI light theme (`themes/intellij-light-new-ui-color-theme.json`)
 - **IntelliJ Light (Classic)** — The classic JetBrains IntelliJ light theme (`themes/intellij-light-classic-color-theme.json`)
+- **Rider Dark** — Rider's own default dark scheme with the Rider Night New UI theme, Rider 2025.3 (`themes/rider-dark-color-theme.json`)
+- **Rider Light** — Rider's own default light scheme with the Rider Day New UI theme, Rider 2025.3 (`themes/rider-light-color-theme.json`)
 - **Visual Studio Dark 2019** — Faithful VS IDE Dark port (`themes/vs-dark-color-theme.json`)
 - **Visual Studio Dark 2022** — Faithful VS IDE 2022 Dark port (`themes/vs-dark-2022-color-theme.json`)
 - **Visual Studio Dark 2026** — Faithful VS IDE 2026 Dark port, Fluent Design tokens (`themes/vs-dark-2026-color-theme.json`)
@@ -35,6 +37,8 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `intellij-darcula-color-theme.json` — Classic Darcula workbench colors, tokenColors, and semanticTokenColors
   - `intellij-light-new-ui-color-theme.json` — New UI Light workbench colors, tokenColors, and semanticTokenColors
   - `intellij-light-classic-color-theme.json` — Classic IntelliJ Light workbench colors, tokenColors, and semanticTokenColors
+  - `rider-dark-color-theme.json` — Rider Dark scheme + Rider Night UI (from `JetBrains/rider-theme-pack`)
+  - `rider-light-color-theme.json` — Rider Light scheme + Rider Day UI (from `JetBrains/rider-theme-pack`)
   - `vs-dark-color-theme.json` — Visual Studio IDE 2019 Dark port
   - `vs-dark-2022-color-theme.json` — Visual Studio IDE 2022 Dark port
   - `vs-dark-2026-color-theme.json` — Visual Studio IDE 2026 Dark port
@@ -86,6 +90,14 @@ Sourced from the same repository:
 - **New UI Light**: `expUI_light.theme.json` (workbench) + `expUI_lightScheme.xml` (syntax)
 - **Classic IntelliJ Light**: `intellijlaf.theme.json` (workbench) + `DefaultColorSchemesManager.xml` Default scheme (syntax)
 
+### JetBrains Rider Themes
+Rider adds its own bundled plugin, the Rider UI Theme Pack, on top of the IntelliJ Platform. Sourced from the official [JetBrains/rider-theme-pack](https://github.com/JetBrains/rider-theme-pack) repository (Apache 2.0), branch `253` (Rider 2025.3, the newest public branch). Its `plugin.xml` registers Rider Light and Rider Dark as Rider's default schemes.
+
+- **Rider Dark**: `RiderNight.theme.json` (workbench, parent `expUI_dark.theme.json`) + `colorSchemes/RiderDark.xml` (syntax, parent Darcula → Default in `DefaultColorSchemesManager.xml`)
+- **Rider Light**: `RiderDay.theme.json` (workbench, parent `expUI_light.theme.json`) + `colorSchemes/RiderLight.xml` (syntax, parent Default)
+
+The parents come from `intellij-community` branch `253`, the platform Rider 2025.3 builds on. C# colors use Rider's `ReSharper.*` keys where the scheme sets them (structs, enums, delegates, type parameters, namespaces, events, extension methods, inactive preprocessor branches). Keys the scheme leaves out, such as properties, fall back to the IntelliJ default keys (`DEFAULT_INSTANCE_FIELD` and so on); Rider decides those fallbacks in closed code, so they are an assumption. Rider underlines reassigned locals in color, which a VS Code theme cannot express.
+
 When modifying or adding colors, always cross-reference the official JetBrains sources above to maintain fidelity.
 
 ### Visual Studio Themes
@@ -111,6 +123,7 @@ Ported themes do not follow the Apex rules; they follow the IDE they port. `npm 
 
 | Repository | Pinned files |
 |------------|--------------|
+| `JetBrains/rider-theme-pack` (Apache 2.0) | Rider's schemes (`RiderDark.xml`, `RiderLight.xml`) and UI themes (`RiderNight.theme.json`, `RiderDay.theme.json`), branch `253`. Their IntelliJ parents are pinned separately as `intellij-253` (branch `253` of `intellij-community`) |
 | `JetBrains/intellij-community` (Apache 2.0) | Editor schemes (`expUI_darkScheme.xml`, `expUI_lightScheme.xml`, `DefaultColorSchemesManager.xml`), UI themes (`expUI_dark/light.theme.json`, `darcula.theme.json`, `intellijlaf.theme.json`) and the Java declarations of attribute-key fallbacks |
 | `dotnet/roslyn` (MIT) | `VisualStudio2019.xml`, the C# classification colors |
 | `microsoft/vscode` (MIT) | `dark_vs.json` and the workbench color registry (VS Code defaults for UI elements Visual Studio has no counterpart for) |
@@ -144,6 +157,42 @@ The audit fails when a mapped color differs, when a color is in no source and no
 | Accent      | `#3574F0` | Blue6                    |
 | Doc Comments| `#5F826B` | Green-tinted, italic (DEFAULT_DOC_COMMENT) |
 | Doc Keywords| `#67A37C` | Green-tinted (DEFAULT_DOC_COMMENT_TAG)     |
+
+### Rider Dark
+| Role        | Hex       | Source Key               |
+|-------------|-----------|--------------------------|
+| Editor BG   | `#262626` | TEXT background |
+| Sidebar BG  | `#2B2B2B` | Gray2 (Rider Night) |
+| Foreground  | `#D0D0D0` | TEXT foreground           |
+| Keywords    | `#6C95EB` | DEFAULT_KEYWORD          |
+| Strings     | `#C9A26D` | DEFAULT_STRING           |
+| Functions   | `#39CC9B` | DEFAULT_FUNCTION_DECLARATION, DEFAULT_INSTANCE_METHOD |
+| Numbers     | `#ED94C0` | DEFAULT_NUMBER           |
+| Properties  | `#66C3CC` | DEFAULT_INSTANCE_FIELD (fields and properties) |
+| Classes     | `#C191FF` | DEFAULT_CLASS_NAME, DEFAULT_INTERFACE_NAME, ReSharper.TYPE_PARAMETER_IDENTIFIER, ReSharper.NAMESPACE_IDENTIFIER, DEFAULT_METADATA |
+| Structs     | `#E1BFFF` | ReSharper.STRUCT_IDENTIFIER, ReSharper.ENUM_IDENTIFIER, ReSharper.DELEGATE_IDENTIFIER |
+| Comments    | `#85C46C` | DEFAULT_LINE_COMMENT (italic) |
+| Accent      | `#3574F0` | Blue6 (Button.default.startBackground) |
+| Doc Comments| `#85C46C` | DEFAULT_DOC_COMMENT (italic) |
+| Doc Keywords| `#487D34` | DEFAULT_DOC_COMMENT_TAG  |
+
+### Rider Light
+| Role        | Hex       | Source Key               |
+|-------------|-----------|--------------------------|
+| Editor BG   | `#FFFFFF` | GUTTER_BACKGROUND (TEXT sets none) |
+| Sidebar BG  | `#F7F7F7` | Gray2 (Rider Day) |
+| Foreground  | `#202020` | TEXT foreground           |
+| Keywords    | `#0F54D6` | DEFAULT_KEYWORD          |
+| Strings     | `#8C6C41` | DEFAULT_STRING           |
+| Functions   | `#00855F` | DEFAULT_FUNCTION_DECLARATION, DEFAULT_INSTANCE_METHOD |
+| Numbers     | `#AB2F6B` | DEFAULT_NUMBER           |
+| Properties  | `#0093A1` | DEFAULT_INSTANCE_FIELD (fields and properties) |
+| Classes     | `#6B2FBA` | DEFAULT_CLASS_NAME, DEFAULT_INTERFACE_NAME, ReSharper.TYPE_PARAMETER_IDENTIFIER, ReSharper.NAMESPACE_IDENTIFIER, DEFAULT_METADATA |
+| Structs     | `#300073` | ReSharper.STRUCT_IDENTIFIER, ReSharper.ENUM_IDENTIFIER, ReSharper.DELEGATE_IDENTIFIER |
+| Comments    | `#248700` | DEFAULT_LINE_COMMENT (italic) |
+| Accent      | `#3574F0` | Blue6 (Button.default.startBackground) |
+| Doc Comments| `#248700` | DEFAULT_DOC_COMMENT (italic) |
+| Doc Keywords| `#8BC775` | DEFAULT_DOC_COMMENT_TAG  |
 
 ### Classic Darcula
 | Role        | Hex       |
@@ -785,6 +834,8 @@ C# Roslyn emits custom semantic token types for XML doc comments that are **not*
 | IntelliJ Darcula | `#629755` | `#629755` | Green, italic (DEFAULT_DOC_COMMENT) |
 | IntelliJ Light (New UI) | `#8C8C8C` | `#999999` | Gray, italic |
 | IntelliJ Light (Classic) | `#808080` | `#808080` | Gray, italic + bold tags |
+| Rider Dark | `#85C46C` | `#487D34` | Green, italic (Rider DEFAULT_DOC_COMMENT / DEFAULT_DOC_COMMENT_TAG) |
+| Rider Light | `#248700` | `#8BC775` | Green, italic (Rider DEFAULT_DOC_COMMENT / DEFAULT_DOC_COMMENT_TAG) |
 | Visual Studio Dark 2019 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2022 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
 | Visual Studio Dark 2026 | `#608B4E` | `#608B4E` | Green (Roslyn VisualStudio2019.xml xml doc comment) |
@@ -1056,6 +1107,44 @@ All themes must include these 15 custom token entries in `semanticTokenColors` (
 | `plainKeyword` | `#000080` | Same as keyword (bold) |
 | `field` | `#660E7A` | DEFAULT_INSTANCE_FIELD (bold) |
 | `local` | `#000000` | Foreground |
+
+**Rider Dark:**
+| Token | Color | Source |
+|-------|-------|--------|
+| `controlKeyword` | `#6C95EB` | Same as keyword (Rider doesn't distinguish) |
+| `operatorOverloaded` | `#BDBDBD` | DEFAULT_OPERATION_SIGN |
+| `stringVerbatim` | `#C9A26D` | Same as string |
+| `stringEscapeCharacter` | `#D688D4` | DEFAULT_VALID_STRING_ESCAPE |
+| `preprocessorKeyword` | `#6C95EB` | Same as keyword |
+| `preprocessorText` | `#D0D0D0` | TEXT |
+| `excludedCode` | `#787878` | ReSharper.INACTIVE_PREPROCESSOR_BRANCH |
+| `punctuation` | `#BDBDBD` | DEFAULT_BRACES |
+| `delegate` | `#E1BFFF` | ReSharper.DELEGATE_IDENTIFIER |
+| `extensionMethod` | `#39CC9B` | ReSharper.EXTENSION_METHOD_IDENTIFIER |
+| `recordClass` | `#C191FF` | DEFAULT_CLASS_NAME |
+| `recordStruct` | `#E1BFFF` | ReSharper.STRUCT_IDENTIFIER |
+| `plainKeyword` | `#6C95EB` | Same as keyword |
+| `field` | `#66C3CC` | DEFAULT_INSTANCE_FIELD |
+| `local` | `#BDBDBD` | DEFAULT_LOCAL_VARIABLE |
+
+**Rider Light:**
+| Token | Color | Source |
+|-------|-------|--------|
+| `controlKeyword` | `#0F54D6` | Same as keyword (Rider doesn't distinguish) |
+| `operatorOverloaded` | `#383838` | DEFAULT_OPERATION_SIGN |
+| `stringVerbatim` | `#8C6C41` | Same as string |
+| `stringEscapeCharacter` | `#941290` | DEFAULT_VALID_STRING_ESCAPE |
+| `preprocessorKeyword` | `#0F54D6` | Same as keyword |
+| `preprocessorText` | `#202020` | TEXT |
+| `excludedCode` | `#949494` | ReSharper.INACTIVE_PREPROCESSOR_BRANCH |
+| `punctuation` | `#383838` | DEFAULT_BRACES |
+| `delegate` | `#300073` | ReSharper.DELEGATE_IDENTIFIER |
+| `extensionMethod` | `#00855F` | ReSharper.EXTENSION_METHOD_IDENTIFIER |
+| `recordClass` | `#6B2FBA` | DEFAULT_CLASS_NAME |
+| `recordStruct` | `#300073` | ReSharper.STRUCT_IDENTIFIER |
+| `plainKeyword` | `#0F54D6` | Same as keyword |
+| `field` | `#0093A1` | DEFAULT_INSTANCE_FIELD |
+| `local` | `#383838` | DEFAULT_LOCAL_VARIABLE |
 
 ### When Adding Workbench Colors
 1. Look up the VS Code color key in the [Theme Color Reference](https://code.visualstudio.com/api/references/theme-color)

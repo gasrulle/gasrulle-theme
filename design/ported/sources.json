@@ -7,6 +7,18 @@
             "license": "Apache-2.0",
             "note": "JetBrains editor color schemes and UI themes (master, 2026-12-19)"
         },
+        "intellij-253": {
+            "repo": "JetBrains/intellij-community",
+            "commit": "373035f4c00f8f0c0b94bdc789fb380f6c258614",
+            "license": "Apache-2.0",
+            "note": "IntelliJ Platform 2025.3 (branch 253), the platform Rider 2025.3 builds on: parent schemes and UI themes of the Rider ports"
+        },
+        "rider": {
+            "repo": "JetBrains/rider-theme-pack",
+            "commit": "f32bbd56275af2b728dcfec445cd9a968828713f",
+            "license": "Apache-2.0",
+            "note": "Rider UI Theme Pack bundled with Rider 2025.3 (branch 253, the newest public branch): Rider Dark, Rider Light and Rider Islands Dark schemes, Rider Night and Rider Day UI themes"
+        },
         "roslyn": {
             "repo": "dotnet/roslyn",
             "commit": "73470d978c7389401c92365a7161ebe6efef58ba",
