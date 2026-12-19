@@ -1,7 +1,7 @@
 {
-    "name": "Apex Steel++",
+    "name": "Apex Steel",
     "description": "Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature bias.",
-    "theme": "themes/apex-steel-pp-color-theme.json",
+    "theme": "themes/apex-steel-color-theme.json",
     "temperature": "neutral",
     "achromaticSurfaces": false,
     "chromaMax": 0.16,

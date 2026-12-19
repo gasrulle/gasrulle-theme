@@ -65,7 +65,7 @@ Shell colors sourced from VS 2026 Fluent Design System tokens documented in the 
 
 ---
 
-### Apex Ember++
+### Apex Ember
 An original "golden standard" dark theme synthesized from the best elements of the most popular community themes. Designed with warm pastels, accessibility research, and maximum C# semantic differentiation.
 
 **Design Philosophy** — what makes this theme special:
@@ -75,7 +75,7 @@ An original "golden standard" dark theme synthesized from the best elements of t
 - **One Dark Pro** — Clean C# scoping: well-organized type/variable differentiation
 - **Dracula** — Vivid accent distinctiveness: every syntax role clearly separated
 
-**C# Semantic Depth (++ = Maximum)**:
+**Maximum C# Semantic Depth**:
 - Every type category has a unique color: classes (teal), structs (sage), interfaces (lavender), enums (flamingo)
 - Properties (pink) are distinct from variables (foreground)
 - Parameters (amber) are distinct from local variables
@@ -86,44 +86,44 @@ An original "golden standard" dark theme synthesized from the best elements of t
 **Apex Theme Family** — six variants, each with maximum C# semantic depth:
 | Variant | Color Temperature | Inspiration | Key Accent |
 |---------|------------------|-------------|------------|
-| **Ember++** | Warm pastels | Catppuccin + Night Owl warmth | warm blue |
-| **Frost++** | Cool & modern | Tokyo Night blue-tinted | azure |
-| **Steel++** | Balanced neutral | One Dark Pro balance | clear blue |
-| **Neon++** | Vibrant & bold | Dracula high energy | vivid purple |
-| **Carbon++** | Achromatic dark | Pure gray, measured saturation | steel blue |
-| **Pastel++** | Soft pastel | Achromatic BG, chalky pastels | teal |
+| **Ember** | Warm pastels | Catppuccin + Night Owl warmth | warm blue |
+| **Frost** | Cool & modern | Tokyo Night blue-tinted | azure |
+| **Steel** | Balanced neutral | One Dark Pro balance | clear blue |
+| **Neon** | Vibrant & bold | Dracula high energy | vivid purple |
+| **Carbon** | Achromatic dark | Pure gray, measured saturation | steel blue |
+| **Pastel** | Soft pastel | Achromatic BG, chalky pastels | teal |
 
-All six use **maximum C# semantic depth (++)** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
+All six use **maximum C# semantic depth** — every type category gets a unique color, properties are distinct from variables, parameters are distinct from locals, static members get italic styling.
 
 Beyond C#, every Apex theme also carries a **language layer** for TypeScript/JavaScript, React (JSX/TSX), Vue, HTML, CSS/SCSS/Less and Python: dedicated tag and attribute colors, CSS pseudo-classes, Vue directive shorthands, Python f-string placeholders, docstrings and keyword arguments, plus semantic colors for JS built-ins (`console`, `window`), Vue components and Python `self`/`cls` and dunder methods. TypeScript/JavaScript `const` stays upright; italic readonly variables are kept for C#.
 
 Every Apex palette is checked automatically against the **Apex Design Standard**: perceptual (APCA) text contrast with a ceiling against glare, a saturation ceiling for dark backgrounds, minimum perceptual color distance between token types, separation from plain text under red-green color-blindness simulation, and readable text on selections. Details are in [CLAUDE.md](CLAUDE.md#apex-design-system).
 
-### Apex Pastel++ *(Soft & Chalky)*
+### Apex Pastel *(Soft & Chalky)*
 An achromatic dark theme with soft, chalky pastel syntax. Pure gray backgrounds (R=G=B) paired with teal keywords, lilac functions, and amber classes — entirely different hue families from Ember. Low chroma throughout (OKLCH C ≤ 0.09), with lightness spread and bold function declarations doing the work hue cannot.
 - Keywords in pastel teal, functions in lilac
 - Properties in pastel rose, parameters in chartreuse
 - Five distinct type colors: classes in amber, structs in jade, interfaces in orchid, enums in periwinkle
 
-### Apex Frost++ *(Cool & Modern temperature)*
+### Apex Frost *(Cool & Modern temperature)*
 A cool blue-tinted dark theme inspired by Tokyo Night Storm. Sleek and professional with sharp syntax against quiet chrome.
 - Keywords in azure blue, functions in cyan
 - Properties in teal-green for a cool, functional feel
 - Blue-gray comments blend into the cool background
 
-### Apex Steel++ *(Balanced Neutral)*
+### Apex Steel *(Balanced Neutral)*
 A neutral, balanced dark theme inspired by One Dark Pro. Professional clarity without color temperature bias.
 - Keywords in purple, functions in blue
 - Properties in salmon-rose, the One Dark red lifted for readability
 - Neutral gray comments for clean readability
 
-### Apex Neon++ *(Vibrant & Bold)*
+### Apex Neon *(Vibrant & Bold)*
 A high-energy dark theme inspired by Dracula. Maximum visual intensity with vivid, saturated colors.
 - Keywords in hot pink, functions in neon green
 - Properties in warm gold, apart from the golden parameters
 - Dracula blue-gray comments stay quiet while neon blazes
 
-### Apex Carbon++ *(Achromatic Dark)*
+### Apex Carbon *(Achromatic Dark)*
 The only theme in the family with truly achromatic backgrounds (R=G=B). Pure graphite editor surface with zero color cast — every other Apex theme has blue or purple undertones. Syntax hues are spread evenly across the color wheel for temperature neutrality.
 - Keywords in rose pink, functions in steel blue
 - Properties in bright salmon, warm and clearly visible
@@ -155,7 +155,7 @@ The Apex themes are tuned for a 14–16px editor font at regular or medium weigh
 
 Apex palette tables are generated from the design tokens in [`design/apex/`](design/apex/). APCA Lc is the measured text contrast on the editor background.
 
-### Apex Ember++ (Warm Pastels)
+### Apex Ember (Warm Pastels)
 
 <!-- apex-palette:ember -->
 | Role | Hex | APCA Lc | Notes |
@@ -184,7 +184,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Keywords | `#998979` | 39 | Warm amber-sand |
 <!-- /apex-palette:ember -->
 
-### Apex Frost++ (Cool & Modern)
+### Apex Frost (Cool & Modern)
 
 <!-- apex-palette:frost -->
 | Role | Hex | APCA Lc | Notes |
@@ -213,7 +213,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Keywords | `#788EA7` | 39 | Cool steel-blue |
 <!-- /apex-palette:frost -->
 
-### Apex Steel++ (Balanced Neutral)
+### Apex Steel (Balanced Neutral)
 
 <!-- apex-palette:steel -->
 | Role | Hex | APCA Lc | Notes |
@@ -242,7 +242,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Keywords | `#928B80` | 39 | Warm sand |
 <!-- /apex-palette:steel -->
 
-### Apex Neon++ (Vibrant & Bold)
+### Apex Neon (Vibrant & Bold)
 
 <!-- apex-palette:neon -->
 | Role | Hex | APCA Lc | Notes |
@@ -271,7 +271,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Keywords | `#97869E` | 39 | Muted lilac |
 <!-- /apex-palette:neon -->
 
-### Apex Carbon++ (Achromatic Dark)
+### Apex Carbon (Achromatic Dark)
 
 <!-- apex-palette:carbon -->
 | Role | Hex | APCA Lc | Notes |
@@ -300,7 +300,7 @@ Apex palette tables are generated from the design tokens in [`design/apex/`](des
 | Doc Keywords | `#958A83` | 39 | Near-achromatic sand |
 <!-- /apex-palette:carbon -->
 
-### Apex Pastel++ (Soft & Chalky)
+### Apex Pastel (Soft & Chalky)
 
 <!-- apex-palette:pastel -->
 | Role | Hex | APCA Lc | Notes |

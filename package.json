@@ -94,34 +94,34 @@
                 "path": "./themes/vs-dark-2026-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Ember++",
+                "label": "Gasrulle - Apex Ember",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-ember-pp-color-theme.json"
+                "path": "./themes/apex-ember-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Frost++",
+                "label": "Gasrulle - Apex Frost",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-frost-pp-color-theme.json"
+                "path": "./themes/apex-frost-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Steel++",
+                "label": "Gasrulle - Apex Steel",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-steel-pp-color-theme.json"
+                "path": "./themes/apex-steel-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Neon++",
+                "label": "Gasrulle - Apex Neon",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-neon-pp-color-theme.json"
+                "path": "./themes/apex-neon-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Carbon++",
+                "label": "Gasrulle - Apex Carbon",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-carbon-pp-color-theme.json"
+                "path": "./themes/apex-carbon-color-theme.json"
             },
             {
-                "label": "Gasrulle - Apex Pastel++",
+                "label": "Gasrulle - Apex Pastel",
                 "uiTheme": "vs-dark",
-                "path": "./themes/apex-pastel-pp-color-theme.json"
+                "path": "./themes/apex-pastel-color-theme.json"
             }
         ]
     }

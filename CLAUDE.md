@@ -19,12 +19,12 @@ This is a **VS Code theme pack extension** containing a growing collection of co
 - **Visual Studio Dark 2019** — Faithful VS IDE Dark port (`themes/vs-dark-color-theme.json`)
 - **Visual Studio Dark 2022** — Faithful VS IDE 2022 Dark port (`themes/vs-dark-2022-color-theme.json`)
 - **Visual Studio Dark 2026** — Faithful VS IDE 2026 Dark port, Fluent Design tokens (`themes/vs-dark-2026-color-theme.json`)
-- **Apex Ember++** — Original warm pastel dark theme, max C# depth (`themes/apex-ember-pp-color-theme.json`)
-- **Apex Frost++** — Original cool blue-tinted dark theme, Tokyo Night inspired, max C# depth (`themes/apex-frost-pp-color-theme.json`)
-- **Apex Steel++** — Original neutral balanced dark theme, One Dark Pro inspired, max C# depth (`themes/apex-steel-pp-color-theme.json`)
-- **Apex Neon++** — Original vibrant high-energy dark theme, Dracula inspired, max C# depth (`themes/apex-neon-pp-color-theme.json`)
-- **Apex Carbon++** — Original achromatic dark theme, pure gray backgrounds, measured syntax, max C# depth (`themes/apex-carbon-pp-color-theme.json`)
-- **Apex Pastel++** — Original soft pastel dark theme, achromatic BG, teal keywords, max C# depth (`themes/apex-pastel-pp-color-theme.json`)
+- **Apex Ember** — Original warm pastel dark theme, max C# depth (`themes/apex-ember-color-theme.json`)
+- **Apex Frost** — Original cool blue-tinted dark theme, Tokyo Night inspired, max C# depth (`themes/apex-frost-color-theme.json`)
+- **Apex Steel** — Original neutral balanced dark theme, One Dark Pro inspired, max C# depth (`themes/apex-steel-color-theme.json`)
+- **Apex Neon** — Original vibrant high-energy dark theme, Dracula inspired, max C# depth (`themes/apex-neon-color-theme.json`)
+- **Apex Carbon** — Original achromatic dark theme, pure gray backgrounds, measured syntax, max C# depth (`themes/apex-carbon-color-theme.json`)
+- **Apex Pastel** — Original soft pastel dark theme, achromatic BG, teal keywords, max C# depth (`themes/apex-pastel-color-theme.json`)
 
 ### Planned
 - Visual Studio Light
@@ -44,12 +44,12 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
   - `vs-dark-color-theme.json` — Visual Studio IDE 2019 Dark port
   - `vs-dark-2022-color-theme.json` — Visual Studio IDE 2022 Dark port
   - `vs-dark-2026-color-theme.json` — Visual Studio IDE 2026 Dark port
-  - `apex-ember-pp-color-theme.json` — Original Apex Ember++ (warm pastels, max C# depth)
-  - `apex-frost-pp-color-theme.json` — Original Apex Frost++ (cool blue-tinted, Tokyo Night inspired)
-  - `apex-steel-pp-color-theme.json` — Original Apex Steel++ (neutral balanced, One Dark Pro inspired)
-  - `apex-neon-pp-color-theme.json` — Original Apex Neon++ (vibrant high-energy, Dracula inspired)
-  - `apex-carbon-pp-color-theme.json` — Original Apex Carbon++ (achromatic dark, measured syntax)
-  - `apex-pastel-pp-color-theme.json` — Original Apex Pastel++ (soft pastel, achromatic background)
+  - `apex-ember-color-theme.json` — Original Apex Ember (warm pastels, max C# depth)
+  - `apex-frost-color-theme.json` — Original Apex Frost (cool blue-tinted, Tokyo Night inspired)
+  - `apex-steel-color-theme.json` — Original Apex Steel (neutral balanced, One Dark Pro inspired)
+  - `apex-neon-color-theme.json` — Original Apex Neon (vibrant high-energy, Dracula inspired)
+  - `apex-carbon-color-theme.json` — Original Apex Carbon (achromatic dark, measured syntax)
+  - `apex-pastel-color-theme.json` — Original Apex Pastel (soft pastel, achromatic background)
 - `design/apex/` — Apex design system: `rules.json` (the Apex Design Standard thresholds) and one token file per Apex theme (`ember.json`, `frost.json`, `steel.json`, `neon.json`, `carbon.json`, `pastel.json`)
 - `design/ported/` — Ported theme fidelity configs: `sources.json` (official source repositories pinned to a commit) and one config per ported theme mapping its colors to source keys
 - `scripts/` — Development tooling, not shipped in the VSIX: `apex-audit.js` and `ported-audit.js` (both run by `npm test`), `apex-sync.js` (`npm run sync`), `apex-docs.js` (`npm run docs`), `apex-lib.js` (shared color math), `ported-lib.js` (source download and parsing)
@@ -65,11 +65,11 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 - Theme file names: `{source}-{variant}-color-theme.json` (e.g., `intellij-dark-new-ui-color-theme.json`)
 
 ## Adding a New Theme
-1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex ++ file; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
+1. **Clone structure**: Copy the closest existing theme file as a starting point (for Apex themes, use an existing Apex theme file; for ported themes, use the closest existing port). This ensures correct workbench color keys, TextMate scope structure, and semantic token patterns are inherited.
 2. **Design the palette**: For new Apex variants, copy the closest token file in `design/apex/` to `design/apex/{variant}.json`, point its `theme` at the new theme file, and design the palette there following **Creating a New Apex Palette**. For ported themes, extract colors from official sources and add a fidelity config in `design/ported/` (see **Ported Theme Fidelity**).
 3. **Apply colors**: For Apex themes run `npm run sync`, which replaces the cloned theme's colors with the new tokens everywhere in the file. For ported themes replace the hex values by hand. Do not remove or reorder existing scopes — only change color values.
 4. **Register it** in `package.json` under `contributes.themes` following the naming convention.
-5. **Apply the ++ specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — ++ Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**).
+5. **Apply the C# depth specification**: All Apex themes use maximum C# semantic depth — see the **C# Semantic Depth — Specification** section. Make sure `semanticTokenColors` and `tokenColors` match it, and add the **Language Layer** rules (see **Language Layer — Specification**).
 6. **Validate**: Run `npm test` (Apex themes must pass every rule, ported themes must match their sources) and check the VS Code Problems panel for invalid/deprecated theme properties and transparency issues.
 7. **Document**: Update `README.md`, `CHANGELOG.md`, this file (`CLAUDE.md`), and `.github/copilot-instructions.md` with the new theme's file listing. For Apex themes add an `<!-- apex-palette:{variant} -->` / `<!-- /apex-palette:{variant} -->` marker pair where the palette table goes and run `npm run docs`.
 8. **Update issue templates**: Add the new theme to the dropdown lists in `.github/ISSUE_TEMPLATE/01-bug-report.yml` and `.github/ISSUE_TEMPLATE/02-color-change.yml`.
@@ -78,7 +78,7 @@ This is a **pure JSON declarative extension** — no TypeScript, no compilation,
 ## Color Sources & Accuracy
 For ported themes, colors must be sourced from official repositories to maintain fidelity.
 
-> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# ++ depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, ++ depth spec, holistic change protocol, etc.) apply **only to original themes**. `npm test` checks every ported theme against its pinned official sources — see **Ported Theme Fidelity**.
+> **Ported Theme Primacy Rule**: Ported themes exist to faithfully recreate the source IDE's appearance in VS Code. When any project rule (bracket colors, overlay alphas, contrast minimums, selection consistency, C# depth spec, etc.) conflicts with the original creator's design, **the original creator's design wins**. Only add colors or behaviors that the source IDE actually defines. Do not invent values — such as bracket pair colorization or custom highlight overlays — that have no basis in the official source files. Project-specific rules (Apex palette methodology, C# depth spec, holistic change protocol, etc.) apply **only to original themes**. `npm test` checks every ported theme against its pinned official sources — see **Ported Theme Fidelity**.
 
 ### JetBrains IntelliJ Themes
 Sourced from the official [JetBrains IntelliJ Community Edition](https://github.com/JetBrains/intellij-community) repository (Apache 2.0):
@@ -251,7 +251,7 @@ The audit fails when a mapped color differs, when a color is in no source and no
 ### Apex palettes
 The Apex tables below are generated from `design/apex/*.json` by `npm run docs` — edit the token files, never the tables. APCA Lc is the measured contrast on the editor background (see **Apex Design Standard**).
 
-#### Apex Ember++ (Original — Warm Pastels)
+#### Apex Ember (Original — Warm Pastels)
 Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (semantics), One Dark Pro (C# scoping) and Dracula (distinctiveness). Tokens: `design/apex/ember.json`.
 
 <!-- apex-palette:ember -->
@@ -281,7 +281,7 @@ Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), T
 | Doc Keywords | `#998979` | 39 | Warm amber-sand |
 <!-- /apex-palette:ember -->
 
-#### Apex Frost++ (Original — Midnight Frost)
+#### Apex Frost (Original — Midnight Frost)
 Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted backgrounds, muted warmth on accents like candlelight through frosted glass. Tokens: `design/apex/frost.json`.
 
 <!-- apex-palette:frost -->
@@ -311,7 +311,7 @@ Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted bac
 | Doc Keywords | `#788EA7` | 39 | Cool steel-blue |
 <!-- /apex-palette:frost -->
 
-#### Apex Steel++ (Original — Balanced Neutral)
+#### Apex Steel (Original — Balanced Neutral)
 Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature bias. Tokens: `design/apex/steel.json`.
 
 <!-- apex-palette:steel -->
@@ -341,7 +341,7 @@ Balanced neutral. Inspired by One Dark Pro: clean, no strong color temperature b
 | Doc Keywords | `#928B80` | 39 | Warm sand |
 <!-- /apex-palette:steel -->
 
-#### Apex Neon++ (Original — Vibrant & Bold)
+#### Apex Neon (Original — Vibrant & Bold)
 Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chroma ceiling 0.19 instead of 0.16). Tokens: `design/apex/neon.json`.
 
 <!-- apex-palette:neon -->
@@ -371,7 +371,7 @@ Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chr
 | Doc Keywords | `#97869E` | 39 | Muted lilac |
 <!-- /apex-palette:neon -->
 
-#### Apex Carbon++ (Original — Achromatic Dark)
+#### Apex Carbon (Original — Achromatic Dark)
 Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the wheel so no temperature dominates. Tokens: `design/apex/carbon.json`.
 
 <!-- apex-palette:carbon -->
@@ -401,7 +401,7 @@ Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the whee
 | Doc Keywords | `#958A83` | 39 | Near-achromatic sand |
 <!-- /apex-palette:carbon -->
 
-#### Apex Pastel++ (Original — Achromatic Pastels)
+#### Apex Pastel (Original — Achromatic Pastels)
 Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma ceiling 0.09). Low chroma leaves less room between hues, so luminance spread does more of the work and function/method declarations are bold. Tokens: `design/apex/pastel.json`.
 
 <!-- apex-palette:pastel -->
@@ -433,9 +433,9 @@ Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma
 
 ### Apex Theme Family Naming
 - **Variants**: Ember (warm), Frost (cool), Steel (neutral), Neon (vibrant), Carbon (achromatic), Pastel (soft, achromatic background)
-- **C# depth**: All Apex themes use the ++ (maximum) depth. Base and + tiers are retired — do not create them.
-- **Labels**: `Gasrulle - Apex {Variant}++`
-- **File names**: `apex-{variant}-pp-color-theme.json`
+- **C# depth**: All Apex themes use the maximum C# semantic depth. There are no lighter tiers, so the names carry no depth suffix (the former `+`/`++` tiers are gone).
+- **Labels**: `Gasrulle - Apex {Variant}`
+- **File names**: `apex-{variant}-color-theme.json`
 
 ## Creating a New Apex Palette — Design Methodology
 
@@ -507,18 +507,18 @@ Clone the `colors` section from the closest existing Apex theme, then:
 1. Clone from the closest existing Apex theme
 2. Replace every hex value with the corresponding role from your palette table
 3. Do NOT change scope selectors, font styles, or structural patterns — only colors
-4. Follow the ++ specification from the section below
+4. Follow the C# depth specification from the section below
 
 ### Palette Documentation
 Write a one-line design note per role in the token file's `notes` (what the color is and where it comes from, e.g. "Catppuccin mauve (signature)") and a `description` for the theme. Add the palette markers to `README.md`, `CLAUDE.md` and `.github/copilot-instructions.md` and run `npm run docs`.
 
-## C# Semantic Depth — ++ Specification
+## C# Semantic Depth — Specification
 
 > *This specification applies to **original (Apex) themes only**. Ported themes follow the source IDE's semantic model. See [Ported Theme Primacy Rule](#color-sources--accuracy).*
 
-Every Apex theme uses the **++ (maximum)** C# semantic depth: every type category gets its own color, properties and parameters are distinct from variables, control flow keywords are a brighter italic shade, and static/readonly members are italic. The former base and + tiers are retired and must not be created.
+Every Apex theme uses the **maximum** C# semantic depth: every type category gets its own color, properties and parameters are distinct from variables, control flow keywords are a brighter italic shade, and static/readonly members are italic. There are no lighter tiers.
 
-| Aspect | ++ behavior |
+| Aspect | Behavior |
 |--------|-------------|
 | Type colors | class ≠ struct ≠ interface ≠ enum ≠ typeParameter (5 distinct) |
 | Property vs variable | Properties get a unique color |
@@ -601,7 +601,7 @@ Every Apex theme implements this full pattern:
 Every Apex theme must:
 1. Follow the variant's color palette (backgrounds, foreground, accent, comment color)
 2. Maintain the variant's color temperature (warm/cool/neutral/vibrant/achromatic)
-3. Implement the full ++ `semanticTokenColors` pattern above
+3. Implement the full `semanticTokenColors` pattern above
 4. Keep `semanticHighlighting: true`
 5. Implement the full **Language Layer** below
 
@@ -609,7 +609,7 @@ Every Apex theme must:
 
 > *This specification applies to **original (Apex) themes only**. Ported themes get language-specific colors only where the source IDE's official files define them, and nothing otherwise. See [Ported Theme Primacy Rule](#color-sources--accuracy).*
 
-The ++ spec covers C#. Most of it already carries over to other languages, because TypeScript/JavaScript, Python (Pylance), Java, Go, Rust and Vue emit the same standard semantic token types (class, interface, enum, parameter, property, variable, function, method). The Language Layer adds what those language servers emit beyond the standard set, and TextMate rules for languages that have no semantic tokens (HTML, CSS/SCSS/Less, JSX markup, Vue templates).
+The C# depth spec covers C#. Most of it already carries over to other languages, because TypeScript/JavaScript, Python (Pylance), Java, Go, Rust and Vue emit the same standard semantic token types (class, interface, enum, parameter, property, variable, function, method). The Language Layer adds what those language servers emit beyond the standard set, and TextMate rules for languages that have no semantic tokens (HTML, CSS/SCSS/Less, JSX markup, Vue templates).
 
 Every color in the layer **reuses an existing palette role**. The only roles added for it are **Tags** and **Attributes**, documented in each Apex palette table.
 
@@ -639,7 +639,7 @@ Every color in the layer **reuses an existing palette role**. The only roles add
 
 ```jsonc
 "semanticTokenColors": {
-    // ... ++ tokens ...
+    // ... C# depth tokens ...
     // TypeScript/JavaScript built-ins (console, window, document)
     "variable.defaultLibrary": "{CLASS_COLOR}",
     "variable.readonly.defaultLibrary": { "foreground": "{CLASS_COLOR}", "fontStyle": "" },
@@ -653,7 +653,7 @@ Every color in the layer **reuses an existing palette role**. The only roles add
 }
 ```
 
-`variable.readonly` is upright with an explicit `"fontStyle": ""`, and `variable.readonly:csharp` keeps the ++ italic. The empty font style is needed because the TypeScript grammar scopes `const` declarations as `variable.other.constant`, which the TextMate rules make italic.
+`variable.readonly` is upright with an explicit `"fontStyle": ""`, and `variable.readonly:csharp` keeps the C# depth italic. The empty font style is needed because the TypeScript grammar scopes `const` declarations as `variable.other.constant`, which the TextMate rules make italic.
 
 ### Tag and Attribute rules
 - **Attributes** use the theme's Parameter color (attributes and JSX props are inputs to an element). The audit checks this.
@@ -721,7 +721,7 @@ Text glyphs are tiny marks, and perceived color difference shrinks as mark size 
 
 | Check | Standard | Low-chroma (Pastel) |
 |-------|---------|--------------------|
-| Every two core roles (++ spec: every type category distinct) | ≥ 8 | ≥ 6 |
+| Every two core roles (C# depth spec: every type category distinct) | ≥ 8 | ≥ 6 |
 | Tokens that sit side by side (keyword↔property, keyword↔function, class↔function, tag↔attribute, parameter↔string, property↔string, property↔number, number↔string, …; full list in `scripts/apex-audit.js`) | ≥ 10 | ≥ 8 |
 | Enum ↔ keyword | ≥ 12 | ≥ 12 |
 | Highlighted token ↔ plain identifier (variable) | ≥ 12 | ≥ 9 |
@@ -749,7 +749,7 @@ Same hue family as keywords (≤ 15° OKLCH hue apart) and more contrast (ΔL �
 All 10 selection background keys (8 opaque + 2 inactive at `66` alpha) and all 5 selection foreground keys must match the tokens — see **Selection color consistency**.
 
 #### Overlays (highlights under the code)
-VS Code paints the editor in this order (`src/vs/editor/browser/view.ts`): background → current-line highlight → **selection** → decorations (find matches, word and selection highlights, diff lines and changed words, merge conflict blocks, bracket match). Decorations sit *on top of* the selection, so selected text inside a diff or a find match shows both colors mixed. That stacked case is where things broke: before these checks, a comment inside a selected find match measured Lc 0 (invisible) in Carbon++, and Steel++'s added and removed diff lines were indistinguishable for red-green color-blind readers (CVD ΔE 0.1).
+VS Code paints the editor in this order (`src/vs/editor/browser/view.ts`): background → current-line highlight → **selection** → decorations (find matches, word and selection highlights, diff lines and changed words, merge conflict blocks, bracket match). Decorations sit *on top of* the selection, so selected text inside a diff or a find match shows both colors mixed. That stacked case is where things broke: before these checks, a comment inside a selected find match measured Lc 0 (invisible) in Carbon, and Steel's added and removed diff lines were indistinguishable for red-green color-blind readers (CVD ΔE 0.1).
 
 The audit composites every overlay onto what is beneath it and checks:
 
@@ -859,7 +859,7 @@ Each theme file uses this structure (with JSONC — comments are allowed):
 5. **Never** add a flat `"comment"` entry to `semanticTokenColors` — it overrides all comment sub-types (including doc comments) with a single color. Instead, rely on TextMate `tokenColors` for comment styling.
 
 ### Bold Function/Method Declarations
-Themes with low-chroma syntax palettes (every core syntax color at OKLCH C ≤ 0.09, such as Pastel++) must use `fontStyle: "bold"` on `function.declaration` and `method.declaration` semantic tokens. At low saturation, hue differences between keywords and function names become hard to perceive — bold provides a secondary visual cue that makes method definitions stand out as landmarks regardless of color proximity.
+Themes with low-chroma syntax palettes (every core syntax color at OKLCH C ≤ 0.09, such as Pastel) must use `fontStyle: "bold"` on `function.declaration` and `method.declaration` semantic tokens. At low saturation, hue differences between keywords and function names become hard to perceive — bold provides a secondary visual cue that makes method definitions stand out as landmarks regardless of color proximity.
 
 **When to apply:**
 - Required when every core syntax color has OKLCH chroma ≤ 0.09 (the hue channel alone cannot carry the distinction). `npm test` enforces it.
@@ -867,7 +867,7 @@ Themes with low-chroma syntax palettes (every core syntax color at OKLCH C ≤ 0
 
 **Scope:** Only `function.declaration` and `method.declaration` in `semanticTokenColors` — not function calls/references (call sites should stay visually subtle), and not TextMate `tokenColors` (no reliable declaration-vs-call scope distinction in TextMate grammars).
 
-**Current themes using bold declarations:** Pastel++ only.
+**Current themes using bold declarations:** Pastel only.
 
 ### C# XML Doc Comment Semantic Tokens
 C# Roslyn emits custom semantic token types for XML doc comments that are **not** part of the standard VS Code semantic token set. All themes must include explicit entries in `semanticTokenColors` to prevent these from falling back to default comment gray:

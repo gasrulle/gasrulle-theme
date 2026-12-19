@@ -1,7 +1,7 @@
 {
-    "name": "Apex Carbon++",
+    "name": "Apex Carbon",
     "description": "Achromatic dark. Pure graphite surfaces (R=G=B) with hues spread across the wheel so no temperature dominates.",
-    "theme": "themes/apex-carbon-pp-color-theme.json",
+    "theme": "themes/apex-carbon-color-theme.json",
     "temperature": "achromatic",
     "achromaticSurfaces": true,
     "chromaMax": 0.16,

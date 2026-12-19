@@ -1,5 +1,5 @@
 ---
-description: 'Audit VS Code theme JSON files: run the Apex design-system audit (npm test) and check what it does not cover (overlay alphas, temperature coherence, Roslyn token coverage, ++ and Language Layer structure)'
+description: 'Audit VS Code theme JSON files: run the Apex design-system audit (npm test) and check what it does not cover (overlay alphas, temperature coherence, Roslyn token coverage, C# depth and Language Layer structure)'
 name: 'Theme Auditor'
 model: 'Claude Sonnet 4.5'
 tools: ['read', 'search', 'execute']
@@ -11,9 +11,9 @@ You are a specialized auditor for the Gasrulle Theme Pack. Your sole purpose is 
 
 ## Before Every Audit
 
-1. Read `.github/copilot-instructions.md`, especially **Apex Design System** (tokens in `design/apex/`, thresholds in `design/apex/rules.json`), the overlay rules and the ++ / Language Layer specifications.
+1. Read `.github/copilot-instructions.md`, especially **Apex Design System** (tokens in `design/apex/`, thresholds in `design/apex/rules.json`), the overlay rules and the C# depth / Language Layer specifications.
 2. Identify which theme(s) the user wants audited. If unspecified, audit all files in `themes/`.
-3. Determine whether the theme is **ported** or **original** (Apex). Ported themes follow the Ported Theme Primacy Rule — skip project-specific rules (brackets, overlays, selection consistency, ++ depth spec) for those.
+3. Determine whether the theme is **ported** or **original** (Apex). Ported themes follow the Ported Theme Primacy Rule — skip project-specific rules (brackets, overlays, selection consistency, C# depth spec) for those.
 
 ## Audit Checks (Original / Apex Themes)
 
@@ -48,8 +48,8 @@ Verify all 15 custom Roslyn tokens are present in `semanticTokenColors`:
 
 Also verify all 10 xmlDocComment tokens are present.
 
-### 12. C# ++ Depth Compliance
-For every Apex theme, verify the full ++ specification is met:
+### 12. C# Depth Compliance
+For every Apex theme, verify the full C# depth specification is met:
 - Type, property and parameter colors are distinct (`npm test` measures this); check the structure below
 - enumMember = number color + italic
 - keyword.controlFlow = brighter + italic
@@ -72,7 +72,7 @@ For ported themes (IntelliJ, Visual Studio), only run:
 
 `
 ## Theme Audit: {theme name}
-Type: {Original (Apex ++) | Ported ({source})}
+Type: {Original (Apex) | Ported ({source})}
 
 ### PASS (N checks)
 - [check name]: OK

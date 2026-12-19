@@ -1,7 +1,7 @@
 {
-    "name": "Apex Pastel++",
+    "name": "Apex Pastel",
     "description": "Achromatic pastels. Pure gray background (R=G=B) with soft pastel syntax (chroma ceiling 0.09). Low chroma leaves less room between hues, so luminance spread does more of the work and function/method declarations are bold.",
-    "theme": "themes/apex-pastel-pp-color-theme.json",
+    "theme": "themes/apex-pastel-color-theme.json",
     "temperature": "achromatic background, pastel syntax",
     "achromaticSurfaces": true,
     "chromaMax": 0.09,

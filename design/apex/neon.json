@@ -1,7 +1,7 @@
 {
-    "name": "Apex Neon++",
+    "name": "Apex Neon",
     "description": "Vibrant and bold. Inspired by Dracula: high visual energy, saturated colors (chroma ceiling 0.19 instead of 0.16).",
-    "theme": "themes/apex-neon-pp-color-theme.json",
+    "theme": "themes/apex-neon-color-theme.json",
     "temperature": "vibrant",
     "achromaticSurfaces": false,
     "chromaMax": 0.19,

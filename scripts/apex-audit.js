@@ -8,7 +8,7 @@
  *                 for a light theme): APCA text contrast and halation ceiling, OKLCH chroma ceiling,
  *                 OKLab distinctness, color-vision-deficiency separation, selection, overlays
  *                 (diff, find, highlights, merge, also stacked over the selection), brackets,
- *                 surfaces, font styles, ++ spec.
+ *                 surfaces, font styles, C# depth spec.
  *
  * Usage:  node scripts/apex-audit.js [token-file ...]
  * Exit code 1 when anything fails. Development tooling only; not shipped in the VSIX.
@@ -33,7 +33,7 @@ const ADJACENT = [
 // Highlighted roles that must stand apart from plain identifier text (variable),
 // also for readers with red-green color vision deficiency.
 const VS_PLAIN = ["keyword", "controlFlow", "function", "property", "parameter", "class", "string", "number", "tag"];
-// Roles that must be pairwise distinct (++ spec: every type category distinct).
+// Roles that must be pairwise distinct (C# depth spec: every type category distinct).
 const DISTINCT = ["variable", "keyword", "string", "function", "number", "property", "parameter",
     "class", "struct", "interface", "enum", "typeParameter", "tag"];
 // Keys that must all carry the selection color (the two inactive keys carry it + 66 alpha).

@@ -1,7 +1,7 @@
 {
-    "name": "Apex Frost++",
+    "name": "Apex Frost",
     "description": "Midnight Frost. Inspired by Tokyo Night Storm: cool blue tones, frost-tinted backgrounds, muted warmth on accents like candlelight through frosted glass.",
-    "theme": "themes/apex-frost-pp-color-theme.json",
+    "theme": "themes/apex-frost-color-theme.json",
     "temperature": "cool",
     "achromaticSurfaces": false,
     "chromaMax": 0.16,

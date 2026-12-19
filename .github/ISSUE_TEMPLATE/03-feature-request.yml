@@ -33,7 +33,7 @@ body:
     attributes:
       label: Description
       description: What would you like added or changed, and why?
-      placeholder: "e.g., A new Apex Ocean++ variant with cool aquatic tones, inspired by GitHub's Ocean theme"
+      placeholder: "e.g., A new Apex Ocean variant with cool aquatic tones, inspired by GitHub's Ocean theme"
     validations:
       required: true
   - type: textarea

@@ -1,7 +1,7 @@
 {
-    "name": "Apex Ember++",
+    "name": "Apex Ember",
     "description": "Warm pastels. Synthesized from Night Owl (accessibility), Catppuccin (warmth), Tokyo Night (semantics), One Dark Pro (C# scoping) and Dracula (distinctiveness).",
-    "theme": "themes/apex-ember-pp-color-theme.json",
+    "theme": "themes/apex-ember-color-theme.json",
     "temperature": "warm",
     "achromaticSurfaces": false,
     "chromaMax": 0.16,

@@ -34,12 +34,12 @@ body:
         - Gasrulle - Visual Studio Dark 2019
         - Gasrulle - Visual Studio Dark 2022
         - Gasrulle - Visual Studio Dark 2026
-        - Gasrulle - Apex Ember++
-        - Gasrulle - Apex Frost++
-        - Gasrulle - Apex Steel++
-        - Gasrulle - Apex Neon++
-        - Gasrulle - Apex Carbon++
-        - Gasrulle - Apex Pastel++
+        - Gasrulle - Apex Ember
+        - Gasrulle - Apex Frost
+        - Gasrulle - Apex Steel
+        - Gasrulle - Apex Neon
+        - Gasrulle - Apex Carbon
+        - Gasrulle - Apex Pastel
         - Multiple themes
     validations:
       required: true

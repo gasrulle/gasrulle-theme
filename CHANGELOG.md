@@ -12,10 +12,18 @@
 - README: recommended font settings for the Apex themes.
 
 ### Changed
+- **Breaking: the Apex themes drop the "++" suffix**. Every Apex theme has the maximum C# depth now, so the suffix no longer told them apart from anything. If you use one of them, VS Code falls back to its default theme after the update; pick the new name under **Preferences: Color Theme**.
+  - Gasrulle - Apex Ember++ → **Gasrulle - Apex Ember**
+  - Gasrulle - Apex Frost++ → **Gasrulle - Apex Frost**
+  - Gasrulle - Apex Steel++ → **Gasrulle - Apex Steel**
+  - Gasrulle - Apex Neon++ → **Gasrulle - Apex Neon**
+  - Gasrulle - Apex Carbon++ → **Gasrulle - Apex Carbon**
+  - Gasrulle - Apex Pastel++ → **Gasrulle - Apex Pastel**
+- Apex theme files renamed to match (`apex-{variant}-color-theme.json`), and the docs call the "++ specification" the C# depth specification.
 - IntelliJ theme comments no longer call JetBrains defaults "Rider" behavior.
-- **Apex: highlights fixed for selected text**. Selecting text inside a search result, word highlight, git diff or merge conflict could make comments disappear (contrast Lc 0 in Carbon++). Highlight strengths were rebalanced in all six themes, the current search match now has a border, and git diffs get their own added/removed line colors with a deep red for removed lines so added and removed stay apart for color-blind readers.
-- **Apex Ember++, Frost++, Neon++, Steel++**: selection a step darker (`#524892` → `#453C7C`, `#334E9E` → `#2A4186`, `#4C4E7F` → `#40416B`, `#445277` → `#384464`) so highlights drawn on top of it stay readable.
-- **Apex Carbon++** numbers `#E4BD73` → `#E1C46C`, **Pastel++** numbers `#FFDBC2` → `#FDDBB5`, **Steel++** numbers `#DCAD6D` → `#E2AA65` and properties `#FF9A87` → `#FF979D`: CSS values (`display: block`), JSON values, Python `self.name` and string escapes now stand apart from the colors next to them.
+- **Apex: highlights fixed for selected text**. Selecting text inside a search result, word highlight, git diff or merge conflict could make comments disappear (contrast Lc 0 in Carbon). Highlight strengths were rebalanced in all six themes, the current search match now has a border, and git diffs get their own added/removed line colors with a deep red for removed lines so added and removed stay apart for color-blind readers.
+- **Apex Ember, Frost, Neon, Steel**: selection a step darker (`#524892` → `#453C7C`, `#334E9E` → `#2A4186`, `#4C4E7F` → `#40416B`, `#445277` → `#384464`) so highlights drawn on top of it stay readable.
+- **Apex Carbon** numbers `#E4BD73` → `#E1C46C`, **Pastel** numbers `#FFDBC2` → `#FDDBB5`, **Steel** numbers `#DCAD6D` → `#E2AA65` and properties `#FF9A87` → `#FF979D`: CSS values (`display: block`), JSON values, Python `self.name` and string escapes now stand apart from the colors next to them.
 
 ## [0.12.0] - 2026-12-19
 

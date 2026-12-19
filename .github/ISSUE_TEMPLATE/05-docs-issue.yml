@@ -32,7 +32,7 @@ body:
     attributes:
       label: Description
       description: What's wrong or missing?
-      placeholder: "e.g., The Apex Frost++ palette table is missing the Doc Comments row"
+      placeholder: "e.g., The Apex Frost palette table is missing the Doc Comments row"
     validations:
       required: true
   - type: input
@@ -40,7 +40,7 @@ body:
     attributes:
       label: Section or Line
       description: Where in the document is the issue?
-      placeholder: "e.g., 'Key Color Palettes > Apex Frost++' or line 245"
+      placeholder: "e.g., 'Key Color Palettes > Apex Frost' or line 245"
     validations:
       required: false
   - type: textarea
