@@ -68,7 +68,7 @@ public static class Extensions
 public class Program
 {
     private const double Radius = 6_371.0;
-    private static readonly string[] Greetings = ["Hello", "Hej", "Bonjour"];
+    private static readonly string[] Greetings = ["Hello", "Olá", "Bonjour"];
 
     public static async Task Main(string[] args)
     {
@@ -87,7 +87,7 @@ public class Program
             Console.WriteLine($"{greeting}, {user.Name.Truncate(10)}!");
         }
 
-        var origin = new Coordinate(59.3293, 18.0686);
+        var origin = new Coordinate(30.0444, 31.2357);
         var target = new Coordinate(48.8566, 2.3522);
         double distance = origin.DistanceTo(target);
 
