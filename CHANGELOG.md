@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.4] - 2026-12-24
+
+### Changed
+- Maintenance release. No color changes.
+
 ## [1.0.3] - 2026-12-19
 
 ### Changed
