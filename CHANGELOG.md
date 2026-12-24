@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.5] - 2026-12-24
+
+### Changed
+- The homepage link now goes to the theme pack's own page, [gasrulle.dev/theme](https://gasrulle.dev/theme), where you can try all eighteen themes in your browser. No color changes.
+
 ## [1.0.4] - 2026-12-24
 
 ### Changed
